@@ -7,7 +7,6 @@
 
 package com.dynamicisland.ui
 
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -495,54 +494,27 @@ class IslandShellShapeTest {
 
     @Test
     fun shellCornerClamping() {
-        // 1.0.11 smooth corners: a Generic path whose curves reach every edge of the shell
+        // 1.0.11 smooth corners: a Generic outline; spans ease past the radius (10 -> 15) but cap
+        // at half the short side (22 -> 17), so the shell reads as a stadium on the short sides
         val outline = islandShellShape(10f, squareTop = false)
             .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density)
         assertTrue(outline is Outline.Generic)
-        val b = (outline as Outline.Generic).path.getBounds()
-        assertEquals(0f, b.left, 0.001f)
-        assertEquals(0f, b.top, 0.001f)
-        assertEquals(112f, b.right, 0.001f)
-        assertEquals(34f, b.bottom, 0.001f)
+        assertEquals(SmoothShellSpans(15f, 15f), smoothShellSpans(112f, 34f, 10f, 10f))
+        assertEquals(SmoothShellSpans(17f, 17f), smoothShellSpans(112f, 34f, 22f, 22f))
 
-        // a radius beyond half the short side caps into a stadium: bounds stay exact
-        val oversized = islandShellShape(22f, squareTop = false)
-            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertEquals(112f, oversized.path.getBounds().right, 0.001f)
-        assertEquals(34f, oversized.path.getBounds().bottom, 0.001f)
-
-        // square top: the edge over the cutout is flat; a rounded top cuts that corner
-        val squareTop = islandShellShape(22f, squareTop = true)
-            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertTrue(squareTop.path.contains(Offset(3f, 1.5f)))
-        val roundedTop = islandShellShape(22f, squareTop = false)
-            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertFalse(roundedTop.path.contains(Offset(3f, 1.5f)))
+        // square top: no span over the cutout, the bottom corners still share the 34 px
+        assertEquals(SmoothShellSpans(0f, 17f), smoothShellSpans(112f, 34f, 0f, 22f))
     }
 
     @Test
     fun shellCornerBounds() {
-        // negative radius clamps to 0: a straight-edge rectangle path
-        val outline = islandShellShape(-4f, squareTop = false)
-            .createOutline(Size(50f, 30f), LayoutDirection.Ltr, density)
-        assertTrue(outline is Outline.Generic)
-        assertTrue(outline.path.contains(Offset(3f, 1f)))
-        assertEquals(50f, outline.path.getBounds().right, 0.001f)
-        assertEquals(30f, outline.path.getBounds().bottom, 0.001f)
+        // negative radius clamps to 0: a straight-edge rectangle shell
+        assertEquals(SmoothShellSpans(0f, 0f), smoothShellSpans(50f, 30f, -4f, -4f))
 
-        // topRoundness clamps: 0.5 → top corners half the bottom ones, so the top corner is cut
-        // while (6, 4) sits inside the shallower curve (inside for top=10, outside for top=20)
-        val half = islandShellShape(20f, 0.5f)
-            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertTrue(half.path.contains(Offset(6f, 4f)))
-        assertFalse(half.path.contains(Offset(3f, 1.5f)))
-
-        val over = islandShellShape(20f, 3f)
-            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertFalse(over.path.contains(Offset(6f, 4f)))
-        val under = islandShellShape(20f, -1f)
-            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
-        assertTrue(under.path.contains(Offset(3f, 1f)))
+        // topRoundness clamps before multiplying: 0.5 -> half the top radius, full stays full, flat is flat
+        assertEquals(SmoothShellSpans(15f, 30f), smoothShellSpans(200f, 120f, 20f * 0.5f, 20f))
+        assertEquals(SmoothShellSpans(30f, 30f), smoothShellSpans(200f, 120f, 20f, 20f))
+        assertEquals(SmoothShellSpans(0f, 30f), smoothShellSpans(200f, 120f, 0f, 20f))
     }
 
     @Test

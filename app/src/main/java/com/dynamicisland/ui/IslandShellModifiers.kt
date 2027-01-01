@@ -66,6 +66,17 @@ private class SmoothShellShape(
 private const val SMOOTH_CORNER_SPAN = 0.5f
 private const val SMOOTH_CORNER_HANDLE = 0.5523f
 
+/** How far each corner's curve reaches along the edges (already capped at half the short side). */
+internal class SmoothShellSpans(val top: Float, val bottom: Float)
+
+/** Pure geometry, testable without touching android.graphics: spans ease past the radius, capped. */
+internal fun smoothShellSpans(w: Float, h: Float, topRadius: Float, bottomRadius: Float): SmoothShellSpans {
+    val short = minOf(w, h) / 2f
+    val tR = topRadius.coerceAtLeast(0f).coerceAtMost(short)
+    val bR = bottomRadius.coerceAtLeast(0f).coerceAtMost(short)
+    return SmoothShellSpans(minOf(tR * (1f + SMOOTH_CORNER_SPAN), short), minOf(bR * (1f + SMOOTH_CORNER_SPAN), short))
+}
+
 /**
  * Shell path, built LTR and mirrored for RTL like RoundedCornerShape. Top corners use [topRadius]
  * (0 = flat top over the cutout), bottom corners [bottomRadius]; radii cap at half the short side.
@@ -78,11 +89,12 @@ internal fun smoothShellPath(
     bottomRadius: Float,
     mirror: Boolean
 ): Path {
+    val spans = smoothShellSpans(w, h, topRadius, bottomRadius)
+    val tA = spans.top
+    val bA = spans.bottom
     val short = minOf(w, h) / 2f
     val tR = topRadius.coerceAtLeast(0f).coerceAtMost(short)
     val bR = bottomRadius.coerceAtLeast(0f).coerceAtMost(short)
-    val tA = minOf(tR * (1f + SMOOTH_CORNER_SPAN), short)
-    val bA = minOf(bR * (1f + SMOOTH_CORNER_SPAN), short)
     val tH = SMOOTH_CORNER_HANDLE * tR
     val bH = SMOOTH_CORNER_HANDLE * bR
     fun x(v: Float) = if (mirror) w - v else v

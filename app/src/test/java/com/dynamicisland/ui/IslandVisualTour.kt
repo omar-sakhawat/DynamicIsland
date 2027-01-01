@@ -26,17 +26,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
-import org.robolectric.RobolectricTestRunner
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.model.IslandMode
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.model.TransferKind
 import com.dynamicisland.ui.components.CollapsibleCard
+import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -369,8 +368,6 @@ class IslandVisualTourFa {
             }
         }
         rule.waitForIdle()
-        val width = LocalConfiguration.current.screenWidthDp
-        println("tour: screen width dp=$width")
         snap("17_home_fa")
     }
 

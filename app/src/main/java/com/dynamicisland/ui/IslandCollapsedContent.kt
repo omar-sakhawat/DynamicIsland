@@ -20,6 +20,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import com.dynamicisland.util.PersianDigits
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import com.dynamicisland.R
 
 import androidx.compose.foundation.Image
@@ -151,6 +156,42 @@ fun IslandCollapsedContent(
             }
             .fillMaxSize()
     ) {
+        // 1.0.7: iOS-style thin progress line along the pill's bottom while music plays
+        if (mode == IslandMode.Music) {
+            val durationMs = notification?.mediaDurationMs ?: 0L
+            if (durationMs > 0L) {
+                val basePosition = notification?.mediaPositionMs ?: 0L
+                val playing = notification?.mediaIsPlaying == true
+                var secondTick by remember(notification?.key) { mutableIntStateOf(0) }
+                LaunchedEffect(notification?.key, playing) {
+                    if (playing) {
+                        while (true) {
+                            delay(1000L)
+                            secondTick++
+                        }
+                    }
+                }
+                val elapsedMs = if (playing) secondTick * 1000L else 0L
+                val musicProgress = ((basePosition + elapsedMs).toFloat() / durationMs).coerceIn(0f, 1f)
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .padding(horizontal = 10.dp, vertical = 3.dp)
+                        .height(2.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.18f))
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .fillMaxWidth(musicProgress)
+                            .clip(CircleShape)
+                            .background(Color(settings.musicVisualizerColor))
+                    )
+                }
+            }
+        }
         val slotPillWidth = if (pillWidthDp > 0f) pillWidthDp else maxWidth.value
         val classicPlan = remember(slotPillWidth, cameraCentreInPillDp, cameraGapDp) {
             CollapsedSlots.zone(slotPillWidth, cameraCentreInPillDp, cameraGapDp).plan

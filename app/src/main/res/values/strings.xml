@@ -1628,13 +1628,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Spring-based, interruptible edge-flash animation (drawn in the draw phase, battery friendly)</item>
-        <item>Persian digits in the battery screen and the island readouts</item>
-        <item>Quiet-hour presets and a tidier quiet-hours card</item>
-        <item>Service health card now tells a force-stop apart from an OEM kill</item>
-        <item>One-tap haptic for all or none of the events</item>
-        <item>Quick Settings tile renders instantly and is properly labelled for accessibility</item>
-        <item>Feedback toasts for theme export and import</item>
+        <item>Optional photo-library permission makes screenshot detection reliable on Android 13+</item>
+        <item>Haptic on/off badge on every event tile</item>
+        <item>iOS-style music progress line along the pill</item>
+        <item>Tidier permissions page: the media card reports its state on its own</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1652,4 +1649,8 @@
     <string name="theme_toast_exported">Theme file saved</string>
     <string name="theme_toast_imported">Theme applied</string>
     <string name="theme_toast_failed">Theme file could not be read</string>
+    <string name="perm_media_title">Photo library (optional)</string>
+    <string name="perm_media_desc">Makes screenshot detection reliable on Android 13+. Nothing is read beyond noticing a fresh screenshot.</string>
+    <string name="event_haptic_on">Haptic on</string>
+    <string name="event_haptic_off">Haptic off</string>
 </resources>

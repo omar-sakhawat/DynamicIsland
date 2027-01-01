@@ -209,6 +209,8 @@ fun PermissionsSection(
             onClick = onBatteryClick
         )
 
+        MediaPermissionCard(onRefreshPermissions = onRefreshPermissions)
+
         OverlayWarningCard(
             context = context,
             isOverlayWarningDisabledState = isOverlayWarningDisabledState
@@ -430,3 +432,50 @@ internal fun SetupOption(
         }
     }
 }
+
+/**
+ * 1.0.7: optional photo-library access — the screenshot card's MediaStore check works
+ * reliably on Android 13+ only with it; the accessibility path covers the rest.
+ */
+@Composable
+private fun MediaPermissionCard(onRefreshPermissions: () -> Unit) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var granted by remember {
+        mutableStateOf(mediaPermissionGranted(context))
+    }
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { _ ->
+        granted = mediaPermissionGranted(context)
+        onRefreshPermissions()
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) granted = mediaPermissionGranted(context)
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    PermissionCard(
+        title = stringResource(R.string.perm_media_title),
+        description = stringResource(R.string.perm_media_desc),
+        granted = granted,
+        buttonText = stringResource(R.string.btn_grant),
+        onClick = {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                launcher.launch("android.permission.READ_MEDIA_IMAGES")
+            } else {
+                launcher.launch("android.permission.READ_EXTERNAL_STORAGE")
+            }
+        }
+    )
+}
+
+private fun mediaPermissionGranted(context: android.content.Context): Boolean =
+    androidx.core.content.ContextCompat.checkSelfPermission(
+        context, "android.permission.READ_MEDIA_IMAGES"
+    ) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+        androidx.core.content.ContextCompat.checkSelfPermission(
+        context, "android.permission.READ_EXTERNAL_STORAGE"
+    ) == android.content.pm.PackageManager.PERMISSION_GRANTED

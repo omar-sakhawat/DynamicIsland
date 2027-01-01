@@ -387,6 +387,10 @@ private fun EventTileRows(
                             else repository.setEventAutoExpand(event.id, turnOn)
                         }
                     },
+                    haptic = if (settings.pulseHapticEnabled) event.id !in settings.noHapticEvents else null,
+                    onHapticChange = { on ->
+                        scope.launch { repository.setEventHaptic(event.id, on) }
+                    },
                     onOpenSettings = if (event == IslandEvent.FACE_UNLOCK) onOpenFaceIdSettings else null,
                     modifier = Modifier
                         .weight(1f)
@@ -462,6 +466,8 @@ private fun EventTile(
     modifier: Modifier = Modifier,
     autoExpand: Boolean? = null,
     onAutoExpandChange: (Boolean) -> Unit = {},
+    haptic: Boolean? = null,
+    onHapticChange: (Boolean) -> Unit = {},
     onOpenSettings: (() -> Unit)? = null
 ) {
     val shape = RoundedCornerShape(14.dp)
@@ -511,6 +517,14 @@ private fun EventTile(
                 onChange = onAutoExpandChange
             )
         }
+        if (haptic != null) {
+            HapticBadge(
+                on = haptic,
+                modifier = Modifier.align(Alignment.TopStart).size(30.dp),
+                dimmed = !checked,
+                onChange = onHapticChange
+            )
+        }
         if (onOpenSettings != null) {
             // own touch target so a tap opens the event's settings and never toggles it
             Box(
@@ -549,6 +563,31 @@ private fun AutoExpandBadge(
     ) {
         Icon(
             imageVector = if (on) Icons.Rounded.OpenInFull else Icons.Rounded.CloseFullscreen,
+            contentDescription = description,
+            tint = if (on) accent.copy(alpha = if (dimmed) 0.45f else 1f)
+            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (dimmed) 0.3f else 0.55f),
+            modifier = Modifier.size(15.dp)
+        )
+    }
+}
+
+@Composable
+private fun HapticBadge(
+    on: Boolean,
+    onChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    dimmed: Boolean = false
+) {
+    val accent = MaterialTheme.colorScheme.primary
+    val description = stringResource(if (on) R.string.event_haptic_on else R.string.event_haptic_off)
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(10.dp))
+            .toggleable(value = on, role = Role.Switch, onValueChange = onChange),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = if (on) Icons.Rounded.Vibration else Icons.Rounded.VolumeOff,
             contentDescription = description,
             tint = if (on) accent.copy(alpha = if (dimmed) 0.45f else 1f)
             else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (dimmed) 0.3f else 0.55f),

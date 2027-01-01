@@ -1605,13 +1605,10 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>انیمیشن برق لبه با فنر Compose (قابل‌قطع، در فاز رسم و کم‌مصرف)</item>
-        <item>اعداد فارسی در صفحهٔ باتری و خواندهای جزیره</item>
-        <item>پیش‌تنظیم ساعات سکوت و کارت مرتب‌تر</item>
-        <item>کارت سلامت سرویس حالا force-stop را از کشته‌شدن توسط گوشی تفکیک می‌کند</item>
-        <item>لرزش با یک لمس برای همه یا هیچ رویدادی</item>
-        <item>تایل تنظیمات سریع بلافاصله می‌آید و برای دسترس‌پذیری برچسب درست دارد</item>
-        <item>پیام بازخورد برای خروجی و ورودی تم</item>
+        <item>دسترسی اختیاری گالری، تشخیص اسکرین‌شات را روی اندروید ۱۳+ مطمئن می‌کند</item>
+        <item>نشان لرزش روشن/خاموش روی هر رویداد</item>
+        <item>خط پیشرفت موزیک به سبک iOS روی قرص</item>
+        <item>صفحهٔ دسترسی‌ها مرتب‌تر شد؛ کارت گالری وضعیت خودش را نشان می‌دهد</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
@@ -1629,4 +1626,8 @@
     <string name="theme_toast_exported">فایل تم ذخیره شد</string>
     <string name="theme_toast_imported">تم اعمال شد</string>
     <string name="theme_toast_failed">خواندن فایل تم ممکن نشد</string>
+    <string name="perm_media_title">گالری تصاویر (اختیاری)</string>
+    <string name="perm_media_desc">تشخیص اسکرین‌شات را روی اندروید ۱۳+ مطمئن می‌کند. چیزی جز تازگی اسکرین‌شات خوانده نمی‌شود.</string>
+    <string name="event_haptic_on">لرزش روشن</string>
+    <string name="event_haptic_off">لرزش خاموش</string>
 </resources>

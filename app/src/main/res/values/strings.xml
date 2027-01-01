@@ -1649,4 +1649,6 @@
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
     <string name="theme_share_export">Export</string>
     <string name="theme_share_import">Import</string>
+    <string name="whatsnew_title">What\'s new in Smart Island</string>
+    <string name="whatsnew_ok">Got it</string>
 </resources>

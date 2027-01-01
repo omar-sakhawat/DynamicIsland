@@ -1626,4 +1626,6 @@
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
     <string name="theme_share_export">خروجی</string>
     <string name="theme_share_import">ورودی</string>
+    <string name="whatsnew_title">چیزهای جدید اسمارت آیلند</string>
+    <string name="whatsnew_ok">متوجه شدم</string>
 </resources>

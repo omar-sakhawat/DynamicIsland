@@ -645,7 +645,7 @@ private fun SearchIndexBuilder.addScreenEntries() {
         "timing.quiet_hours"
     )
     add(
-        "style.ios_oneui", str(R.string.ios_oneui_title), settingsTab, settingsTab, Icons.Rounded.AutoAwesome,
+        "style.ios_oneui", str(R.string.ios_oneui_title), SearchTarget.Tab(StudioTab.Settings), settingsTab, Icons.Rounded.AutoAwesome,
         str(R.string.ios_oneui_desc),
         listOf("ios", "one ui", "samsung", "glow", "halo", "edge", "corner", "رنگ لبه", "هاله", "گوشه")
     )

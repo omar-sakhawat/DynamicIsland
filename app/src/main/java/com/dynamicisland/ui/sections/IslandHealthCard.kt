@@ -23,7 +23,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.R
 import com.dynamicisland.ui.SettingsCard
-import com.dynamicisland.ui.components.CardTitleBlock
 import com.dynamicisland.util.ServiceHealth
 import kotlinx.coroutines.delay
 

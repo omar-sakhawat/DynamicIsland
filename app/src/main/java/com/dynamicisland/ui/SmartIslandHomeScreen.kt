@@ -65,7 +65,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.dynamicisland.BuildConfig
 import com.dynamicisland.data.INotificationRepository
+import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import com.dynamicisland.data.NoCutoutPrompt
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository

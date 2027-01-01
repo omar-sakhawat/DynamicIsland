@@ -1631,7 +1631,7 @@
         <item>CRITICAL: demo tab rows no longer overlap — the groups are readable again</item>
         <item>Demo scenarios localized (Burst, Call over music, Queue rules)</item>
         <item>Material 3 Expressive redesign: softer shapes, bolder headlines, airier spacing across the whole app</item>
-        <item>Wallpaper-based colors on by default on Android 12+; expressive accent palette on Android 8-11</item>
+        <item>Wallpaper-based colors on by default on Android 12+; expressive accent palette on Android 8–11</item>
         <item>RTL polish kept: mirrored chevrons, correct music progress direction</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>

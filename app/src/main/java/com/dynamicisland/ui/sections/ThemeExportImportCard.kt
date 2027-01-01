@@ -28,7 +28,6 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
-import com.dynamicisland.ui.showToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext

@@ -607,8 +607,10 @@ class ShizukuRuntimePermissionsTest {
     @Test
     fun permissionGrants() {
         val commands = ShizukuManager.runtimePermissionCommands("com.example")
-        assertTrue("pm grant com.example android.permission.BLUETOOTH_CONNECT" in commands)
-        assertTrue("pm grant com.example android.permission.POST_NOTIFICATIONS" in commands)
+        // Wrapped best-effort for ROMs that do not know these permissions (e.g. BLUETOOTH_CONNECT on Android 11)
+        assertTrue(commands.any { it.startsWith("pm grant com.example android.permission.BLUETOOTH_CONNECT") })
+        assertTrue(commands.any { it.startsWith("pm grant com.example android.permission.POST_NOTIFICATIONS") })
+        assertTrue(commands.all { it.endsWith("2>/dev/null || true") })
 
         val all = ShizukuManager.runtimePermissionCommands("com.example").joinToString(" ")
         ShizukuManager.OPTIONAL_PERMISSIONS.forEach { assertFalse(all.contains(it)) }

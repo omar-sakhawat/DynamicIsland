@@ -23,7 +23,18 @@ import kotlin.concurrent.thread
 
 private const val TAG = "ShizukuManager"
 
+/** Benign shell errors on older Android / non-Xiaomi OEM ROMs for optional app ops and permissions. */
+private val BENIGN_SHELL_ERRORS = listOf(
+    "Unknown operation string:",
+    "Unknown permission:",
+    "Unknown command:",
+    "not found"
+)
+
 object ShizukuManager {
+
+    /** Marks an OEM- or API-specific command as best-effort so unsupported operations cannot fail setup. */
+    private fun bestEffort(command: String): String = "$command 2>/dev/null || true"
 
     private val KNOWN_PACKAGES = listOf("moe.shizuku.privileged.api")
 
@@ -122,12 +133,16 @@ object ShizukuManager {
             val process = startShellProcess(fullScript)
             val result = process.captureOutput()
 
-            if (result.exitCode == 0) {
+            val combined = (result.stderr + "\n" + result.stdout).trim()
+            val meaningful = combined.lines().filter { line ->
+                val trimmed = line.trim()
+                trimmed.isNotBlank() && !trimmed.startsWith("at ") &&
+                    BENIGN_SHELL_ERRORS.none { trimmed.contains(it, ignoreCase = true) }
+            }
+            if (result.exitCode == 0 || meaningful.isEmpty()) {
                 "Permissions auto-granted successfully via Shizuku."
             } else {
-                throw RuntimeException(
-                    "Shizuku command failed (exit ${result.exitCode}): ${result.stderr} ${result.stdout}".trim()
-                )
+                throw RuntimeException("Shizuku command failed (exit ${result.exitCode}): " + meaningful.joinToString(" "))
             }
         }
     }
@@ -253,32 +268,34 @@ object ShizukuManager {
         mergedNotificationListeners: String
     ): List<String> {
         val necessary = listOf(
-            // Accessibility and notification access cannot be switched on while this is still restricted
-            "appops set $pkg ACCESS_RESTRICTED_SETTINGS allow",
+            // Best-effort OEM/API-specific app ops: ACCESS_RESTRICTED_SETTINGS and AUTO_START do not
+            // exist on Android 10/11 Samsung One UI (Galaxy A80), where `appops` exits with
+            // "Unknown operation string" and used to fail the whole Shizuku setup.
+            bestEffort("appops set $pkg ACCESS_RESTRICTED_SETTINGS allow"),
             "appops set $pkg SYSTEM_ALERT_WINDOW allow",
             // Modify system settings (the brightness slider on the Utilities page)
             "appops set $pkg WRITE_SETTINGS allow",
             "appops set $pkg BIND_ACCESSIBILITY_SERVICE allow",
             "appops set $pkg POST_NOTIFICATION allow",
-            "appops set $pkg AUTO_START allow",
-            "appops set $pkg RUN_IN_BACKGROUND allow",
-            "appops set $pkg RUN_ANY_IN_BACKGROUND allow",
+            bestEffort("appops set $pkg AUTO_START allow"),
+            bestEffort("appops set $pkg RUN_IN_BACKGROUND allow"),
+            bestEffort("appops set $pkg RUN_ANY_IN_BACKGROUND allow"),
             "settings put secure enabled_accessibility_services $mergedAccessibilityServices",
             "settings put secure accessibility_enabled 1",
-            "cmd notification allow_listener $notificationClass",
+            bestEffort("cmd notification allow_listener $notificationClass"),
             "settings put secure enabled_notification_listeners $mergedNotificationListeners",
-            "am set-standby-bucket $pkg active",
-            "dumpsys deviceidle whitelist +$pkg"
+            bestEffort("am set-standby-bucket $pkg active"),
+            bestEffort("dumpsys deviceidle whitelist +$pkg")
         ) + runtimePermissionCommands(pkg) + sensitiveNotificationCommands(pkg)
         return if (scope == SetupScope.All) necessary + optionalCommands(pkg) else necessary
     }
 
     /** Permissions for optional features, separate from the required setup. */
     internal fun optionalCommands(pkg: String): List<String> = listOf(
-        "appops set $pkg GET_USAGE_STATS allow",
-        "cmd notification allow_dnd $pkg",
-        "pm grant $pkg android.permission.ACCESS_FINE_LOCATION",
-        "pm grant $pkg android.permission.ACCESS_COARSE_LOCATION"
+        bestEffort("appops set $pkg GET_USAGE_STATS allow"),
+        bestEffort("cmd notification allow_dnd $pkg"),
+        bestEffort("pm grant $pkg android.permission.ACCESS_FINE_LOCATION"),
+        bestEffort("pm grant $pkg android.permission.ACCESS_COARSE_LOCATION")
     )
 
     /**
@@ -359,8 +376,10 @@ object ShizukuManager {
      * notifications
      */
     internal fun runtimePermissionCommands(pkg: String): List<String> = listOf(
-        "pm grant $pkg android.permission.BLUETOOTH_CONNECT",
-        "pm grant $pkg android.permission.POST_NOTIFICATIONS"
+        // BLUETOOTH_CONNECT only exists since Android 12 and POST_NOTIFICATIONS since 13; on older
+        // versions `pm grant` throws "Unknown permission", so these run best-effort
+        bestEffort("pm grant $pkg android.permission.BLUETOOTH_CONNECT"),
+        bestEffort("pm grant $pkg android.permission.POST_NOTIFICATIONS")
     )
 
     /** Permissions the necessary setup never grants, only the "all permissions" setup does (see [optionalCommands]). */
@@ -371,8 +390,10 @@ object ShizukuManager {
     )
 
     internal fun sensitiveNotificationCommands(pkg: String): List<String> = listOf(
-        "pm grant $pkg android.permission.RECEIVE_SENSITIVE_NOTIFICATIONS",
-        "appops set $pkg RECEIVE_SENSITIVE_NOTIFICATIONS allow"
+        // The permission and the app op of the same name do not exist on all ROMs; a ROM may honour
+        // only one, so both run best-effort
+        bestEffort("pm grant $pkg android.permission.RECEIVE_SENSITIVE_NOTIFICATIONS"),
+        bestEffort("appops set $pkg RECEIVE_SENSITIVE_NOTIFICATIONS allow")
     )
 
     /**
@@ -455,11 +476,13 @@ object ShizukuManager {
     suspend fun grantOemAutostartAndKillProtection(context: Context): Result<String> = withContext(Dispatchers.IO) {
         val pkg = context.packageName
         val commands = listOf(
-            "appops set $pkg AUTO_START allow",
-            "appops set $pkg RUN_IN_BACKGROUND allow",
-            "appops set $pkg RUN_ANY_IN_BACKGROUND allow",
+            // AUTO_START and the background app ops are Xiaomi/HyperOS names; on Samsung One UI they
+            // do not exist and the kill protection below (standby bucket + battery whitelist) applies
+            bestEffort("appops set $pkg AUTO_START allow"),
+            bestEffort("appops set $pkg RUN_IN_BACKGROUND allow"),
+            bestEffort("appops set $pkg RUN_ANY_IN_BACKGROUND allow"),
             "am set-standby-bucket $pkg active",
-            "dumpsys deviceidle whitelist +$pkg"
+            bestEffort("dumpsys deviceidle whitelist +$pkg")
         )
         runShizukuCommands(commands)
     }

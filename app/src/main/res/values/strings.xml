@@ -1207,7 +1207,7 @@
     <string name="exempt_keep_pill_inactive">Keep pill inactive</string>
     <string name="app_picker_title">Select Pinned Apps</string>
     <string name="shortcuts_grant_usage">Grant Usage Access Permission</string>
-    <string name="status_bar_hide_title">Hide status bar</string>
+    <string name="status_bar_hide_switch_title">Hide status bar</string>
     <string name="status_bar_retry_note">The last attempt failed. It is retried on the next screen on and every 30 seconds.</string>
     <string name="status_bar_what_to_hide">What to hide</string>
     <string name="status_bar_notification_icons">Notification icons</string>

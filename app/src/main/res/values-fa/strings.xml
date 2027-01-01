@@ -1184,7 +1184,7 @@
     <string name="exempt_keep_pill_inactive">قرص غیرفعال بماند</string>
     <string name="app_picker_title">انتخاب برنامه‌های سنجاق‌شده</string>
     <string name="shortcuts_grant_usage">دادن مجوز دسترسی به داده‌های مصرف</string>
-    <string name="status_bar_hide_title">مخفی کردن نوار وضعیت</string>
+    <string name="status_bar_hide_switch_title">مخفی کردن نوار وضعیت</string>
     <string name="status_bar_retry_note">آخرین تلاش ناموفق بود؛ در روشن‌شدن صفحهٔ بعدی و هر ۳۰ ثانیه دوباره تلاش می‌شود.</string>
     <string name="status_bar_what_to_hide">چه چیزی مخفی شود</string>
     <string name="status_bar_notification_icons">آیکون‌های اعلان</string>

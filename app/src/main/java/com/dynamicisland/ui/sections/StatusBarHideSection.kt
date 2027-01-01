@@ -199,7 +199,7 @@ private fun StatusBarHeaderBlock(stateLabel: String) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         SettingsGroupTitle(
-            text = stringResource(R.string.status_bar_hide_title),
+            text = stringResource(R.string.status_bar_hide_switch_title),
             description = stringResource(R.string.status_bar_hide_desc)
         )
         StatusBadgePill(
@@ -245,7 +245,7 @@ private fun HideSwitchBlock(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = stringResource(R.string.status_bar_hide_title),
+            text = stringResource(R.string.status_bar_hide_switch_title),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold
         )

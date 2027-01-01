@@ -1628,11 +1628,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>A full expressive pass: floating pill navigation bar, springy icons and staggered card entrances</item>
-        <item>Buttons, chips and menus are full pills now; dialogs got even softer corners</item>
-        <item>Colour runs deeper: tinted surfaces in both themes, grown from your accent or wallpaper</item>
-        <item>Cards breathe: bolder titles, springy expand and collapse, cleaner tonal fills</item>
-        <item>The power card and the app header got the expressive hero treatment</item>
+        <item>The island itself got the expressive pass: continuous-curvature corners that ease into the edges — the notch's corner seam is gone</item>
+        <item>Clip, shadow, glow and the painted surface all share one smooth shape now</item>
+        <item>Live scrubbing: the position time follows your finger while you drag the music bar</item>
+        <item>RTL kept: the smooth corners mirror correctly in Persian layouts</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

@@ -836,6 +836,12 @@ private fun RowScope.MusicSeekColumn(
             waveColor = palette.text,
             thumbColor = palette.text,
             pillThumb = true,
+            // 1.0.11: the position time follows the finger while the drag scrubs, not only after it
+            onScrub = { frac ->
+                if (durationMs != null && durationMs > 0) {
+                    livePosition.longValue = (frac * durationMs).toLong()
+                }
+            },
         )
         if (hasDuration) {
             Row(

@@ -57,7 +57,9 @@ fun WavyMusicSeekBar(
     /** Shade's thumb: a short vertical rounded bar instead of a dot. */
     pillThumb: Boolean = false,
     pillThumbWidth: Dp = 5.dp,
-    pillThumbHeight: Dp = 18.dp
+    pillThumbHeight: Dp = 18.dp,
+    /** 1.0.11: read while the finger scrubs, so the position time previews the drag live. */
+    onScrub: ((Float) -> Unit)? = null
 ) {
     // Wave settles into a straight line when playback is paused, like the shade's bar
     val waveAmount by animateFloatAsState(
@@ -100,10 +102,12 @@ fun WavyMusicSeekBar(
                     onDragStart = { offset ->
                         isDragging = true
                         dragProgress = (offset.x / size.width.toFloat()).coerceIn(0f, 1f)
+                        onScrub?.invoke(dragProgress)
                     },
                     onDrag = { change, _ ->
                         change.consume()
                         dragProgress = (change.position.x / size.width.toFloat()).coerceIn(0f, 1f)
+                        onScrub?.invoke(dragProgress)
                     },
                     onDragEnd = {
                         isDragging = false

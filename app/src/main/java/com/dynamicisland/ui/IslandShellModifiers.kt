@@ -9,8 +9,6 @@ package com.dynamicisland.ui
 
 import androidx.compose.foundation.shape.AbsoluteRoundedCornerShape
 import androidx.compose.foundation.shape.CornerSize
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -36,18 +34,73 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 
 /** Island shape: all four corners `radiusPx`, or square on top when [squareTop]. */
-internal fun islandShellShape(radiusPx: Float, squareTop: Boolean): RoundedCornerShape =
+internal fun islandShellShape(radiusPx: Float, squareTop: Boolean): Shape =
     islandShellShape(radiusPx, if (squareTop) 0f else 1f)
 
-internal fun islandShellShape(radiusPx: Float, topRoundness: Float): RoundedCornerShape {
-    val r = CornerSize(radiusPx.coerceAtLeast(0f))
-    val top = radiusPx.coerceAtLeast(0f) * topRoundness.coerceIn(0f, 1f)
-    return if (top <= 0f) {
-        RoundedCornerShape(topStart = ZeroCornerSize, topEnd = ZeroCornerSize, bottomEnd = r, bottomStart = r)
-    } else {
-        val t = CornerSize(top)
-        RoundedCornerShape(topStart = t, topEnd = t, bottomEnd = r, bottomStart = r)
+internal fun islandShellShape(radiusPx: Float, topRoundness: Float): Shape {
+    val r = radiusPx.coerceAtLeast(0f)
+    val top = r * topRoundness.coerceIn(0f, 1f)
+    // 1.0.11: continuous-curvature corners (no visible seam where a circular arc met the edge)
+    return SmoothShellShape(top, r)
+}
+
+/**
+ * 1.0.11: the island's corners ease into the edges — each corner is a cubic whose handles stay
+ * parallel to its edges, so the curve meets the straight edge with an exact tangent match. The
+ * radius is preserved at the corner's middle; only the span extends, giving the smooth-corner look.
+ */
+private class SmoothShellShape(
+    private val topRadius: Float,
+    private val bottomRadius: Float
+) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        if (size.width <= 0f || size.height <= 0f) return Outline.Rectangle(Rect(Offset.Zero, size))
+        val path = smoothShellPath(
+            Path(), size.width, size.height, topRadius, bottomRadius,
+            mirror = layoutDirection == LayoutDirection.Rtl
+        )
+        return Outline.Generic(path)
     }
+}
+
+private const val SMOOTH_CORNER_SPAN = 0.5f
+private const val SMOOTH_CORNER_HANDLE = 0.5523f
+
+/**
+ * Shell path, built LTR and mirrored for RTL like RoundedCornerShape. Top corners use [topRadius]
+ * (0 = flat top over the cutout), bottom corners [bottomRadius]; radii cap at half the short side.
+ */
+internal fun smoothShellPath(
+    path: Path,
+    w: Float,
+    h: Float,
+    topRadius: Float,
+    bottomRadius: Float,
+    mirror: Boolean
+): Path {
+    val short = minOf(w, h) / 2f
+    val tR = topRadius.coerceAtLeast(0f).coerceAtMost(short)
+    val bR = bottomRadius.coerceAtLeast(0f).coerceAtMost(short)
+    val tA = minOf(tR * (1f + SMOOTH_CORNER_SPAN), short)
+    val bA = minOf(bR * (1f + SMOOTH_CORNER_SPAN), short)
+    val tH = SMOOTH_CORNER_HANDLE * tR
+    val bH = SMOOTH_CORNER_HANDLE * bR
+    fun x(v: Float) = if (mirror) w - v else v
+    path.rewind()
+    path.moveTo(x(0f), tR)
+    // top-left
+    path.cubicTo(x(0f), tR - tH, x(tA - tH), 0f, x(tA), 0f)
+    path.lineTo(x(w - tA), 0f)
+    // top-right
+    path.cubicTo(x(w - tA + tH), 0f, x(w), tA - tH, x(w), tA)
+    path.lineTo(x(w), h - bA)
+    // bottom-right
+    path.cubicTo(x(w), h - bA + bH, x(w - bA + bH), h, x(w - bA), h)
+    path.lineTo(x(bA), h)
+    // bottom-left
+    path.cubicTo(x(bA - bH), h, x(0f), h - bA + bH, x(0f), h - bA)
+    path.close()
+    return path
 }
 
 internal fun Modifier.islandTopInset(topPx: Density.() -> Int): Modifier = layout { measurable, constraints ->
@@ -162,11 +215,7 @@ internal fun Modifier.islandShellSurface(
     val a = alpha()
     val r = radius().toPx().coerceAtLeast(0f)
     val sq = squeeze()
-    val squeezedR = squeezedCorner(r, size, sq.x.coerceAtLeast(0.001f), sq.y.coerceAtLeast(0.001f))
-    val rx = squeezedR.x
-    val ry = squeezedR.y
     val topR = r * topRoundness().coerceIn(0f, 1f)
-    val roundTop = topR >= r
     val fraction = if (expandedColor != null) expandedFraction().coerceIn(0f, 1f) else 1f
     val base = if (expandedColor != null) lerp(color, expandedColor, fraction) else color
     val brushAlpha = if (expandedColor != null) a * fraction else a
@@ -185,11 +234,13 @@ internal fun Modifier.islandShellSurface(
             sidePath != null ->
                 if (shellBrush != null) drawPath(sidePath, shellBrush, alpha = shellBrushAlpha) else drawPath(sidePath,
                     fill)
-            roundTop -> {
-                val corner = CornerRadius(rx, ry)
-                if (shellBrush != null) drawRoundRect(shellBrush, size = size, cornerRadius = corner,
-                    alpha = shellBrushAlpha)
-                else drawRoundRect(fill, size = size, cornerRadius = corner)
+            // 1.0.11: at rest the paint matches the smooth-corner clip exactly; only a squeezed swap
+            // still paints circular corners (its clip is circular then too)
+            sq.x == 1f && sq.y == 1f -> {
+                val p = squareTopPath.getOrSet { Path() }
+                p.rewind()
+                smoothShellPath(p, size.width, size.height, topR, r, mirror = layoutDirection == LayoutDirection.Rtl)
+                if (shellBrush != null) drawPath(p, shellBrush, alpha = shellBrushAlpha) else drawPath(p, fill)
             }
             else -> drawEasedTopShell(topR, r, sq, fill, shellBrush, shellBrushAlpha)
         }

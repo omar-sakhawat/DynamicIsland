@@ -9,6 +9,7 @@ package com.dynamicisland.ui
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,9 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.ViewRootForTest
-import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.data.SmartIslandSettings
@@ -58,13 +58,14 @@ class IslandVisualTour {
     @get:Rule
     val rule = createComposeRule()
 
+    private var hostView: View? = null
+
     private fun snap(name: String) {
         // captureToImage() cannot work under Robolectric (its forceRedraw waits on a frame
         // callback that never fires there), so we draw the host view into a software bitmap
         // ourselves; NATIVE graphics mode rasterizes every draw op for real.
         val dir = File("build/tour").apply { mkdirs() }
-        val node = rule.onRoot().fetchSemanticsNode("Failed to resolve root node for capture")
-        val view = (node.root as ViewRootForTest).view
+        val view = requireNotNull(hostView) { "Host view not captured from composition" }
         check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
@@ -120,6 +121,7 @@ class IslandVisualTour {
 
     private fun tourIsland(name: String, dark: Boolean, notif: IslandNotification?, mode: IslandMode) {
         rule.setContent {
+            hostView = LocalView.current
             SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.padding(top = 40.dp, start = 12.dp, end = 12.dp)) {
@@ -148,6 +150,7 @@ class IslandVisualTour {
     @Test
     fun homeLight() {
         rule.setContent {
+            hostView = LocalView.current
             SmartIslandTheme(darkTheme = false, themeMode = "light") {
                 Surface(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
@@ -199,6 +202,7 @@ class IslandVisualTour {
     @Test
     fun homeDark() {
         rule.setContent {
+            hostView = LocalView.current
             SmartIslandTheme(darkTheme = true, themeMode = "dark") {
                 Surface(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
@@ -342,13 +346,14 @@ class IslandVisualTourFa {
     @get:Rule
     val rule = createComposeRule()
 
+    private var hostView: View? = null
+
     private fun snap(name: String) {
         // captureToImage() cannot work under Robolectric (its forceRedraw waits on a frame
         // callback that never fires there), so we draw the host view into a software bitmap
         // ourselves; NATIVE graphics mode rasterizes every draw op for real.
         val dir = File("build/tour").apply { mkdirs() }
-        val node = rule.onRoot().fetchSemanticsNode("Failed to resolve root node for capture")
-        val view = (node.root as ViewRootForTest).view
+        val view = requireNotNull(hostView) { "Host view not captured from composition" }
         check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
@@ -360,6 +365,7 @@ class IslandVisualTourFa {
     @Test
     fun homeFa() {
         rule.setContent {
+            hostView = LocalView.current
             SmartIslandTheme(darkTheme = false, themeMode = "light") {
                 Surface(Modifier.fillMaxSize()) {
                     Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
@@ -389,6 +395,7 @@ class IslandVisualTourFa {
     @Test
     fun whatsNewFa() {
         rule.setContent {
+            hostView = LocalView.current
             SmartIslandTheme(darkTheme = false, themeMode = "light") {
                 Surface(Modifier.fillMaxSize()) { WhatsNewDialog(onDismiss = {}) }
             }

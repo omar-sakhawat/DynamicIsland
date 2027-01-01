@@ -1,0 +1,387 @@
+/*
+ * Smart Island (2026)
+ * © Animesh Gupta — github.com/agupta07505
+ * Licensed under the GNU GPL v3 License
+ * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
+ */
+
+package com.dynamicisland.ui
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Event
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import org.robolectric.RobolectricTestRunner
+import com.dynamicisland.data.SmartIslandSettings
+import com.dynamicisland.model.IslandMode
+import com.dynamicisland.model.IslandNotification
+import com.dynamicisland.model.TransferKind
+import com.dynamicisland.ui.components.CollapsibleCard
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+import java.io.FileOutputStream
+
+/**
+ * Visual tour: renders every major surface under Robolectric native graphics and saves real PNGs to
+ * build/tour, so a human (or CI artifact) can review pixels — the closest a sandbox gets to a device.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-420dpi")
+class IslandVisualTour {
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    private fun snap(name: String) {
+        val dir = File("build/tour").apply { mkdirs() }
+        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        FileOutputStream(File(dir, "$name.png")).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+    }
+
+    private fun notification(
+        title: String,
+        text: String,
+        mode: IslandMode,
+        category: String? = null,
+        progress: Int = 0,
+        progressMax: Int = 0,
+        position: Long? = null,
+        duration: Long? = null,
+        playing: Boolean = false,
+        timerLeft: Long? = null,
+        timerTotal: Long? = null,
+        stopwatch: Long? = null,
+        transfer: TransferKind = TransferKind.DOWNLOAD
+    ) = IslandNotification(
+        key = "tour:$mode",
+        packageName = "com.tour",
+        appName = "تور",
+        title = title,
+        text = text,
+        timeMillis = System.currentTimeMillis(),
+        mode = mode,
+        category = category,
+        progress = progress,
+        progressMax = progressMax,
+        mediaPositionMs = position,
+        mediaDurationMs = duration,
+        mediaIsPlaying = playing,
+        timerRemainingSeconds = timerLeft,
+        timerTotalMs = timerTotal,
+        stopwatchElapsedSeconds = stopwatch,
+        transferKind = transfer
+    )
+
+    /** The pill: a dark rounded shell at the real collapsed size, the island content inside. */
+    private fun pillShell(content: @Composable () -> Unit): @Composable () -> Unit = {
+        Box(
+            modifier = Modifier
+                .width(236.dp)
+                .height(44.dp)
+                .background(Color(0xFF14151A), SmartIslandShapes.extraLarge),
+            contentAlignment = Alignment.Center
+        ) { content() }
+    }
+
+    private fun tourIsland(name: String, dark: Boolean, notif: IslandNotification?, mode: IslandMode) {
+        rule.setContent {
+            SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
+                Surface(Modifier.fillMaxSize()) {
+                    Column(Modifier.padding(top = 40.dp, start = 12.dp, end = 12.dp)) {
+                        pillShell() {
+                            IslandCollapsedContent(
+                                mode = mode,
+                                notification = notif,
+                                collapsedAlpha = 1f,
+                                settings = SmartIslandSettings(),
+                                modifier = Modifier.fillMaxSize(),
+                                pillWidthDp = 236f
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        snap(name)
+    }
+
+    private fun appScene(content: @Composable () -> Unit): @Composable () -> Unit = {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) { content() }
+    }
+
+    @Test
+    fun homeLight() {
+        rule.setContent {
+            SmartIslandTheme(darkTheme = false, themeMode = "light") {
+                Surface(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        appScene() {
+                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
+                            MasterPowerCard(
+                                enabled = true, canEnable = true,
+                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
+                                onCheckedChange = {}, onSetupPermissionsClick = {}
+                            )
+                            CollapsibleCard(
+                                title = "رویدادها",
+                                stateKey = "tour-events",
+                                summary = "۱۲ از ۲۴ فعال",
+                                icon = Icons.Rounded.Bolt,
+                                initiallyExpanded = true
+                            ) {
+                                Column(Modifier.fillMaxWidth()) {
+                                    listOf("موسیقی", "تماس‌ها", "اعلان‌ها").forEach { row ->
+                                        Box(
+                                            Modifier.fillMaxWidth().padding(vertical = 10.dp)
+                                        ) { androidx.compose.material3.Text(row) }
+                                    }
+                                }
+                            }
+                            CollapsibleCard(
+                                title = "ساعات سکوت",
+                                stateKey = "tour-quiet",
+                                summary = "۲۲:۰۰ تا ۰۷:۰۰",
+                                icon = Icons.Rounded.Event,
+                                initiallyExpanded = false
+                            ) {}
+                        }
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            StudioBottomNavigationBar(
+                                selectedTab = StudioTab.Studio,
+                                showDemoSection = true,
+                                onTabSelected = {}
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        snap("01_home_light")
+    }
+
+    @Test
+    fun homeDark() {
+        rule.setContent {
+            SmartIslandTheme(darkTheme = true, themeMode = "dark") {
+                Surface(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        appScene() {
+                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
+                            MasterPowerCard(
+                                enabled = true, canEnable = true,
+                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
+                                onCheckedChange = {}, onSetupPermissionsClick = {}
+                            )
+                        }
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            StudioBottomNavigationBar(
+                                selectedTab = StudioTab.Demo,
+                                showDemoSection = true,
+                                onTabSelected = {}
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        snap("02_home_dark")
+    }
+
+    @Test
+    fun musicLight() = tourIsland(
+        "03_music_light", dark = false,
+        notif = notification(
+            title = "مثل گیسو", text = "حامد پهلوی", mode = IslandMode.Music,
+            position = 83_000L, duration = 214_000L, playing = true
+        ), mode = IslandMode.Music
+    )
+
+    @Test
+    fun musicDark() = tourIsland(
+        "04_music_dark", dark = true,
+        notif = notification(
+            title = "مثل گیسو", text = "حامد پهلوی", mode = IslandMode.Music,
+            position = 83_000L, duration = 214_000L, playing = true
+        ), mode = IslandMode.Music
+    )
+
+    @Test
+    fun callRingingLight() = tourIsland(
+        "05_call_light", dark = false,
+        notif = notification(title = "سارا محمدی", text = "در حال زنگ خوردن…", mode = IslandMode.IncomingCall),
+        mode = IslandMode.IncomingCall
+    )
+
+    @Test
+    fun chargingLight() = tourIsland(
+        "06_charging_light", dark = false,
+        notif = notification(title = "شارژر", text = "49%", mode = IslandMode.Battery, category = "battery_plugged_in"),
+        mode = IslandMode.Battery
+    )
+
+    @Test
+    fun chargingDark() = tourIsland(
+        "07_charging_dark", dark = true,
+        notif = notification(title = "شارژر", text = "67%", mode = IslandMode.Battery, category = "battery_plugged_in"),
+        mode = IslandMode.Battery
+    )
+
+    @Test
+    fun batteryFullLight() = tourIsland(
+        "08_battery_full_light", dark = false,
+        notif = notification(title = "شارژر", text = "100%", mode = IslandMode.Battery, category = "battery_full"),
+        mode = IslandMode.Battery
+    )
+
+    @Test
+    fun timerLight() = tourIsland(
+        "09_timer_light", dark = false,
+        notif = notification(
+            title = "تایمر", text = "۵:۰۰", mode = IslandMode.Timer,
+            timerLeft = 300L, timerTotal = 300_000L
+        ),
+        mode = IslandMode.Timer
+    )
+
+    @Test
+    fun downloadLight() = tourIsland(
+        "10_download_light", dark = false,
+        notif = notification(
+            title = "دانلود فایل", text = "37%", mode = IslandMode.DownloadUpload,
+            progress = 37, progressMax = 100
+        ),
+        mode = IslandMode.DownloadUpload
+    )
+
+    @Test
+    fun navigationLight() = tourIsland(
+        "11_navigation_light", dark = false,
+        notif = notification(title = "به سمت شمال", text = "۸۰۰ متر", mode = IslandMode.Navigation),
+        mode = IslandMode.Navigation
+    )
+
+    @Test
+    fun bluetoothLight() = tourIsland(
+        "12_bluetooth_light", dark = false,
+        notif = notification(title = "Galaxy Buds", text = "هدفون وصل شد · ۸۳٪", mode = IslandMode.Bluetooth),
+        mode = IslandMode.Bluetooth
+    )
+
+    @Test
+    fun flashlightLight() = tourIsland(
+        "13_flashlight_light", dark = false,
+        notif = null, mode = IslandMode.Flashlight
+    )
+
+    @Test
+    fun hotspotLight() = tourIsland(
+        "14_hotspot_light", dark = false,
+        notif = notification(title = "هات‌اسپات", text = "۳ دستگاه وصل‌اند", mode = IslandMode.Hotspot),
+        mode = IslandMode.Hotspot
+    )
+
+    @Test
+    fun volumeLight() = tourIsland(
+        "15_volume_light", dark = false,
+        notif = notification(title = "Volume", text = "60%", mode = IslandMode.Volume),
+        mode = IslandMode.Volume
+    )
+
+    @Test
+    fun otpLight() = tourIsland(
+        "16_otp_light", dark = false,
+        notif = notification(title = "کد تأیید", text = "بانک ملت: کد شما ۵۹۲۴۱۳", mode = IslandMode.Notification),
+        mode = IslandMode.Notification
+    )
+}
+
+/** The same tour in Persian and RTL: strings, digits and mirrored layouts. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-420dpi-fa")
+class IslandVisualTourFa {
+
+    @get:Rule
+    val rule = createComposeRule()
+
+    private fun snap(name: String) {
+        val dir = File("build/tour").apply { mkdirs() }
+        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        FileOutputStream(File(dir, "$name.png")).use { out ->
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
+        }
+    }
+
+    @Test
+    fun homeFa() {
+        rule.setContent {
+            SmartIslandTheme(darkTheme = false, themeMode = "light") {
+                Surface(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
+                            MasterPowerCard(
+                                enabled = false, canEnable = true,
+                                overlayGranted = true, notificationGranted = true, batteryIgnored = false,
+                                onCheckedChange = {}, onSetupPermissionsClick = {}
+                            )
+                        }
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            StudioBottomNavigationBar(
+                                selectedTab = StudioTab.Position,
+                                showDemoSection = true,
+                                onTabSelected = {}
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        val width = LocalConfiguration.current.screenWidthDp
+        println("tour: screen width dp=$width")
+        snap("17_home_fa")
+    }
+
+    @Test
+    fun whatsNewFa() {
+        rule.setContent {
+            SmartIslandTheme(darkTheme = false, themeMode = "light") {
+                Surface(Modifier.fillMaxSize()) { WhatsNewDialog(onDismiss = {}) }
+            }
+        }
+        rule.waitForIdle()
+        snap("18_whatsnew_fa")
+    }
+}

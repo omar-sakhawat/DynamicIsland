@@ -152,3 +152,11 @@
 | ۱ | **همهٔ ردیف‌های هر گروه دمو روی هم افتاده بودند** (اسکرین‌شات ۱۷۴۳۵۴) | بازنویسی ۱.۰.۴: ردیف‌ها مستقیم داخل Boxِ محتوای CollapsibleCard ریخته می‌شدند — Box بچه‌ها را overlay می‌کند | پوشش همهٔ ردیف‌ها با Column |
 | ۲ | «Burst / Call over music / Rules» انگلیسی | PulseScenario در util با رشتهٔ هاردکد | titleRes/hintRes + کلیدهای فارسی (انفجار/تماس روی موزیک/قواعد صف) |
 | ۳ | «5 samples / 3 showing» | هاردکد | demo_summary_samples/showing با قالب فارسی |
+
+## ۱۲. نسخهٔ ۱.۰.۹ — بازطراحی M3 Expressive (انتخاب کاربر: سبک expressive، همه‌جا، تم روشن+تیره)
+| # | تغییر | جزئیات |
+|---|---|---|
+| ۱ | Material You پیش‌فرض روشن | پالت داینامیک از والپpaper روی اندروید ۱۲+؛ روی ۸–۱۱ پالت Expressive از رنگ accent (سازگار با minSdk 26) |
+| ۲ | شکل‌های Expressive | `SmartIslandShapes` به MaterialTheme داده شد — همهٔ دکمه‌ها/دیالوگ‌ها/چیپ‌ها گوشه‌های نرم‌تر ۱۰–۳۲dp می‌گیرند |
+| ۳ | توکن‌های ظاهر | CardCornerRadius ۲۴، Inner/Pill ۱۶، Search ۳۲، پدینگ و فاصله‌ها هوادارتر |
+| ۴ | تایپوگرافی Expressive | headlineMedium ۲۸sp و مقیاس به‌روزشده؛ فاصلهٔ خطوط بدنه برای خوانایی فارسی بیشتر |

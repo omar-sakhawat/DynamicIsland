@@ -144,7 +144,8 @@ data class SmartIslandSettings(
     /** App theme: "system" (follow the phone), "light" or "dark". */
     val themeMode: String = "system",
     val liquidGlassTheme: Boolean = false,
-    val materialYou: Boolean = false,
+    /** 1.0.9: on by default — wallpaper palette on Android 12+, expressive accent palette on 8-11. */
+    val materialYou: Boolean = true,
     val accentColor: Long = DEFAULT_ACCENT_COLOR,
     val expandedTheme: String = EXPANDED_THEME_DARK,
     /** Font id in [VALID_FONTS] or `custom:<file name>`. */

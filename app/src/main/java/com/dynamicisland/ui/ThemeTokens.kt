@@ -20,31 +20,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal object AppDesignTokens {
-    val CardCornerRadius = 20.dp
-    val InnerCornerRadius = 14.dp
-    val PillCornerRadius = 14.dp
-    val SearchCornerRadius = 28.dp
-    val CardPadding = 16.dp
-    val GroupSpacing = 12.dp
-    val SectionSpacing = 16.dp
+    // 1.0.9: M3 Expressive — larger, softer corners and airier grouping
+    val CardCornerRadius = 24.dp
+    val InnerCornerRadius = 16.dp
+    val PillCornerRadius = 16.dp
+    val SearchCornerRadius = 32.dp
+    val CardPadding = 18.dp
+    val GroupSpacing = 14.dp
+    val SectionSpacing = 18.dp
 }
 
 internal val SmartIslandTypography = Typography(
     headlineMedium = TextStyle(
-        fontSize = 26.sp,
-        lineHeight = 32.sp,
+        fontSize = 28.sp,
+        lineHeight = 34.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = (-0.3).sp
+        letterSpacing = (-0.4).sp
     ),
     headlineSmall = TextStyle(
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
+        fontSize = 23.sp,
+        lineHeight = 29.sp,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = (-0.2).sp
+        letterSpacing = (-0.25).sp
     ),
     titleLarge = TextStyle(
         fontSize = 20.sp,
-        lineHeight = 26.sp,
+        lineHeight = 27.sp,
         fontWeight = FontWeight.SemiBold,
         letterSpacing = (-0.15).sp
     ),
@@ -68,15 +69,15 @@ internal val SmartIslandTypography = Typography(
     ),
     bodyMedium = TextStyle(
         fontSize = 14.sp,
-        lineHeight = 20.sp,
+        lineHeight = 21.sp,
         fontWeight = FontWeight.Normal,
-        letterSpacing = 0.15.sp
+        letterSpacing = 0.12.sp
     ),
     bodySmall = TextStyle(
         fontSize = 12.5.sp,
-        lineHeight = 17.sp,
+        lineHeight = 18.sp,
         fontWeight = FontWeight.Normal,
-        letterSpacing = 0.2.sp
+        letterSpacing = 0.18.sp
     ),
     labelLarge = TextStyle(
         fontSize = 14.sp,

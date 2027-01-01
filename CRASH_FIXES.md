@@ -97,6 +97,41 @@ Certificate SHA-256: `6b02dabcf87eacd0f22d9cb9e72c9f5873e948bff23b61de13bb43c2eb
 If the app still crashes on the A80, a dedicated crash-report screen from the `:crash` process
 automatically appears with the exact stack trace and a Share button — no ADB or root needed.
 
+### Shizuku one-tap setup on Samsung One UI / Android 11 (fixed in 1.0.2)
+
+Real-world test on the Galaxy A80 confirmed the app no longer crashes, but the Shizuku one-tap
+setup reported "راه‌اندازی Shizuku ناموفق بود: Shizuku command failed (exit 255)" because several
+commands in the auto-grant script are Xiaomi/HyperOS- or newer-API-specific and **do not exist on
+Samsung One UI / Android 11**:
+
+| Command | Error on Galaxy A80 / Android 11 | Why |
+| --- | --- | --- |
+| `appops set pkg ACCESS_RESTRICTED_SETTINGS allow` | `Error: Unknown operation string: ACCESS_RESTRICTED_SETTINGS` | HyperOS/MIUI restriction op |
+| `appops set pkg AUTO_START allow` | `Error: Unknown operation string: AUTO_START` | Xiaomi autostart op (Samsung has none) |
+| `pm grant pkg android.permission.BLUETOOTH_CONNECT` | `Unknown permission: android.permission.BLUETOOTH_CONNECT` | runtime permission only since Android 12 |
+| `pm grant pkg android.permission.POST_NOTIFICATIONS` | `Unknown permission: android.permission.POST_NOTIFICATIONS` | runtime permission only since Android 13 |
+| `pm grant`/`appops` `RECEIVE_SENSITIVE_NOTIFICATIONS` | `Unknown permission` / `Unknown operation string` | AOSP 12+/OEM op |
+
+Because the script is joined with `;` every command still ran, but the last command's exit code
+(255) made `runShizukuCommands` report the whole setup as failed. In 1.0.2:
+
+- OEM/API-specific app ops and runtime-permission grants run **best-effort**
+  (`2>/dev/null || true`): `ACCESS_RESTRICTED_SETTINGS`, `AUTO_START`, `RUN_IN_BACKGROUND`,
+  `RUN_ANY_IN_BACKGROUND`, `RECEIVE_SENSITIVE_NOTIFICATIONS`, `BLUETOOTH_CONNECT`,
+  `POST_NOTIFICATIONS`, `allow_listener`, `allow_dnd`, `GET_USAGE_STATS`, location grants,
+  `set-standby-bucket`, `deviceidle whitelist`.
+- `runShizukuCommands` additionally filters benign `Unknown operation string` /
+  `Unknown permission` / `Unknown command` lines and Java stack frames before deciding a script
+  failed, so a missing op can no longer abort the setup.
+- The commands that actually make the island work (`settings put secure
+  enabled_accessibility_services`, `accessibility_enabled`,
+  `enabled_notification_listeners`, `SYSTEM_ALERT_WINDOW`, `WRITE_SETTINGS`,
+  `BIND_ACCESSIBILITY_SERVICE`, `POST_NOTIFICATION`) are still strict — a real failure there
+  still reports.
+- On Samsung the equivalent of Xiaomi's `AUTO_START` is **Settings → Apps → Dynamic Island →
+  Battery → Unrestricted**; the setup's standby-bucket + battery-whitelist part covers the same
+  need.
+
 A signed `1.0.0` APK (`DynamicIsland-1.0.0.apk`) was produced by binary-patching the upstream
 v7.9.2 release: manifest/smali/resources package rename to `com.dynamicisland`, Persian strings,
 Dynamic Island branding, and a `try/catch Throwable` guard around `SmartIslandApp.onCreate()`.

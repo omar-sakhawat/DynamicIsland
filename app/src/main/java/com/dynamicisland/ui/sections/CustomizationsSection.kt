@@ -240,11 +240,11 @@ private fun MoodsCard(
     scope: CoroutineScope
 ) {
     val moods = listOf(
-        IslandMood(0xFFFF9500, 0xFFFF375F, 0xFF34C759, 0xFFFF9500),
-        IslandMood(0xFF8E8E93, 0xFF5E5CE6, 0xFF30D158, 0xFF8E8E93),
-        IslandMood(0xFF0A84FF, 0xFF64D2FF, 0xFF30D158, 0xFF0A84FF),
-        IslandMood(0xFFFF375F, 0xFFFF6482, 0xFFFF9F0A, 0xFFFF375F),
-        IslandMood(0xFF30D158, 0xFF63E6BE, 0xFF32D74B, 0xFF30D158)
+        IslandMood(0xFFFF9500, 0xFFFF375F, 0xFF34C759, 0xFF30D158, 0xFFFF9500),
+        IslandMood(0xFF8E8E93, 0xFF5E5CE6, 0xFF30D158, 0xFF30D158, 0xFF8E8E93),
+        IslandMood(0xFF0A84FF, 0xFF64D2FF, 0xFF30D158, 0xFF30D158, 0xFF0A84FF),
+        IslandMood(0xFFFF375F, 0xFFFF6482, 0xFFFF9F0A, 0xFF30D158, 0xFFFF375F),
+        IslandMood(0xFF30D158, 0xFF63E6BE, 0xFF32D74B, 0xFF30D158, 0xFF30D158)
     )
     SettingsCard {
         Column(
@@ -289,6 +289,7 @@ private fun MoodsCard(
     }
 }
 
+@Composable
 private fun PillLookCard(
     settings: SmartIslandSettings,
     repository: SmartIslandSettingsRepository,

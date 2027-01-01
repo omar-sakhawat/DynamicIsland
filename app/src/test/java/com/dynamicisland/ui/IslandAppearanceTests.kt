@@ -7,6 +7,7 @@
 
 package com.dynamicisland.ui
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
@@ -492,47 +493,56 @@ class FaceIdShapesTest {
 class IslandShellShapeTest {
     private val density = Density(1f)
 
-    private fun rounded(radiusPx: Float, squareTop: Boolean, w: Float, h: Float): Outline.Rounded {
-        val outline = islandShellShape(radiusPx, squareTop).createOutline(Size(w, h), LayoutDirection.Ltr, density)
-        assertTrue(outline is Outline.Rounded)
-        return outline as Outline.Rounded
-    }
-
     @Test
     fun shellCornerClamping() {
-        val roundedR = rounded(radiusPx = 10f, squareTop = false, w = 112f, h = 34f).roundRect
-        assertEquals(10f, roundedR.topLeftCornerRadius.x, 0.001f)
-        assertEquals(10f, roundedR.topRightCornerRadius.x, 0.001f)
-        assertEquals(10f, roundedR.bottomLeftCornerRadius.x, 0.001f)
-        assertEquals(10f, roundedR.bottomRightCornerRadius.x, 0.001f)
+        // 1.0.11 smooth corners: a Generic path whose curves reach every edge of the shell
+        val outline = islandShellShape(10f, squareTop = false)
+            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density)
+        assertTrue(outline is Outline.Generic)
+        val b = (outline as Outline.Generic).path.getBounds()
+        assertEquals(0f, b.left, 0.001f)
+        assertEquals(0f, b.top, 0.001f)
+        assertEquals(112f, b.right, 0.001f)
+        assertEquals(34f, b.bottom, 0.001f)
 
-        val squareTopR = rounded(radiusPx = 22f, squareTop = true, w = 112f, h = 34f).roundRect
-        assertEquals(0f, squareTopR.topLeftCornerRadius.x, 0.001f)
-        assertEquals(0f, squareTopR.topRightCornerRadius.x, 0.001f)
-        // not squeezed to half the height: only the bottom corners share the 34 px
-        assertEquals(22f, squareTopR.bottomLeftCornerRadius.x, 0.001f)
-        assertEquals(22f, squareTopR.bottomRightCornerRadius.x, 0.001f)
+        // a radius beyond half the short side caps into a stadium: bounds stay exact
+        val oversized = islandShellShape(22f, squareTop = false)
+            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertEquals(112f, oversized.path.getBounds().right, 0.001f)
+        assertEquals(34f, oversized.path.getBounds().bottom, 0.001f)
 
-        val oversized = rounded(radiusPx = 22f, squareTop = false, w = 112f, h = 34f).roundRect
-        assertEquals(17f, oversized.topLeftCornerRadius.x, 0.001f)
+        // square top: the edge over the cutout is flat; a rounded top cuts that corner
+        val squareTop = islandShellShape(22f, squareTop = true)
+            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertTrue(squareTop.path.contains(Offset(3f, 1.5f)))
+        val roundedTop = islandShellShape(22f, squareTop = false)
+            .createOutline(Size(112f, 34f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertFalse(roundedTop.path.contains(Offset(3f, 1.5f)))
     }
 
     @Test
     fun shellCornerBounds() {
-        val outline = islandShellShape(-4f, squareTop = false).createOutline(Size(50f, 30f), LayoutDirection.Ltr, density)
-        // all corners 0: the shape reports a plain rectangle
-        assertTrue(outline is Outline.Rectangle)
+        // negative radius clamps to 0: a straight-edge rectangle path
+        val outline = islandShellShape(-4f, squareTop = false)
+            .createOutline(Size(50f, 30f), LayoutDirection.Ltr, density)
+        assertTrue(outline is Outline.Generic)
+        assertTrue(outline.path.contains(Offset(3f, 1f)))
+        assertEquals(50f, outline.path.getBounds().right, 0.001f)
+        assertEquals(30f, outline.path.getBounds().bottom, 0.001f)
 
-        val half = islandShellShape(20f, 0.5f).createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Rounded
-        assertEquals(10f, half.roundRect.topLeftCornerRadius.x, 0.001f)
-        assertEquals(10f, half.roundRect.topRightCornerRadius.x, 0.001f)
-        assertEquals(20f, half.roundRect.bottomLeftCornerRadius.x, 0.001f)
-        assertEquals(20f, half.roundRect.bottomRightCornerRadius.x, 0.001f)
+        // topRoundness clamps: 0.5 → top corners half the bottom ones, so the top corner is cut
+        // while (6, 4) sits inside the shallower curve (inside for top=10, outside for top=20)
+        val half = islandShellShape(20f, 0.5f)
+            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertTrue(half.path.contains(Offset(6f, 4f)))
+        assertFalse(half.path.contains(Offset(3f, 1.5f)))
 
-        val over = islandShellShape(20f, 3f).createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Rounded
-        assertEquals(20f, over.roundRect.topLeftCornerRadius.x, 0.001f)
-        val under = islandShellShape(20f, -1f).createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Rounded
-        assertEquals(0f, under.roundRect.topLeftCornerRadius.x, 0.001f)
+        val over = islandShellShape(20f, 3f)
+            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertFalse(over.path.contains(Offset(6f, 4f)))
+        val under = islandShellShape(20f, -1f)
+            .createOutline(Size(200f, 120f), LayoutDirection.Ltr, density) as Outline.Generic
+        assertTrue(under.path.contains(Offset(3f, 1f)))
     }
 
     @Test

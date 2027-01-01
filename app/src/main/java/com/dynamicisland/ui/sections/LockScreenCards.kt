@@ -7,6 +7,8 @@
 
 package com.dynamicisland.ui.sections
 
+import com.dynamicisland.util.EventTitles
+
 import com.dynamicisland.ui.SettingsDescription
 import com.dynamicisland.ui.SettingsGroupCard
 import androidx.compose.animation.AnimatedVisibility
@@ -414,7 +416,7 @@ private fun ForegroundEventList(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = event.label,
+                            text = EventTitles.label(event),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)
@@ -496,7 +498,7 @@ private fun LockScreenEventList(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = event.label,
+                            text = EventTitles.label(event),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurface,
                             modifier = Modifier.weight(1f)

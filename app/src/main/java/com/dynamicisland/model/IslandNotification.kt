@@ -23,6 +23,10 @@ data class IslandNotification(
     val smallIcon: Bitmap? = null,
     val actionIntents: List<IslandNotificationAction> = emptyList(),
     val category: String? = null,
+    /** Canonical FallbackTitles constant when the app itself generated the title, so pulse logic treats it as a fallback whatever language it is shown in. */
+    val fallbackTitleKey: String? = null,
+    /** Canonical FallbackTitles constant when the app itself generated the title, so pulse logic treats it as a fallback whatever language it is shown in. */
+    val fallbackTitleKey: String? = null,
     val progress: Int = 0,
     val progressMax: Int = 0,
     val mode: IslandMode = IslandMode.Notification,

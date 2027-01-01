@@ -7,6 +7,8 @@
 
 package com.dynamicisland.ui.sections
 
+import com.dynamicisland.util.EventTitles
+
 import com.dynamicisland.ui.SettingsDescription
 import com.dynamicisland.ui.SettingsGroupCard
 import androidx.compose.animation.AnimatedVisibility
@@ -249,12 +251,12 @@ private fun CooldownSystemEventsBlock(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = event.shortLabel,
+                        text = EventTitles.title(event),
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
-                    HintText(event.label)
+                    HintText(EventTitles.label(event))
                 }
                 FilterChip(
                     selected = inCooldown,

@@ -7,6 +7,8 @@
 
 package com.dynamicisland.ui.search
 
+import com.dynamicisland.util.EventTitles
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.BugReport
@@ -116,11 +118,15 @@ private fun SearchIndexBuilder.addEventEntries() {
     IslandEvent.entries.forEach { event ->
         add(
             id = "event.${event.id}",
-            title = event.label,
+            title = str(EventTitles.labelResOf(event)),
             target = SearchTarget.Tab(StudioTab.Studio),
             screen = home,
             icon = iconFor(event),
-            keywords = listOf(event.shortLabel, event.group, "event", "switch", "toggle", "show"),
+            keywords = listOf(
+                str(EventTitles.shortResOf(event)), event.shortLabel,
+                str(EventTitles.groupResOf(event.group)), event.group,
+                "event", "switch", "toggle", "show"
+            ),
             rowKey = eventSearchKey(event)
         )
     }

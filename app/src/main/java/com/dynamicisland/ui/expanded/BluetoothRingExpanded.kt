@@ -148,7 +148,7 @@ internal fun BluetoothRingExpanded(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.PowerSettingsNew,
-                    contentDescription = "Turn off Bluetooth",
+                    contentDescription = stringResource(R.string.cd_turn_off_bluetooth),
                     tint = palette.text,
                     modifier = Modifier.size(20.dp)
                 )

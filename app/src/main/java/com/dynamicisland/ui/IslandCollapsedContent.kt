@@ -260,7 +260,7 @@ internal fun CollapsedGlyphContent(
             ) {
                 Icon(
                     Icons.Rounded.FlashlightOn,
-                    contentDescription = "Flashlight",
+                    contentDescription = stringResource(R.string.cd_flashlight),
                     tint = Color(settings.flashlightColor),
                     modifier = Modifier.size((sizeDp * (14f / 22f)).dp)
                 )

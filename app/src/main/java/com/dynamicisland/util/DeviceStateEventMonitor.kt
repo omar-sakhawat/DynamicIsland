@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.util.PulseTitles
+
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -169,7 +171,7 @@ class DeviceStateEventMonitor(
                 IslandNotification(
                     key = key,
                     packageName = "com.android.systemui",
-                    appName = card.event.shortLabel,
+                    appName = PulseTitles.shortLabel(card.event),
                     title = card.title,
                     text = card.text,
                     category = card.category,

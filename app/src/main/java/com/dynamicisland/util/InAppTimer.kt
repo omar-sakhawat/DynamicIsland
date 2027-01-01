@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.R
+
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
@@ -208,11 +210,12 @@ object InAppTimer {
             key = KEY,
             packageName = app.packageName,
             appName = "Timer",
-            title = FallbackTitles.TIMER,
+            title = app.getString(R.string.fallback_title_timer),
+            fallbackTitleKey = FallbackTitles.TIMER,
             text = when {
-                s.finished -> "Time's up"
-                s.running -> "Running"
-                else -> "Paused"
+                s.finished -> app.getString(R.string.timer_times_up)
+                s.running -> app.getString(R.string.timer_running)
+                else -> app.getString(R.string.timer_paused)
             },
             // A running timer counts down to its end; a paused or finished one does not move
             timeMillis = if (s.running) s.endMs else now + remaining,

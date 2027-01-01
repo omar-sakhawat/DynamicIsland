@@ -188,8 +188,9 @@ class ConnectivityEventMonitor(
                         key = KEY_WIFI_OFF,
                         packageName = "com.android.systemui",
                         appName = "Wi-Fi",
-                        title = lostSsid ?: FallbackTitles.WIFI,
-                        text = "Disconnected",
+                        title = lostSsid ?: context.getString(R.string.fallback_title_wifi),
+                        fallbackTitleKey = FallbackTitles.WIFI,
+                        text = context.getString(R.string.event_disconnected),
                         category = "wifi_disconnected",
                         mode = IslandMode.Bluetooth,
                         timeMillis = System.currentTimeMillis()
@@ -209,8 +210,9 @@ class ConnectivityEventMonitor(
                 key = KEY_WIFI,
                 packageName = "com.android.systemui",
                 appName = "Wi-Fi",
-                title = ssid ?: FallbackTitles.WIFI,
-                text = if (ssid != null) "Connected" else "Wi-Fi connected",
+                title = ssid ?: context.getString(R.string.fallback_title_wifi),
+                fallbackTitleKey = FallbackTitles.WIFI,
+                text = if (ssid != null) context.getString(R.string.event_connected) else context.getString(R.string.fallback_title_wifi),
                 category = "wifi",
                 mode = IslandMode.Bluetooth,
                 timeMillis = System.currentTimeMillis()
@@ -333,8 +335,8 @@ class ConnectivityEventMonitor(
     private fun showVpn(network: Network) {
         vpnJob?.cancel()
         vpnJob = scope.launch {
-            postVpn(FallbackTitles.VPN,
-                if (settingsProvider().allowNetworkChecks) "Finding location…" else "Secure connection active")
+            postVpn(context.getString(R.string.fallback_title_vpn),
+                if (settingsProvider().allowNetworkChecks) context.getString(R.string.vpn_finding_location) else context.getString(R.string.vpn_secure_active))
             if (settingsProvider().allowNetworkChecks) {
                 // tunnel isn't usable right away, so retry a few times
                 var location: String? = null
@@ -346,15 +348,16 @@ class ConnectivityEventMonitor(
                 if (location == null) {
                     quietly { AppLogRecorder.w(TAG, "VPN location lookup failed after $LOOKUP_ATTEMPTS attempts") }
                 }
-                postVpn(location ?: FallbackTitles.VPN,
-                    if (location != null) "VPN connected" else "Secure connection active", autoExpand = false)
+                postVpn(location ?: context.getString(R.string.fallback_title_vpn),
+                    if (location != null) context.getString(R.string.fallback_title_vpn) else context.getString(R.string.vpn_secure_active),
+                    autoExpand = false, isFallbackTitle = location == null)
             }
             delay(TRANSIENT_DISPLAY_MS)
             repository.removeNotification(KEY_VPN)
         }
     }
 
-    private fun postVpn(title: String, text: String, autoExpand: Boolean = true) {
+    private fun postVpn(title: String, text: String, autoExpand: Boolean = true, isFallbackTitle: Boolean = true) {
         repository.postSystemEvent(
             IslandNotification(
                 key = KEY_VPN,
@@ -362,6 +365,7 @@ class ConnectivityEventMonitor(
                 appName = "VPN",
                 title = title,
                 text = text,
+                fallbackTitleKey = if (isFallbackTitle) FallbackTitles.VPN else null,
                 category = "vpn",
                 mode = IslandMode.Bluetooth,
                 timeMillis = System.currentTimeMillis()

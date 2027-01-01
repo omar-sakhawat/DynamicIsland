@@ -7,6 +7,8 @@
 
 package com.dynamicisland.model
 
+import com.dynamicisland.util.PulseTitles
+
 object PulsePeak {
     enum class ValueKind { Text, Clock, Bars, State, Icon, Reading, None }
 
@@ -50,7 +52,7 @@ object PulsePeak {
 
     fun shownChars(card: IslandNotification): Int {
         val title = CallEnds.pulseTitle(card)
-            ?: card.title.ifBlank { IslandEvent.forNotification(card)?.shortLabel.orEmpty() }
+            ?: card.title.ifBlank { PulseTitles.shortLabel(IslandEvent.forNotification(card)) }
         val beside = when (card.mode) {
             IslandMode.Notification, IslandMode.Music -> card.text.take(MESSAGE_MAX_CHARS)
             else -> ""
@@ -83,6 +85,7 @@ object PulsePeak {
     )
 
     fun hasCustomTitle(card: IslandNotification): Boolean {
+        if (card.fallbackTitleKey != null) return false
         val event = IslandEvent.forNotification(card) ?: return false
         return event in OUTSIDE_TITLE_EVENTS && card.title.isNotBlank() && card.title !in FallbackTitles.of(event)
     }
@@ -107,8 +110,8 @@ object PulsePeak {
         val event = IslandEvent.forNotification(card)
         val word = StateWords.of(card)
         val title = CallEnds.pulseTitle(card)
-            ?: if (card.mode == IslandMode.Flashlight) event?.shortLabel.orEmpty().ifBlank { "Flashlight" }
-            else StateWords.pulseTitle(card.title, word, event).ifBlank { event?.shortLabel.orEmpty() }
+            ?: if (card.mode == IslandMode.Flashlight) PulseTitles.shortLabel(event).ifBlank { "Flashlight" }
+            else StateWords.pulseTitle(card.title, word, event).ifBlank { PulseTitles.shortLabel(event) }
         val (kind, value) = if (word != null) ValueKind.State to "" else valueOf(card)
         val message = if (card.mode == IslandMode.Notification) card.text else ""
         val artist = if (card.mode == IslandMode.Music) card.text else ""

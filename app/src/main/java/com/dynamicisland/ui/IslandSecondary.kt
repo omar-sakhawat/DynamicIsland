@@ -695,7 +695,7 @@ internal fun SecondaryBubbleContent(
             ) {
                 Icon(
                     Icons.Rounded.FlashlightOn,
-                    contentDescription = "Flashlight",
+                    contentDescription = stringResource(R.string.cd_flashlight),
                     tint = Color(settings.flashlightColor),
                     modifier = Modifier.size(12.dp)
                 )

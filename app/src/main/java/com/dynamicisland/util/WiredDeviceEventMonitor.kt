@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.R
+
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -131,11 +133,12 @@ class WiredDeviceEventMonitor(
         post(
             key = KEY_USB,
             appName = "USB",
-            title = FallbackTitles.USB_HOST,
+            title = context.getString(R.string.fallback_title_usb_host),
             plugged = connected,
             category = if (connected) "usb_connected" else "usb_disconnected",
             event = event,
-            current = usbJob
+            current = usbJob,
+            fallbackTitleKey = FallbackTitles.USB_HOST
         ).also { usbJob = it }
     }
 
@@ -162,11 +165,14 @@ class WiredDeviceEventMonitor(
         if (isStartupReplay()) return
         val event = if (attached) IslandEvent.USB_CONNECTED else IslandEvent.USB_DISCONNECTED
         if (!settingsProvider().isEventEnabled(event.id)) return
-        val name = device?.productName?.takeIf { it.isNotBlank() } ?: FallbackTitles.USB_DEVICE
+        val customName = device?.productName?.takeIf { it.isNotBlank() }
+        val name = customName ?: context.getString(R.string.fallback_title_usb_device)
         post(
             key = KEY_USB,
             appName = "USB",
             title = name,
+            fallbackTitleKey = if (customName == null) FallbackTitles.USB_DEVICE else null,
+            fallbackTitleKey = if (customName == null) FallbackTitles.USB_DEVICE else null,
             plugged = attached,
             category = if (attached) "usb_connected" else "usb_disconnected",
             event = event,
@@ -183,11 +189,14 @@ class WiredDeviceEventMonitor(
         if (isStartupReplay()) return
         val event = if (plugged) IslandEvent.HEADPHONES_CONNECTED else IslandEvent.HEADPHONES_DISCONNECTED
         if (!settingsProvider().isEventEnabled(event.id)) return
-        val name = device.productName?.toString()?.takeIf { it.isNotBlank() && !isGenericName(it) } ?: FallbackTitles.WIRED_HEADPHONE
+        val customName = device.productName?.toString()?.takeIf { it.isNotBlank() && !isGenericName(it) }
+        val name = customName ?: context.getString(R.string.fallback_title_wired_headphone)
         post(
             key = KEY_HEADPHONES,
             appName = "Headphone",
             title = name,
+            fallbackTitleKey = if (customName == null) FallbackTitles.WIRED_HEADPHONE else null,
+            fallbackTitleKey = if (customName == null) FallbackTitles.WIRED_HEADPHONE else null,
             plugged = plugged,
             category = if (plugged) "headphones_connected" else "headphones_disconnected",
             event = event,
@@ -205,7 +214,8 @@ class WiredDeviceEventMonitor(
         plugged: Boolean,
         category: String,
         event: IslandEvent,
-        current: Job?
+        current: Job?,
+        fallbackTitleKey: String? = null
     ): Job {
         current?.cancel()
         repository.removeNotification(key)
@@ -216,7 +226,8 @@ class WiredDeviceEventMonitor(
                     packageName = "com.android.systemui",
                     appName = appName,
                     title = title,
-                    text = if (plugged) "Connected" else "Disconnected",
+                    fallbackTitleKey = fallbackTitleKey,
+                    text = if (plugged) context.getString(R.string.event_connected) else context.getString(R.string.event_disconnected),
                     category = category,
                     mode = IslandMode.Bluetooth,
                     timeMillis = System.currentTimeMillis()

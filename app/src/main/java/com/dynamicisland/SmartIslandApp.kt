@@ -7,6 +7,8 @@
 
 package com.dynamicisland
 
+import com.dynamicisland.util.PulseTitles
+
 import android.app.Application
 import android.content.Intent
 import android.os.Build
@@ -26,6 +28,8 @@ class SmartIslandApp : Application() {
         // Every startup step is isolated: an OEM-specific failure in one optional initialiser must
         // never take down the whole app before the user can reach Settings (issues #196, #182, #191).
         quietly { AppLogRecorder.restore(this) }
+        quietly { PulseTitles.init(this) }
+        quietly { PulseTitles.init(this) }
         quietly { DoNotDisturbState.init(this) }
         quietly { installCrashLogger() }
         quietly { bypassHiddenApis() }

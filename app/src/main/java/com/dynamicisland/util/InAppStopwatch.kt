@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.R
+
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
@@ -97,8 +99,9 @@ object InAppStopwatch {
             key = KEY,
             packageName = app.packageName,
             appName = "Stopwatch",
-            title = FallbackTitles.STOPWATCH,
-            text = if (s.laps > 0) "Lap ${s.laps}" else "Running",
+            title = app.getString(R.string.fallback_title_stopwatch),
+            fallbackTitleKey = FallbackTitles.STOPWATCH,
+            text = if (s.laps > 0) app.getString(R.string.stopwatch_lap, s.laps) else app.getString(R.string.timer_running),
             timeMillis = now - elapsed,
             actionIntents = actions,
             // A tap on the card does nothing; without this it would open this app

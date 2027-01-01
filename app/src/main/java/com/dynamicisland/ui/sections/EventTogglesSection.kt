@@ -7,6 +7,8 @@
 
 package com.dynamicisland.ui.sections
 
+import com.dynamicisland.util.EventTitles
+
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -232,7 +234,7 @@ private fun EventGroupCard(
 
     val onCount = events.count { isOn(it) }
     CollapsibleCard(
-        title = group,
+        title = EventTitles.group(group),
         stateKey = "events_${if (landscape) "land" else "port"}_$group",
         summary = stringResource(R.string.events_on_summary, onCount, events.size),
         icon = iconFor(events.first()),
@@ -373,7 +375,7 @@ private fun EventTileRows(
         ) {
             rowEvents.forEach { event ->
                 EventTile(
-                    title = event.shortLabel,
+                    title = EventTitles.title(event),
                     icon = iconFor(event),
                     checked = isOn(event),
                     autoExpand = if (event.canSwitchAutoExpand) {

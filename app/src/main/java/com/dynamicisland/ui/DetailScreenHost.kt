@@ -57,6 +57,7 @@ import com.dynamicisland.ui.sections.CustomizationsSection
 import com.dynamicisland.ui.sections.DeveloperOptionsSection
 import com.dynamicisland.ui.sections.FaceIdSettingsSection
 import com.dynamicisland.ui.sections.GesturesSection
+import com.dynamicisland.ui.sections.HelpSection
 import com.dynamicisland.ui.sections.IdleWidgetsSettingsSection
 import com.dynamicisland.ui.sections.NetSpeedSettingsCard
 import com.dynamicisland.ui.sections.NotificationHistorySection
@@ -143,6 +144,7 @@ private fun DetailHeader(
         FeatureDetailSection.NetSpeedSettings -> stringResource(R.string.net_cfg_title)
         FeatureDetailSection.CalendarSettings -> stringResource(R.string.cal_cfg_title)
         FeatureDetailSection.StatusBarHide -> stringResource(R.string.detail_title_status_bar)
+        FeatureDetailSection.Help -> stringResource(R.string.detail_title_help)
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -294,6 +296,18 @@ private fun ColumnScope.DetailBody(
         }
         FeatureDetailSection.StatusBarHide -> {
             StatusBarHideSection(settings = settings, repository = repository)
+        }
+        FeatureDetailSection.Help -> {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+            ) {
+                HelpSection(
+                    onOpenGestures = { onNavigateTo(FeatureDetailSection.GesturesGuide) },
+                    onOpenPermissions = { onNavigateTo(FeatureDetailSection.PermissionsCenter) }
+                )
+            }
         }
     }
 }

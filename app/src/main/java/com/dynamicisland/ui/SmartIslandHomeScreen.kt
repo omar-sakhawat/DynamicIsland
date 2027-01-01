@@ -84,6 +84,7 @@ import com.dynamicisland.ui.sections.AnimationSpeedSection
 import com.dynamicisland.ui.sections.DemoSection
 import com.dynamicisland.ui.sections.EditingProfile
 import com.dynamicisland.ui.sections.EventTogglesSection
+import com.dynamicisland.ui.sections.HelpEntryCard
 import com.dynamicisland.ui.sections.IdleWidgetsSection
 import com.dynamicisland.ui.sections.LandscapeSection
 import com.dynamicisland.ui.sections.LayoutMode
@@ -130,7 +131,8 @@ internal enum class FeatureDetailSection {
     WeatherSettings,
     NetSpeedSettings,
     CalendarSettings,
-    StatusBarHide
+    StatusBarHide,
+    Help
 }
 
 private val IDLE_SETTINGS_PAGES = setOf(
@@ -488,6 +490,8 @@ private fun StudioMainTab(
             onNavigateTo(FeatureDetailSection.PermissionsCenter)
         }
     )
+
+    HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
 
     LayoutModeTabs(
         selected = editing.mode,

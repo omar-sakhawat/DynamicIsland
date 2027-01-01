@@ -7,6 +7,8 @@
 
 package com.dynamicisland.ui.sections
 
+import com.dynamicisland.util.EventTitles
+
 import android.Manifest
 import android.content.Context
 import android.os.Build
@@ -216,7 +218,7 @@ private fun DemoGroupCard(
             val off = !settings.isEventEnabled(event.id)
             val offNote = if (off) stringResource(R.string.demo_disabled_note) else null
             DemoRow(
-                title = if (event == IslandEvent.FACE_UNLOCK) stringResource(R.string.demo_face_id_mix_no_face) else event.label,
+                title = if (event == IslandEvent.FACE_UNLOCK) stringResource(R.string.demo_face_id_mix_no_face) else EventTitles.label(event),
                 subtitle = offNote,
                 event = event,
                 showing = showing,

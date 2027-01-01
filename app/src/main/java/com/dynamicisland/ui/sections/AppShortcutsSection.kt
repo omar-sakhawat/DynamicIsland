@@ -566,7 +566,7 @@ private fun PinnedEntryRow(
         ) {
             Icon(
                 imageVector = Icons.Rounded.Close,
-                contentDescription = "Remove ${app.label}",
+                contentDescription = stringResource(R.string.cd_a11y_remove_app, app.label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp)
             )
@@ -577,7 +577,7 @@ private fun PinnedEntryRow(
         if (canReorder) {
             Icon(
                 imageVector = Icons.Rounded.DragHandle,
-                contentDescription = "Reorder ${app.label}",
+                contentDescription = stringResource(R.string.cd_a11y_reorder_app, app.label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
                     .size(28.dp)
@@ -685,14 +685,14 @@ private fun FolderMemberRow(
         ) {
             Icon(
                 imageVector = Icons.Rounded.Close,
-                contentDescription = "Remove ${member.label}",
+                contentDescription = stringResource(R.string.cd_a11y_remove_app, member.label),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(16.dp)
             )
         }
         Icon(
             imageVector = Icons.Rounded.DragHandle,
-            contentDescription = "Reorder ${member.label}",
+            contentDescription = stringResource(R.string.cd_a11y_reorder_app, member.label),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .size(24.dp)

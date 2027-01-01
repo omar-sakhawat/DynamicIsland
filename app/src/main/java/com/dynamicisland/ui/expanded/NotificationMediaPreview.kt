@@ -43,6 +43,8 @@ import com.dynamicisland.model.CardSteps
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.model.NotificationMedia
 import com.dynamicisland.ui.bounceClick
+import androidx.compose.ui.res.stringResource
+import com.dynamicisland.R
 
 // row height (the picture fills it) and widest picture in the preview step
 internal val PREVIEW_ROW_HEIGHT = 96.dp
@@ -171,7 +173,7 @@ internal fun ExpandedMediaViewer(
         ) {
             Icon(
                 imageVector = Icons.Rounded.KeyboardArrowUp,
-                contentDescription = "Close picture",
+                contentDescription = stringResource(R.string.cd_a11y_close_picture),
                 tint = Color.White,
                 modifier = Modifier.size(22.dp)
             )

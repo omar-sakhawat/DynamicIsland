@@ -32,7 +32,7 @@
     <string name="card_notifications_privacy_status_lock">صفحه قفل</string>
     <string name="card_app_shortcuts_title">میان‌برهای برنامه</string>
     <string name="card_app_shortcuts_desc">برای باز کردن برنامه‌های پین‌شده، قرص جمع‌شده داینامیک آیلند را مدت‌زمانی فشار دهید.</string>
-    <string name="card_app_shortcuts_status">%1$d/8 پین‌شده</string>
+    <string name="card_app_shortcuts_status">%1$d/۸ پین‌شده</string>
     <string name="card_notification_history_title">تاریخچه اعلان‌ها</string>
     <string name="card_notification_history_desc">مرور، جستجو و حذف خودکار اعلان‌های گذشته</string>
     <string name="card_notification_history_status_active">فعال</string>
@@ -386,7 +386,7 @@
     <string name="notch_mode_card_desc">جزیره را به بریدگی بالای سبک آیفون، بدون دایره اضافی، تبدیل می‌کند.</string>
     <string name="toast_notch_mode_enabled">حالت بریدگی آیفون فعال شد</string>
     <string name="toast_notch_mode_disabled">داینامیک آیلند شناور بازگردانده شد</string>
-    <string name="y_offset_locked_notch_mode">در حالت بریدگی، به لبه بالا چسبیده است (0 dp)</string>
+    <string name="y_offset_locked_notch_mode">در حالت بریدگی، به لبه بالا چسبیده است (۰dp)</string>
     <string name="circle_position_card_title">موقعیت حباب دوم</string>
     <string name="circle_position_card_desc">انتخاب کنید که دایره کوچک اضافی در سمت چپ یا راست قرص اصلی قرار گیرد.</string>
     <string name="circle_position_side_camera_note">در سمت مخالف دوربین ثابت است.</string>
@@ -831,7 +831,7 @@
     <string name="weather_cfg_pill_temp_only">فقط دما</string>
     <string name="weather_cfg_pill_feels">احساس دما</string>
     <string name="weather_cfg_pill_text">وضعیت هوا</string>
-    <string name="weather_cfg_pill_desc">آنچه که قرص برای آب‌وهوا نشان می‌دهد. «احساس دما» به صورت ~19° کشیده می‌شود.</string>
+    <string name="weather_cfg_pill_desc">آنچه که قرص برای آب‌وهوا نشان می‌دهد. «احساس دما» به صورت ~۱۹° کشیده می‌شود.</string>
     <string name="weather_cfg_readouts_title">اطلاعات جزیره</string>
     <string name="weather_cfg_readout_high_low">بیشینه / کمینه</string>
     <string name="weather_cfg_readout_rain">احتمال باران</string>
@@ -849,7 +849,7 @@
     <string name="net_cfg_open">تنظیمات سرعت شبکه</string>
     <string name="cal_cfg_open">تنظیمات تقویم</string>
     <string name="net_cfg_title">سرعت شبکه</string>
-    <string name="net_cfg_intro">فقط جهت پرمشغله‌تر را نشان می‌دهد: یک پیکان و یک عدد مانند ↓ 4.2M. وقتی آپلود بیشتر باشد به ↑ تغییر می‌کند.</string>
+    <string name="net_cfg_intro">فقط جهت پرمشغله‌تر را نشان می‌دهد: یک پیکان و یک عدد مانند ↓ ۴٫۲M. وقتی آپلود بیشتر باشد به ↑ تغییر می‌کند.</string>
     <string name="net_cfg_threshold_title">نمایش وقتی ترافیک بالاتر از</string>
     <string name="net_cfg_off">خاموش</string>
     <string name="net_cfg_50k">۵۰ KB/s</string>
@@ -1240,7 +1240,7 @@
     <string name="live_destination">مقصد</string>
     <string name="live_traveled">%1$d%% پیموده‌شده</string>
     <string name="otp_clip_label">کد یک‌بارمصرف</string>
-    <string name="reply_placeholder">پاسخ به %1$s...</string>
+    <string name="reply_placeholder">پاسخ به %1$s…</string>
     <string name="foreground_title">Smart Island فعال است</string>
     <string name="foreground_text">برای باز کردن Smart Island ضربه بزنید</string>
     <string name="event_flashlight_on">چراغ‌قوه روشن شد</string>
@@ -1571,7 +1571,7 @@
     <string name="help_whats_new">چیزهای جدید این نسخه</string>
     <string name="help_whats_new_desc">فهرست تغییراتی که این به‌روزرسانی آورده است.</string>
     <string name="help_replay_tour">پخش دوبارهٔ تور شروع</string>
-    <string name="help_replay_tour_desc">مسیر ۴قدمی کشیدن، بازکردن و تنظیمات.</string>
+    <string name="help_replay_tour_desc">مسیر ۴ قدمی کشیدن، بازکردن و تنظیمات.</string>
     <string name="toggle_screenshot_title">کارت اسکرین‌شات</string>
     <string name="toggle_screenshot_desc">وقتی اسکرین‌شات می‌گیرید، یک کارت کوتاه روی جزیره می‌آید.</string>
     <string name="toggle_pulse_haptic_title">لرزش روی کارت جدید</string>
@@ -1605,10 +1605,10 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>معروف‌ترین تعامل iOS، حالا در اسمارت آیلند: پرشدن سیال شارژ — قرص از پایین با سطح باتری شما پر می‌شود، با خط سطح و موج نورِ آرام</item>
-        <item>پرشدن موقع شارژ زنده پیش می‌رود، موقع وصل‌کردن با فنر بالا می‌آید و موقع پر شدن آرام می‌گیرد</item>
-        <item>رنگ‌آگاه: پرشدن از رنگ باتری شما استفاده می‌کند تا با تم انتخابی هماهنگ باشد</item>
-        <item>زیر کاپوت: کار شکل نرم ۱.۰.۱۱ حفظ شده — کلیپ، سایه و هاله کاملاً هم‌خوان‌اند</item>
+        <item>ممیزی فارسی: TalkBack حالا فارسی حرف می‌زند — ۴۵ برچسب دسترس‌پذیری در سراسر جزیره بومی‌سازی شد</item>
+        <item>اعداد فارسی به‌صورت پیش‌فرض روشن شدند: درصد باتری، تایمرها و ساعات سکوت با ارقام فارسی خوانده می‌شوند (کلید در تنظیمات هست)</item>
+        <item>شش اصلاح متنی فارسی: سه‌نقطهٔ درست، فاصله‌های جاافتاده و نمونه‌های عددی با ارقام فارسی</item>
+        <item>بقیه سر جایشان: گوشه‌های نرم جزیره، پرشدن سیال شارژ و اسکراب زنده</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
@@ -1642,4 +1642,45 @@
     <string name="demo_scenario_call_hint">موزیک پالس می‌گیرد، بعد زنگ تماس آن را قطع و جزیره را باز می‌کند</string>
     <string name="demo_scenario_rules_title">قواعد صف</string>
     <string name="demo_scenario_rules_hint">یک رویداد زنده، بعد یک پیام، و جفت‌هایی که جای هم را در صف می‌گیرند</string>
+
+    <!-- 1.0.13: برچسب‌های دسترس‌پذیری TalkBack -->
+    <string name="cd_a11y_hotspot">هات‌اسپات</string>
+    <string name="cd_a11y_connection">اتصال</string>
+    <string name="cd_a11y_bluetooth">بلوتوث</string>
+    <string name="cd_a11y_bluetooth_device">دستگاه بلوتوث</string>
+    <string name="cd_a11y_bluetooth_image">تصویر دستگاه بلوتوث</string>
+    <string name="cd_a11y_battery">باتری</string>
+    <string name="cd_a11y_battery_level">سطح باتری</string>
+    <string name="cd_a11y_earbuds">هدفون‌ها</string>
+    <string name="cd_a11y_volume">صدا</string>
+    <string name="cd_a11y_destination">مقصد</string>
+    <string name="cd_a11y_turn_direction">جهت گردش</string>
+    <string name="cd_a11y_done">انجام شد</string>
+    <string name="cd_a11y_timer">تایمر</string>
+    <string name="cd_a11y_stopwatch">کرنومتر</string>
+    <string name="cd_a11y_flashlight">چراغ‌قوه</string>
+    <string name="cd_a11y_brightness">روشنایی</string>
+    <string name="cd_a11y_strobe_hz">تناوب چشمک بر حسب هرتز</string>
+    <string name="cd_a11y_open_app">باز کردن برنامه</string>
+    <string name="cd_a11y_album_art">پس‌زمینهٔ کاور آلبوم</string>
+    <string name="cd_a11y_close_picture">بستن تصویر</string>
+    <string name="cd_a11y_send_reply">ارسال پاسخ</string>
+    <string name="cd_a11y_cancel">انصراف</string>
+    <string name="cd_a11y_toggle_mute">تغییر وضعیت بی‌صدا</string>
+    <string name="cd_a11y_privacy_shield">سپر حریم خصوصی</string>
+    <string name="cd_a11y_check">بررسی</string>
+    <string name="cd_a11y_changelogs">فهرست تغییرات</string>
+    <string name="cd_a11y_contributors">مشارکت‌کنندگان</string>
+    <string name="cd_a11y_commits">کامیت‌ها</string>
+    <string name="cd_a11y_app_logo">نشان برنامه</string>
+    <string name="cd_a11y_auto_delete_period">دورهٔ حذف خودکار</string>
+    <string name="cd_a11y_selected">انتخاب‌شده</string>
+    <string name="cd_a11y_clear_app_filter">پاک کردن فیلتر برنامه</string>
+    <string name="cd_a11y_close">بستن</string>
+    <string name="cd_a11y_delete_entry">حذف رکورد</string>
+    <string name="cd_a11y_active">فعال</string>
+    <string name="cd_a11y_remove_app">حذف %1$s</string>
+    <string name="cd_a11y_reorder_app">تغییر ترتیب %1$s</string>
+    <string name="cd_a11y_title_settings">تنظیمات %1$s</string>
+    <string name="cd_a11y_delete_all_from">حذف همهٔ %1$s</string>
 </resources>

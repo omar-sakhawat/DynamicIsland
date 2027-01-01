@@ -194,7 +194,7 @@ private fun PrivacyShieldCard() {
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Security,
-                    contentDescription = "Privacy Shield",
+                    contentDescription = stringResource(R.string.cd_a11y_privacy_shield),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp)
                 )

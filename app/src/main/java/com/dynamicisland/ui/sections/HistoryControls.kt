@@ -308,7 +308,7 @@ private fun RetentionRow(
             ) {
                 Icon(
                     Icons.Rounded.FilterList,
-                    contentDescription = "Auto-delete period",
+                    contentDescription = stringResource(R.string.cd_a11y_auto_delete_period),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(16.dp)
                 )
@@ -347,7 +347,7 @@ private fun RetentionRow(
                             {
                                 Icon(
                                     Icons.Rounded.Check,
-                                    contentDescription = "Selected",
+                                    contentDescription = stringResource(R.string.cd_a11y_selected),
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(16.dp)
                                 )
@@ -475,7 +475,7 @@ private fun ActiveFilterBadge(appName: String, onClear: () -> Unit) {
                 onClick = onClear,
                 modifier = Modifier.size(20.dp)
             ) {
-                Icon(Icons.Rounded.Close, contentDescription = "Clear app filter",
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_a11y_clear_app_filter),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(14.dp))
             }
         }

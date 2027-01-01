@@ -77,6 +77,7 @@ import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.ui.modeFallbackIcon
 import kotlinx.coroutines.delay
 import com.dynamicisland.ui.IslandText as Text
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun BluetoothExpanded(
@@ -175,7 +176,7 @@ private fun RowScope.ConnectionInfo(
         ) {
             Icon(
                 imageVector = connectivityLeadingIcon(category),
-                contentDescription = "Connection",
+                contentDescription = stringResource(R.string.cd_a11y_connection),
                 tint = accent,
                 modifier = Modifier.size(24.dp)
             )
@@ -314,7 +315,7 @@ private fun BluetoothTrailing(
     } else {
         Image(
             painter = painterResource(id = R.drawable.ic_bluetooth_device),
-            contentDescription = "Bluetooth Device Image",
+            contentDescription = stringResource(R.string.cd_a11y_bluetooth_image),
             modifier = Modifier
                 .size(46.dp)
                 .clip(RoundedCornerShape(12.dp))
@@ -357,7 +358,7 @@ private fun BatterySwitchGlyph(
                 ) {
                     Icon(
                         imageVector = batteryIcon,
-                        contentDescription = "Battery Level",
+                        contentDescription = stringResource(R.string.cd_a11y_battery_level),
                         tint = batteryColor,
                         modifier = Modifier.size(18.dp)
                     )
@@ -380,7 +381,7 @@ private fun BatterySwitchGlyph(
             ) {
                 Icon(
                     imageVector = Icons.Rounded.Headphones,
-                    contentDescription = "Earbuds",
+                    contentDescription = stringResource(R.string.cd_a11y_earbuds),
                     tint = Color(settings.bluetoothColor),
                     modifier = Modifier.size(24.dp)
                 )

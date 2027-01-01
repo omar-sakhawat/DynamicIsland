@@ -307,7 +307,7 @@ private fun ReplyInputRow(
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Rounded.Send,
-                contentDescription = "Send Reply",
+                contentDescription = stringResource(R.string.cd_a11y_send_reply),
                 tint = if (replyText.isNotBlank()) Color.White else LocalIslandPalette.current.textTertiary,
                 modifier = Modifier.size(16.dp)
             )
@@ -323,7 +323,7 @@ private fun ReplyInputRow(
         ) {
             Icon(
                 imageVector = Icons.Rounded.Close,
-                contentDescription = "Cancel",
+                contentDescription = stringResource(R.string.cd_a11y_cancel),
                 tint = LocalIslandPalette.current.textTertiary,
                 modifier = Modifier.size(16.dp)
             )

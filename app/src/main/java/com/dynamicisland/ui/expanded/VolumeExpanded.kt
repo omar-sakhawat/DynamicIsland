@@ -183,7 +183,7 @@ internal fun VolumeExpanded(
                 ) { icon ->
                     Icon(
                         imageVector = icon,
-                        contentDescription = "Toggle mute",
+                        contentDescription = stringResource(R.string.cd_a11y_toggle_mute),
                         tint = accent,
                         modifier = Modifier.size(20.dp)
                     )

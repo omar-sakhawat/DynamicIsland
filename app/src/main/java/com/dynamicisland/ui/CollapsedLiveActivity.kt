@@ -64,6 +64,8 @@ import com.dynamicisland.util.LiveActivityParser
 import com.dynamicisland.util.NavigationParser
 import com.dynamicisland.util.TurnDirection
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.stringResource
+import com.dynamicisland.R
 
 @Composable
 internal fun CallTimer(postTimeMillis: Long, color: Color) {
@@ -220,7 +222,7 @@ internal fun NavigationCollapsedGlyph(notification: IslandNotification?,
     if (turnDirection == TurnDirection.DESTINATION) {
         Icon(
             imageVector = Icons.Rounded.LocationOn,
-            contentDescription = "Destination",
+            contentDescription = stringResource(R.string.cd_a11y_destination),
             tint = navColor,
             modifier = Modifier
                 .size(navIconDp.dp)
@@ -229,7 +231,7 @@ internal fun NavigationCollapsedGlyph(notification: IslandNotification?,
     } else {
         Icon(
             imageVector = Icons.Rounded.Navigation,
-            contentDescription = "Turn direction",
+            contentDescription = stringResource(R.string.cd_a11y_turn_direction),
             tint = navColor,
             modifier = Modifier
                 .size(navIconDp.dp)
@@ -380,7 +382,7 @@ internal fun DownloadUploadCollapsedRight(
                 if (done) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Done",
+                        contentDescription = stringResource(R.string.cd_a11y_done),
                         tint = doneColor,
                         modifier = Modifier.size(12.dp)
                     )

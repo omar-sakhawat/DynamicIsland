@@ -88,7 +88,7 @@ internal fun ChangelogsHeader(
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Article,
-                    contentDescription = "Changelogs",
+                    contentDescription = stringResource(R.string.cd_a11y_changelogs),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp)
                 )
@@ -225,7 +225,7 @@ internal fun TopContributorsCard(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.People,
-                            contentDescription = "Contributors",
+                            contentDescription = stringResource(R.string.cd_a11y_contributors),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(20.dp)
                         )
@@ -352,7 +352,7 @@ internal fun RecentCommitsCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Commit,
-                        contentDescription = "Commits",
+                        contentDescription = stringResource(R.string.cd_a11y_commits),
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )

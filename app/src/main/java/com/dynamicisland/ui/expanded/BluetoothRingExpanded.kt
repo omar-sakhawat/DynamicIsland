@@ -109,7 +109,7 @@ internal fun BluetoothRingExpanded(
             }
             Icon(
                 imageVector = if (turnedOff) Icons.Rounded.BluetoothDisabled else Icons.Rounded.BluetoothConnected,
-                contentDescription = "Bluetooth",
+                contentDescription = stringResource(R.string.cd_a11y_bluetooth),
                 tint = if (turnedOff) palette.textSecondary else palette.text,
                 modifier = Modifier.size(24.dp)
             )

@@ -62,6 +62,8 @@ import com.dynamicisland.util.TimerClock
 import com.dynamicisland.util.TimerStopwatchParser
 import kotlinx.coroutines.delay
 import com.dynamicisland.ui.IslandText as Text
+import androidx.compose.ui.res.stringResource
+import com.dynamicisland.R
 
 @Composable
 internal fun ScreenRecordingCollapsedGlyph(settings: SmartIslandSettings = SmartIslandSettings.Default,
@@ -179,7 +181,7 @@ internal fun TimerCollapsedGlyph(notification: IslandNotification?,
         }
         Icon(
             imageVector = Icons.Rounded.HourglassBottom,
-            contentDescription = "Timer",
+            contentDescription = stringResource(R.string.cd_a11y_timer),
             tint = timerColor,
             modifier = Modifier
                 .size((sizeDp * (13f / 22f)).dp)
@@ -216,7 +218,7 @@ internal fun StopwatchCollapsedGlyph(notification: IslandNotification?,
         )
         Icon(
             imageVector = Icons.Rounded.AvTimer,
-            contentDescription = "Stopwatch",
+            contentDescription = stringResource(R.string.cd_a11y_stopwatch),
             tint = stopwatchColor,
             modifier = Modifier.size((sizeDp * (12f / 22f)).dp)
         )

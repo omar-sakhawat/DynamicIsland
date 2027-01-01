@@ -286,7 +286,7 @@ private fun CheckUpdatesButton(
             }
             Icon(
                 imageVector = Icons.Rounded.Refresh,
-                contentDescription = "Check",
+                contentDescription = stringResource(R.string.cd_a11y_check),
                 modifier = iconModifier
             )
             Text(

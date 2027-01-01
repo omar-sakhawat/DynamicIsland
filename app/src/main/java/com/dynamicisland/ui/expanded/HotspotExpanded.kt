@@ -157,7 +157,7 @@ private fun HotspotGlyph(glyphFill: Color, glyphTint: Color) {
     ) {
         Icon(
             imageVector = Icons.Rounded.WifiTethering,
-            contentDescription = "Hotspot",
+            contentDescription = stringResource(R.string.cd_a11y_hotspot),
             tint = glyphTint,
             modifier = Modifier.size(22.dp)
         )

@@ -279,7 +279,7 @@ private fun LiveActivityActionRow(notification: IslandNotification?, onOpenNotif
         ) {
             Icon(
                 imageVector = Icons.Rounded.KeyboardArrowDown,
-                contentDescription = "Open App",
+                contentDescription = stringResource(R.string.cd_a11y_open_app),
                 tint = LocalIslandPalette.current.text,
                 modifier = Modifier.size(16.dp)
             )

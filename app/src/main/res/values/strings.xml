@@ -1628,10 +1628,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>iOS\'s best-known interaction, rebuilt for Smart Island: a fluid charging fill — the pill fills bottom-up with your battery level, with a surface line and a slow light sweep</item>
-        <item>The fill follows the level live while charging, springs gently when you plug in, and settles calm when full</item>
-        <item>Colour-aware: the fill uses your battery accent, so it matches the theme you chose</item>
-        <item>Under the hood: the smooth-shell work of 1.0.11 keeps clip, shadow and glow in perfect sync</item>
+        <item>Persian polish sweep: TalkBack now speaks Persian — 45 accessibility labels localized across the island</item>
+        <item>Persian digits on by default: battery percent, timers and quiet hours read in Persian numerals (toggle stays in Settings)</item>
+        <item>Six Persian text fixes: proper ellipsis, missing spaces, and sample values in Persian digits</item>
+        <item>Everything else stays: smooth island corners, the fluid charging fill and live scrubbing</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1665,4 +1665,45 @@
     <string name="demo_scenario_call_hint">Music pulses, then a ringing call cuts it and opens the island</string>
     <string name="demo_scenario_rules_title">Queue rules</string>
     <string name="demo_scenario_rules_hint">A live event, then a message, and pairs that replace each other in the queue</string>
+
+    <!-- 1.0.13: TalkBack accessibility labels (were hardcoded English) -->
+    <string name="cd_a11y_hotspot">Hotspot</string>
+    <string name="cd_a11y_connection">Connection</string>
+    <string name="cd_a11y_bluetooth">Bluetooth</string>
+    <string name="cd_a11y_bluetooth_device">Bluetooth device</string>
+    <string name="cd_a11y_bluetooth_image">Bluetooth device image</string>
+    <string name="cd_a11y_battery">Battery</string>
+    <string name="cd_a11y_battery_level">Battery level</string>
+    <string name="cd_a11y_earbuds">Earbuds</string>
+    <string name="cd_a11y_volume">Volume</string>
+    <string name="cd_a11y_destination">Destination</string>
+    <string name="cd_a11y_turn_direction">Turn direction</string>
+    <string name="cd_a11y_done">Done</string>
+    <string name="cd_a11y_timer">Timer</string>
+    <string name="cd_a11y_stopwatch">Stopwatch</string>
+    <string name="cd_a11y_flashlight">Flashlight</string>
+    <string name="cd_a11y_brightness">Brightness</string>
+    <string name="cd_a11y_strobe_hz">Strobe frequency in hertz</string>
+    <string name="cd_a11y_open_app">Open app</string>
+    <string name="cd_a11y_album_art">Album artwork background</string>
+    <string name="cd_a11y_close_picture">Close picture</string>
+    <string name="cd_a11y_send_reply">Send reply</string>
+    <string name="cd_a11y_cancel">Cancel</string>
+    <string name="cd_a11y_toggle_mute">Toggle mute</string>
+    <string name="cd_a11y_privacy_shield">Privacy shield</string>
+    <string name="cd_a11y_check">Check</string>
+    <string name="cd_a11y_changelogs">Changelogs</string>
+    <string name="cd_a11y_contributors">Contributors</string>
+    <string name="cd_a11y_commits">Commits</string>
+    <string name="cd_a11y_app_logo">App logo</string>
+    <string name="cd_a11y_auto_delete_period">Auto-delete period</string>
+    <string name="cd_a11y_selected">Selected</string>
+    <string name="cd_a11y_clear_app_filter">Clear app filter</string>
+    <string name="cd_a11y_close">Close</string>
+    <string name="cd_a11y_delete_entry">Delete entry</string>
+    <string name="cd_a11y_active">Active</string>
+    <string name="cd_a11y_remove_app">Remove %1$s</string>
+    <string name="cd_a11y_reorder_app">Reorder %1$s</string>
+    <string name="cd_a11y_title_settings">%1$s settings</string>
+    <string name="cd_a11y_delete_all_from">Delete all from %1$s</string>
 </resources>

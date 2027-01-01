@@ -213,7 +213,7 @@ private fun HistoryItemHeader(
         ) {
             Icon(
                 Icons.Rounded.Delete,
-                contentDescription = "Delete entry",
+                contentDescription = stringResource(R.string.cd_a11y_delete_entry),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 modifier = Modifier.size(16.dp)
             )

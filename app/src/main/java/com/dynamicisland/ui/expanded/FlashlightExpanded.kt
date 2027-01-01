@@ -219,7 +219,7 @@ private fun Stage(state: TorchCardState, beamColor: Color, modifier: Modifier) {
                 // Answers the touch itself (a press scale) instead of only after the finger lifts and the colour fades
                 .bounceClick { TorchController.powerTap() }
                 .semantics {
-                    contentDescription = "Flashlight"
+                    contentDescription = stringResource(R.string.cd_a11y_flashlight)
                     role = Role.Button
                     onClick { TorchController.powerTap(); true }
                 }
@@ -294,7 +294,7 @@ private fun BeamZone(state: TorchCardState, beamColor: Color, modifier: Modifier
                 }
             }
             .semantics {
-                contentDescription = "Brightness"
+                contentDescription = stringResource(R.string.cd_a11y_brightness)
                 if (canAdjust) {
                     progressBarRangeInfo = ProgressBarRangeInfo(level.toFloat(), 1f..maxLevel.toFloat(), maxLevel - 1)
                     setProgress { value ->
@@ -484,7 +484,7 @@ private fun StrobeSlider(hz: Int, beamColor: Color) {
                 }
             }
             .semantics {
-                contentDescription = "Strobe frequency in hertz"
+                contentDescription = stringResource(R.string.cd_a11y_strobe_hz)
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     currentHz.toFloat(), TorchCardState.MIN_HZ.toFloat()..TorchCardState.MAX_HZ.toFloat(),
                     TorchCardState.MAX_HZ - TorchCardState.MIN_HZ - 1

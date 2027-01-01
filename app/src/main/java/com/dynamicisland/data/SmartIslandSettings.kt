@@ -341,7 +341,7 @@ data class SmartIslandSettings(
     /** One UI-style border flash when a new card arrives. */
     val edgeGlowPulse: Boolean = false,
     /** Persian digits in numeric readouts (battery percent, timers). */
-    val persianDigits: Boolean = false,
+    val persianDigits: Boolean = true,
     /** First-launch guided tour completed (or dismissed for good). */
     val tourDone: Boolean = false,
     /** Version code the user last saw the "what's new" dialog for. */

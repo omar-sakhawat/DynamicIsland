@@ -255,7 +255,7 @@ private fun HistoryListDialog(
                 )
             }
             IconButton(onClick = onDismiss, modifier = Modifier.size(28.dp)) {
-                Icon(Icons.Rounded.Close, contentDescription = "Close", modifier = Modifier.size(18.dp))
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.cd_a11y_close), modifier = Modifier.size(18.dp))
             }
         }
 
@@ -331,7 +331,7 @@ private fun FilterOptionCard(
 private fun SelectedCheck() {
     Icon(
         Icons.Rounded.Check,
-        contentDescription = "Selected",
+        contentDescription = stringResource(R.string.cd_a11y_selected),
         tint = MaterialTheme.colorScheme.primary,
         modifier = Modifier.size(20.dp)
     )
@@ -452,7 +452,7 @@ private fun DeleteByAppDialog(
                     ) {
                         Icon(
                             Icons.Rounded.Delete,
-                            contentDescription = "Delete all from ${app.appName}",
+                            contentDescription = stringResource(R.string.cd_a11y_delete_all_from, app.appName),
                             tint = MaterialTheme.colorScheme.error,
                             modifier = Modifier.size(18.dp)
                         )

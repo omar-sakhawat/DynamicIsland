@@ -568,7 +568,7 @@ private fun BoxScope.MusicArtworkBackdrop(artworkImage: ImageBitmap, notchFadeAl
     }
     Image(
         bitmap = artworkImage,
-        contentDescription = "Album artwork background",
+        contentDescription = stringResource(R.string.cd_a11y_album_art),
         contentScale = ContentScale.Crop,
             filterQuality = FilterQuality.High,
         modifier = Modifier.matchParentSize()

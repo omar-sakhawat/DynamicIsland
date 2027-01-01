@@ -1,0 +1,59 @@
+name: Android 11 crash capture
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/src/**'
+      - 'app/build.gradle.kts'
+      - '.github/workflows/android11-crash-capture.yml'
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Run on Android 11 emulator and capture logcat
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am start -W -n com.dynamicisland/.MainActivity || true
+            sleep 15
+            adb logcat -d -v threadtime > android11-logcat.txt
+            adb shell dumpsys activity activities | grep -i -E 'dynamicisland|mResumedActivity' > android11-activities.txt || true
+            adb shell run-as com.dynamicisland ls -la files/ > android11-files.txt || true
+            adb shell run-as com.dynamicisland cat files/smartisland_crash_log.txt > android11-crash-log.txt || true
+            echo "=== FATAL EXCEPTIONS ==="
+            grep -n -A 25 -E 'FATAL EXCEPTION|AndroidRuntime|Process: com.dynamicisland.*has died' android11-logcat.txt | head -120 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android11-diagnostics
+          path: |
+            android11-logcat.txt
+            android11-activities.txt
+            android11-files.txt
+            android11-crash-log.txt

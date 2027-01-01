@@ -1,5 +1,5 @@
 accentColor=4283075839
-allowNetworkChecks=true
+allowNetworkChecks=false
 animSpeedLandscape=relaxed
 animSpeedPortrait=relaxed
 appFaceIdEnabled=true

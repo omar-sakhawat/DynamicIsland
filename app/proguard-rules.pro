@@ -1,5 +1,14 @@
 # Smart Island Proguard Rules
 
+# Keep Compose Runtime and library classes.
+# v7.9.0 removed this keep rule together with -dontoptimize; the resulting aggressive R8
+# optimization shrank the release APK from ~9.8 MB to ~3.9 MB and is the prime suspect for
+# ART verification / startup crashes on older Android 10-11 MIUI devices (issues #196, #182).
+# v7.6.0 shipped with these two lines and had no launch-crash reports. Keep shrinking and
+# obfuscation enabled, but skip R8's optimizer.
+-keep class androidx.compose.** { *; }
+-dontoptimize
+
 # Keep DataStore Preferences serializer/keys
 -keep class androidx.datastore.preferences.core.** { *; }
 

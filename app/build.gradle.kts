@@ -5,6 +5,7 @@
  * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
+import java.util.Properties
 import org.gradle.api.file.Directory
 import org.gradle.api.file.FileCollection
 import org.gradle.api.provider.Provider
@@ -26,25 +27,32 @@ plugins {
     id("androidx.baselineprofile")
 }
 
-val signingStoreFile = providers.environmentVariable("SIGNING_STORE_FILE")
-val signingStorePassword = providers.environmentVariable("SIGNING_STORE_PASSWORD")
-val signingKeyAlias = providers.environmentVariable("SIGNING_KEY_ALIAS")
-val signingKeyPassword = providers.environmentVariable("SIGNING_KEY_PASSWORD")
-val hasReleaseSigning = signingStoreFile.isPresent &&
-    signingStorePassword.isPresent &&
-    signingKeyAlias.isPresent &&
-    signingKeyPassword.isPresent
+// Permanent personal release key. Environment variables win; otherwise signing/signing.properties
+// is used automatically so every future ./gradlew assembleRelease keeps the same signature.
+val personalSigningProps = Properties().apply {
+    val f = rootProject.file("signing/signing.properties")
+    if (f.isFile) f.inputStream().use { load(it) }
+}
+fun signingValue(env: String, prop: String): String? =
+    providers.environmentVariable(env).orNull ?: personalSigningProps.getProperty(prop)?.trim()?.takeIf { it.isNotEmpty() }
+
+val signingStoreFile = signingValue("SIGNING_STORE_FILE", "storeFile")
+val signingStorePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword")
+val signingKeyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
+val signingKeyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+val hasReleaseSigning = listOf(signingStoreFile, signingStorePassword, signingKeyAlias, signingKeyPassword)
+    .all { !it.isNullOrEmpty() }
 
 android {
-    namespace = "com.agupta07505.smartisland"
+    namespace = "com.dynamicisland"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.agupta07505.smartisland"
+        applicationId = "com.dynamicisland"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "7.9.2"
+        versionCode = 1
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -53,10 +61,10 @@ android {
         buildConfig = true
     }
 
-    // The app ships five languages; libraries bring dozens more strings files that nobody can pick.
+    // Languages shipped by this personal build (values-fa added for Persian).
     // Add a language here when a values-<code> folder is added.
     androidResources {
-        localeFilters += listOf("en", "es", "ja", "pt-rBR", "zh-rCN")
+        localeFilters += listOf("en", "fa", "es", "ja", "pt-rBR", "zh-rCN")
     }
 
     // No dependency list inside the APK
@@ -79,10 +87,10 @@ android {
     signingConfigs {
         create("release") {
             if (hasReleaseSigning) {
-                storeFile = file(signingStoreFile.get())
-                storePassword = signingStorePassword.get()
-                keyAlias = signingKeyAlias.get()
-                keyPassword = signingKeyPassword.get()
+                storeFile = rootProject.file(signingStoreFile!!)
+                storePassword = signingStorePassword!!
+                keyAlias = signingKeyAlias!!
+                keyPassword = signingKeyPassword!!
             }
         }
     }

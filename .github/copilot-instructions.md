@@ -9,7 +9,7 @@ Dynamic Island-style interface.
 
 Project details:
 
-- Package: `com.agupta07505.smartisland`
+- Package: `com.dynamicisland`
 - Language: Kotlin
 - UI: Jetpack Compose and Material 3
 - Dependency injection: Hilt

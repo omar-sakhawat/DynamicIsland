@@ -6,19 +6,19 @@
   Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
 -->
 <resources>
-    <string name="app_name">Smart Island</string>
+    <string name="app_name">Dynamic Island</string>
     <string name="app_subtitle">A floating island for notifications and live updates.</string>
     <string name="app_description">A floating overlay that shows notifications with interactive controls and animations.</string>
     <string name="info_button_content_description">More information about %1$s</string>
     <string name="info_dialog_close">Close</string>
-    <string name="app_colors_info">Use phone colors or customize Smart Island colors and the glass effect.</string>
-    <string name="island_font_info">Choose the font for Smart Island. You can use different fonts for different types of text.</string>
-    <string name="accessibility_service_label">Smart Island Service</string>
+    <string name="app_colors_info">Use phone colors or customize Dynamic Island colors and the glass effect.</string>
+    <string name="island_font_info">Choose the font for Dynamic Island. You can use different fonts for different types of text.</string>
+    <string name="accessibility_service_label">Dynamic Island Service</string>
     <string name="accessibility_service_description">Lets the island sit above the status bar so you can tap the pill around your camera cutout.</string>
     <string name="tab_studio">Home</string>
     <string name="tab_position">Layout</string>
     <string name="tab_settings">Settings</string>
-    <string name="master_switch_title">Smart Island</string>
+    <string name="master_switch_title">Dynamic Island</string>
     <string name="master_switch_active_desc">Active</string>
     <string name="master_switch_ready_desc">Off, tap to start</string>
     <string name="master_switch_missing_desc">Permissions needed</string>
@@ -33,7 +33,7 @@
     <string name="card_notifications_privacy_title">Notifications &amp; Privacy</string>
     <string name="card_notifications_privacy_status_lock">Lock Screen</string>
     <string name="card_app_shortcuts_title">App Shortcuts</string>
-    <string name="card_app_shortcuts_desc">Long-press the collapsed Smart Island to open pinned apps.</string>
+    <string name="card_app_shortcuts_desc">Long-press the collapsed Dynamic Island to open pinned apps.</string>
     <string name="card_app_shortcuts_status">%1$d/8 pinned</string>
     <string name="card_notification_history_title">Notification History</string>
     <string name="card_notification_history_desc">Browse, search &amp; auto-delete past notifications</string>
@@ -62,7 +62,7 @@
     <string name="btn_checking_for_updates">Checking for updates…</string>
     <string name="changelogs_title">Release notes</string>
     <string name="changelogs_desc">See new features and changes in each version.</string>
-    <string name="status_up_to_date">Smart Island is up to date</string>
+    <string name="status_up_to_date">Dynamic Island is up to date</string>
     <string name="btn_download_apk">Download APK</string>
     <string name="detail_title_permissions_center">Permissions &amp; Setup</string>
     <string name="detail_title_support_community">Support &amp; Feedback</string>
@@ -73,13 +73,13 @@
     <string name="shizuku_success">Permissions granted via Shizuku</string>
     <string name="shizuku_failed">Shizuku setup failed: %1$s</string>
     <string name="perm_accessibility_title">Accessibility Overlay</string>
-    <string name="perm_accessibility_desc">Lets Smart Island float above the status bar and camera hole</string>
+    <string name="perm_accessibility_desc">Lets Dynamic Island float above the status bar and camera hole</string>
     <string name="perm_notification_title">Notification Access</string>
     <string name="perm_notification_desc">Reads messages, calls, media info and live alerts</string>
     <string name="perm_bluetooth_title">Nearby devices</string>
     <string name="perm_bluetooth_desc">Detects Bluetooth connections to show device events</string>
     <string name="perm_battery_title">Unrestricted Battery Usage</string>
-    <string name="perm_battery_desc">Keeps Smart Island working reliably in the background</string>
+    <string name="perm_battery_desc">Keeps Dynamic Island working reliably in the background</string>
     <string name="perm_status_granted">Granted</string>
     <string name="perm_status_action_required">Action required</string>
     <string name="btn_open">Open</string>
@@ -201,7 +201,7 @@
     <string name="lock_screen_title">Lock Screen &amp; Privacy Guard</string>
     <string name="lock_screen_desc">Island behaviour while locked, and notification privacy</string>
     <string name="toggle_show_lock_screen_title">Show Island on Lock Screen</string>
-    <string name="toggle_show_lock_screen_desc">Keep Smart Island floating when device is locked</string>
+    <string name="toggle_show_lock_screen_desc">Keep Dynamic Island floating when device is locked</string>
     <string name="privacy_level_title">Lock Screen Content Privacy Level</string>
     <string name="privacy_app_icon_only">App Icon Only (Private)</string>
     <string name="privacy_full_content">Full Content Preview</string>
@@ -230,7 +230,7 @@
     <string name="toggle_bluetooth_battery_title">Bluetooth Battery &amp; Earbuds Animation</string>
     <string name="toggle_bluetooth_battery_desc">Show device battery level, alternating with the earbuds icon</string>
     <string name="notification_cooldown_title">Repeated notification delay</string>
-    <string name="notification_cooldown_desc">If one app sends many notifications quickly, Smart Island waits, then shows the latest one.</string>
+    <string name="notification_cooldown_desc">If one app sends many notifications quickly, Dynamic Island waits, then shows the latest one.</string>
     <string name="toggle_enable_cooldown_title">Delay repeated notifications</string>
     <string name="toggle_enable_cooldown_desc">Turn this on to delay repeated notifications from the same app.</string>
     <string name="cooldown_duration_title">Delay duration: %1$d min</string>
@@ -249,13 +249,13 @@
     <string name="search_installed_apps">Search installed applications…</string>
     <string name="no_installed_apps_found">No installed apps found</string>
     <string name="no_apps_matching_query">No apps matching \"%1$s\"</string>
-    <string name="option_island_notifications">Smart Island Notifications</string>
+    <string name="option_island_notifications">Dynamic Island Notifications</string>
     <string name="option_island_notifications_desc">Show this app\'s notifications in the island</string>
     <string name="option_island_sound">Island Notification Sound</string>
-    <string name="option_island_sound_desc">Play sound effect when this app alerts in Smart Island</string>
+    <string name="option_island_sound_desc">Play sound effect when this app alerts in Dynamic Island</string>
     <string name="option_cooldown_bypass">Show notifications right away</string>
     <string name="option_cooldown_bypass_desc">Always show notifications from this app right away, even when many arrive at once.</string>
-    <string name="tag_excluded_from_island">Hidden from Smart Island</string>
+    <string name="tag_excluded_from_island">Hidden from Dynamic Island</string>
     <string name="tag_sound_muted">Sound Muted</string>
     <string name="history_title">Notification History</string>
     <string name="history_desc">Browse and search past notifications by day, with auto-delete</string>
@@ -287,9 +287,9 @@
     <string name="toggle_recent_apps_desc_granted">Adds a Recents page to quick-launch. Swipe sideways to switch pages.</string>
     <string name="toggle_recent_apps_desc_needed">Usage stats permission required for recent apps</string>
     <string name="pinned_apps_title">Pinned Applications</string>
-    <string name="pinned_apps_description">To open pinned apps, long-press the collapsed Smart Island. If the camera cutout is in the middle, long-press an icon instead. You can pin up to 8 apps and drag one app onto another to make a folder of up to 4 apps.</string>
+    <string name="pinned_apps_description">To open pinned apps, long-press the collapsed Dynamic Island. If the camera cutout is in the middle, long-press an icon instead. You can pin up to 8 apps and drag one app onto another to make a folder of up to 4 apps.</string>
     <string name="pinned_apps_empty_title">No apps pinned yet</string>
-    <string name="pinned_apps_empty_desc">Tap to choose apps for Smart Island.</string>
+    <string name="pinned_apps_empty_desc">Tap to choose apps for Dynamic Island.</string>
     <string name="support_title">Support &amp; Community</string>
     <string name="star_on_github">Star on GitHub</string>
     <string name="star_on_github_desc">Support open-source development</string>
@@ -301,12 +301,12 @@
     <string name="report_bug_desc">File an issue with device details on GitHub</string>
     <string name="license_title">License (GNU GPL v3)</string>
     <string name="license_desc">Free &amp; Open Source Software</string>
-    <string name="about_title">About Smart Island</string>
+    <string name="about_title">About Dynamic Island</string>
     <string name="repo_insights_title">Repository Insights</string>
     <string name="contributors_title">Top Contributors</string>
     <string name="recent_commits_title">Recent changes</string>
     <string name="recent_commits_description">See the latest changes in the project.</string>
-    <string name="welcome_title">Welcome to Smart Island Studio</string>
+    <string name="welcome_title">Welcome to Dynamic Island Studio</string>
     <string name="welcome_desc">A private, customizable floating overlay. No ads, no tracking, open source.</string>
     <string name="btn_get_started">Get Started</string>
     <string name="expanded_battery_saver">Battery Saver ON</string>
@@ -329,8 +329,8 @@
     <string name="reply_unavailable">This notification can no longer be replied to. Your text is kept.</string>
     <string name="selection_cut">Cut</string>
     <string name="selection_paste">Paste</string>
-    <string name="quick_launch_open_settings">Open Smart Island settings</string>
-    <string name="quick_launch_apps_unavailable">Selected apps are unavailable. Update App shortcuts in Smart Island.</string>
+    <string name="quick_launch_open_settings">Open Dynamic Island settings</string>
+    <string name="quick_launch_apps_unavailable">Selected apps are unavailable. Update App shortcuts in Dynamic Island.</string>
     <string name="privacy_policy_title">Privacy Policy</string>
     <string name="privacy_policy_desc">100% On-Device &amp; Zero Tracking</string>
     <string name="terms_of_use_title">Terms of Use</string>
@@ -345,7 +345,7 @@
     <string name="backup_export_card_desc">Saves your settings to a .json file you can keep.</string>
     <string name="btn_export_backup">Export Backup (JSON)</string>
     <string name="backup_restore_card_title">Restore from Backup</string>
-    <string name="backup_restore_card_desc">Pick a Smart Island backup file to restore your settings.</string>
+    <string name="backup_restore_card_desc">Pick a Dynamic Island backup file to restore your settings.</string>
     <string name="btn_restore_backup">Select Backup File</string>
     <string name="backup_reset_card_title">Reset to Factory Defaults</string>
     <string name="backup_reset_card_desc">Sets sizes, positions, colors and rules back to their defaults.</string>
@@ -358,7 +358,7 @@
     <string name="toast_backup_export_failed">Failed to save backup: %1$s</string>
     <string name="toast_backup_restored_success">Settings successfully restored!</string>
     <string name="toast_backup_restore_failed">Failed to restore backup: %1$s</string>
-    <string name="toast_backup_invalid_file">Selected file is not a valid Smart Island backup.</string>
+    <string name="toast_backup_invalid_file">Selected file is not a valid Dynamic Island backup.</string>
     <string name="toast_reset_all_success">All settings reset to defaults</string>
     <string name="card_developer_options_title">Developer Options</string>
     <string name="card_developer_options_desc">Diagnostics, system info &amp; log export</string>
@@ -375,7 +375,7 @@
     <string name="btn_share_logs">Share Logs</string>
     <string name="btn_copy_logs">Copy Logs</string>
     <string name="btn_clear_logs">Clear Recorded Logs</string>
-    <string name="share_logs_title">Share Smart Island Diagnostic Report</string>
+    <string name="share_logs_title">Share Dynamic Island Diagnostic Report</string>
     <string name="toast_logs_exported_success">Diagnostic logs exported successfully to storage!</string>
     <string name="toast_logs_export_failed">Failed to export logs: %1$s</string>
     <string name="toast_logs_copied">Diagnostic logs copied to clipboard!</string>
@@ -526,7 +526,7 @@
     <string name="recent_apps_grant_access">Open usage access settings</string>
     <string name="recent_apps_empty">No recent apps yet</string>
     <string name="pinned_folder_full_unpinned">All 8 slots are taken, so %1$s was unpinned</string>
-    <string name="shortcut_floating_window_off">Floating window is turned off in Smart Island settings.</string>
+    <string name="shortcut_floating_window_off">Floating window is turned off in Dynamic Island settings.</string>
     <string name="shortcut_split_unavailable">Split screen isn\'t available right now.</string>
     <string name="pin_apps_add">Add</string>
     <string name="sibling_picker_title">%1$s · %2$d cards</string>
@@ -537,26 +537,26 @@
     <string name="about_fonts_title">Fonts</string>
     <string name="about_fonts_body">Lora, Inter Display, and Poppins are bundled under the SIL Open Font License 1.1. Imported fonts stay on your device under their own licenses.</string>
     <string name="card_timing_title">Timing</string>
-    <string name="card_timing_subtitle">Set how long notifications stay visible and what Smart Island shows when idle.</string>
+    <string name="card_timing_subtitle">Set how long notifications stay visible and what Dynamic Island shows when idle.</string>
     <string name="detail_title_timing">Timing</string>
     <string name="timing_intro">Choose how long alerts stay visible. Changes apply right away.</string>
     <string name="timing_idle_label">Time before idle</string>
     <string name="timing_never">Never</string>
-    <string name="timing_idle_hint">How long a card stays open before Smart Island returns to its idle view.</string>
+    <string name="timing_idle_hint">How long a card stays open before Dynamic Island returns to its idle view.</string>
     <string name="timing_seconds_format">%1$s s</string>
     <string name="timing_minutes_format">%1$d min</string>
     <string name="timing_minutes_seconds_format">%1$d min %2$s s</string>
     <string name="timing_battery_label">Battery alert duration</string>
     <string name="timing_battery_hint">How long low-battery, battery-saver, and fully charged alerts stay visible.</string>
     <string name="timing_merge_label">Small cutout merge delay</string>
-    <string name="timing_merge_hint">How long the small cutout waits before it joins the main Smart Island.</string>
+    <string name="timing_merge_hint">How long the small cutout waits before it joins the main Dynamic Island.</string>
     <string name="timing_transfer_label">Remove stalled transfers after</string>
     <string name="timing_transfer_hint">Remove a download or upload card if it has not updated for this long. Set to 0 to keep it until the app removes it.</string>
     <string name="timing_pulse_label">Alert pulse duration</string>
-    <string name="timing_pulse_hint">How long alerts pulse while Smart Island is collapsed. 1x is the default. Ringing calls are not affected.</string>
+    <string name="timing_pulse_hint">How long alerts pulse while Dynamic Island is collapsed. 1x is the default. Ringing calls are not affected.</string>
     <string name="timing_reset">Reset durations</string>
-    <string name="timing_autohide_label">Auto-hide Smart Island</string>
-    <string name="timing_autohide_hint">Hide Smart Island after it has been idle for this long.</string>
+    <string name="timing_autohide_label">Auto-hide Dynamic Island</string>
+    <string name="timing_autohide_hint">Hide Dynamic Island after it has been idle for this long.</string>
     <string name="timing_saved">Saved</string>
     <string name="timing_reset_done">Durations reset</string>
     <string name="anim_speed_title_portrait">Animation speed (portrait)</string>
@@ -646,7 +646,7 @@
     <string name="utility_widget_unavailable">Widget unavailable</string>
     <string name="utility_pick_calculator">Choose a calculator</string>
     <string name="utility_pick_cancel">Cancel</string>
-    <string name="utility_brightness_permission">Allow Smart Island to modify system settings to change brightness</string>
+    <string name="utility_brightness_permission">Allow Dynamic Island to modify system settings to change brightness</string>
     <string name="utilities_editor_title">Utilities page</string>
     <string name="utilities_editor_desc">Swipe up in quick-launch to reach it. Tap an empty cell to add a utility or widget; press and hold an item to move or swap it.</string>
     <string name="utilities_editor_add_title">Add to Utilities</string>
@@ -694,7 +694,7 @@
     <string name="idle_widget_notifications_desc">Unread messages and mail as a number. Tap for each app\'s count. Skipped when none.</string>
     <string name="idle_widget_modes_title">Do Not Disturb / mode</string>
     <string name="idle_widget_modes_desc">Active mode (Do Not Disturb, Bedtime, Driving, …) as an icon; tap for its name. Telling modes apart needs Do Not Disturb access (Android 15+).</string>
-    <string name="idle_modes_access_desc">To show mode names like Bedtime or Driving (Android 15+), allow Smart Island under Do Not Disturb access. It only reads the mode.</string>
+    <string name="idle_modes_access_desc">To show mode names like Bedtime or Driving (Android 15+), allow Dynamic Island under Do Not Disturb access. It only reads the mode.</string>
     <string name="idle_modes_access_button">Grant Do Not Disturb access</string>
     <string name="idle_widgets_seconds">%1$d s</string>
     <string name="idle_widgets_island_close_title">Close the widget island after</string>
@@ -917,7 +917,7 @@
     <string name="status_bar_tile_applying">Applying…</string>
     <string name="status_bar_tile_failed">Failed</string>
     <string name="status_bar_tile_needs_shizuku">Needs Shizuku</string>
-    <string name="status_bar_tile_shizuku_required">Shizuku is not ready. Open Smart Island to set it up.</string>
+    <string name="status_bar_tile_shizuku_required">Shizuku is not ready. Open Dynamic Island to set it up.</string>
     <string name="detail_title_apps">Apps</string>
     <string name="card_apps_title">Apps</string>
     <string name="card_apps_subtitle">Set notifications, sounds, and display options for each app.</string>
@@ -977,7 +977,7 @@
     <!-- Navigation & Accessibility -->
     <string name="app_short_monogram">SI</string>
     <string name="cd_back">Back</string>
-    <string name="cd_app_logo">Smart Island logo</string>
+    <string name="cd_app_logo">Dynamic Island logo</string>
     <string name="cd_search_clear">Clear search</string>
     <string name="cd_decrease_value">Decrease %1$s</string>
     <string name="cd_increase_value">Increase %1$s</string>
@@ -1056,7 +1056,7 @@
     <string name="perm_overlay_warning_title">Hide System Overlay Banner</string>
     <string name="perm_overlay_warning_desc">Opens Android channel settings so you can hide the \"displaying over other apps\" notification.</string>
     <string name="perm_oem_autostart_title">Phone Autostart &amp; Background Protection</string>
-    <string name="perm_oem_autostart_desc">On Xiaomi/HyperOS, Samsung, OPPO, and Vivo phones, turn on Autostart so Smart Island can keep running in the background.</string>
+    <string name="perm_oem_autostart_desc">On Xiaomi/HyperOS, Samsung, OPPO, and Vivo phones, turn on Autostart so Dynamic Island can keep running in the background.</string>
     <string name="perm_status_configured">Configured</string>
     <string name="perm_btn_hide_alert">Hide Alert</string>
     <string name="perm_btn_shizuku">Shizuku</string>
@@ -1069,7 +1069,7 @@
     <string name="shizuku_status_perm_needed">Permission Required</string>
     <string name="shizuku_status_ready">Ready</string>
     <string name="status_bar_hide_title">Hide Status Bar Icons</string>
-    <string name="status_bar_hide_desc">Hide selected status bar icons with Shizuku to make room for Smart Island at the top.</string>
+    <string name="status_bar_hide_desc">Hide selected status bar icons with Shizuku to make room for Dynamic Island at the top.</string>
     <string name="status_bar_all_system_icons_note">All system icons are hidden. Turn this off to choose icons one by one.</string>
     <string name="status_bar_choose_icons_title">Individual System Icons</string>
     <string name="status_bar_choose_icons_summary">%1$d of %2$d hidden</string>
@@ -1140,12 +1140,12 @@
     <!-- Dynamic status bar hiding (Beta) -->
     <string name="status_bar_dynamic_title">Dynamic icon hiding</string>
     <string name="status_bar_dynamic_beta_badge">BETA</string>
-    <string name="status_bar_dynamic_desc">Hide icons only while Smart Island is wide. Icons stay visible when cards open below it.</string>
+    <string name="status_bar_dynamic_desc">Hide icons only while Dynamic Island is wide. Icons stay visible when cards open below it.</string>
     <string name="status_bar_dynamic_beta_warning">Beta: Quickly hiding and showing icons can cause status bar icons to flicker or become unstable, and may cause lag on some phones.</string>
 
     <!-- Notification auto-clear and in-pill icon sizing -->
     <string name="timing_notif_auto_clear_label">Clear notifications after</string>
-    <string name="timing_notif_auto_clear_hint">Standard notifications disappear from Smart Island after this time. Calls, music, navigation, and timers are not affected.</string>
+    <string name="timing_notif_auto_clear_hint">Standard notifications disappear from Dynamic Island after this time. Calls, music, navigation, and timers are not affected.</string>
     <string name="pill_icon_size_card_title">Pill Icon Size</string>
     <string name="pill_icon_size_card_desc">Adjust the size of icons shown inside the small pill.</string>
     <string name="slider_pill_icon_size">In-Pill Icon Size</string>
@@ -1154,5 +1154,5 @@
     <string name="status_bar_keep_after_reboot_desc">On: Keep the status bar hidden after a phone restart or app update. Off: Restore it after a restart.</string>
     <string name="status_bar_restore_title">Restore system defaults</string>
     <string name="status_bar_restore_progress">Restoring…</string>
-    <string name="status_bar_restore_desc">Restore the status bar to its default state. This clears the hide settings and system icon choices changed by Smart Island.</string>
+    <string name="status_bar_restore_desc">Restore the status bar to its default state. This clears the hide settings and system icon choices changed by Dynamic Island.</string>
 </resources>

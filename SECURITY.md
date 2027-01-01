@@ -2,13 +2,13 @@
 
 ## Supported Versions
 
-Security fixes are handled for the current v3 release and the `main` branch unless a separate maintained release branch is announced.
+This is a personal fork based on upstream v7.9.2. Security fixes are handled for the current personal release (`7.9.3-personal`).
 
 | Version | Supported |
 | --- | --- |
-| `3.x` | Yes |
-| `main` | Yes |
-| `< 3.0` | No |
+| `7.9.3-personal` | Yes |
+| upstream `main` | Follow upstream |
+| older personal builds | No |
 
 ## Reporting A Vulnerability
 

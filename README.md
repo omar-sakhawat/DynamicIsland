@@ -141,7 +141,7 @@ Smart Island asks for what it needs to do its job and nothing more:
 - **Foreground service and battery optimisation** so Android keeps it alive.
 - **Usage access, Shizuku** (optional) for one-tap setup and the privacy indicator app inspector.
 - **Calendar, location and Bluetooth** only for the widgets that use them: next event, weather, and earbud battery.
-- **Internet** only for the update check you choose to run and the weather lookup. No notification content ever leaves the device.
+- **Internet** is off by default in this personal build (`allowNetworkChecks = false`). If enabled, it is used for weather/location lookup, synced lyrics (track title/artist are sent to LRCLIB), VPN city lookup and GitHub release stats. No notification text or content ever leaves the device.
 
 More in [PRIVACY.md](PRIVACY.md) and [SECURITY.md](SECURITY.md). You can also check a build on [VirusTotal](https://www.virustotal.com/gui/file/c07da408e7fa3e3fdeb25ec6415af07f1d56eff099840221138e9364c6065102/details) or follow the public CI runs.
 

@@ -25,12 +25,20 @@ Settings are used to remember your preferred island appearance and position.
 
 ## Data Sharing
 
-At the time of this policy, Smart Island:
+This personal build (`7.9.3-personal`) keeps network access **off by default**
+(`allowNetworkChecks = false`). It nevertheless declares the Android `INTERNET`
+permission, and if you explicitly turn on "Allow network checks" it may:
 
-- Does not request the Android `INTERNET` permission.
-- Does not include analytics or advertising SDKs.
-- Does not send notification content to a remote server.
-- Does not sell or share user data.
+- fetch weather/air quality from Open-Meteo (or your custom HTTPS provider) and approximate
+  location from `ipwho.is` when GPS/manual location is not set;
+- send the active track's title, artist, album and duration to `lrclib.net` for time-synced lyrics;
+- query `ipwho.is` / `ipapi.co` for city/country on VPN connect;
+- query `api.github.com` for release, contributor and commit information on the About/Updates pages.
+
+Notification text, titles, images and action intents are **never** sent to any server.
+There are no analytics or advertising SDKs, no accounts, no cloud sync, and user data is not sold or shared.
+`PRIVACY.md` in upstream v7.9.2 incorrectly stated that `INTERNET` was not requested; this
+document describes the actual behaviour of this build.
 
 External links in the app may open GitHub, email, or social/profile pages in another app or browser. Those external apps and services have their own privacy practices.
 

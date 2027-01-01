@@ -28,5 +28,5 @@ jobs:
         if: always()
         with:
           name: island-visual-tour
-          path: app/build/tour/*.png
+          path: build/tour/*.png
           if-no-files-found: warn

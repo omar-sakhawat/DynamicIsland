@@ -20,7 +20,7 @@ import org.junit.Test
  * layer names a component without depending on it
  */
 class ImportBoundaryTest {
-    private val appPackage = "com.dynamicisland"
+    private val appPackage get() = APP_PACKAGE
 
     private val entryPoints = setOf("MainActivity", "SmartIslandApp")
 
@@ -93,7 +93,8 @@ class ImportBoundaryTest {
     }
 
     private companion object {
+        const val APP_PACKAGE = "com.dynamicisland"
         /** The first name after the app package: `data` in `<app>.data.X`, `MainActivity` in `<app>.MainActivity` */
-        val IMPORT = Regex("""^\s*import\s+${Regex.escape(appPackage)}\.([A-Za-z_][A-Za-z0-9_]*)""")
+        val IMPORT = Regex("""^\s*import\s+${Regex.escape(APP_PACKAGE)}\.([A-Za-z_][A-Za-z0-9_]*)""")
     }
 }

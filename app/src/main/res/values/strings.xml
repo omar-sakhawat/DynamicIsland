@@ -1628,7 +1628,7 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>The island itself got the expressive pass: continuous-curvature corners that ease into the edges — the notch's corner seam is gone</item>
+        <item>The island itself got the expressive pass: continuous-curvature corners that ease into the edges — the notch\'s corner seam is gone</item>
         <item>Clip, shadow, glow and the painted surface all share one smooth shape now</item>
         <item>Live scrubbing: the position time follows your finger while you drag the music bar</item>
         <item>RTL kept: the smooth corners mirror correctly in Persian layouts</item>

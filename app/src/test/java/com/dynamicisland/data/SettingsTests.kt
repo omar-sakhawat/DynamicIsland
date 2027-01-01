@@ -62,7 +62,8 @@ class SmartIslandSettingsTest {
         assertEquals(false, settings.enableNotificationHistory)
         assertEquals(72, settings.notificationHistoryRetentionHours)
         assertEquals(true, settings.developerModeEnabled)
-        assertEquals(false, settings.showDemoSection)
+        // 1.0.5: the Demo tab (test events) is on by default for fresh installs
+        assertEquals(true, settings.showDemoSection)
         assertEquals(false, settings.recordLogs)
         assertEquals(false, settings.statusBarHideDynamic)
         assertEquals(false, settings.enableNotchMode)

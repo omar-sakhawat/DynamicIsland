@@ -164,7 +164,7 @@ private fun PulseScenarioCard(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = scenario.title,
+                            text = stringResource(scenario.titleRes),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface,
@@ -172,7 +172,10 @@ private fun PulseScenarioCard(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    InfoDescriptionButton(title = scenario.title, description = scenario.hint)
+                    InfoDescriptionButton(
+                        title = stringResource(scenario.titleRes),
+                        description = stringResource(scenario.hintRes)
+                    )
                     FilledTonalButton(
                         onClick = { notificationRepository?.let { PulseDemo.play(context, it, scenario) } },
                         enabled = enabled && notificationRepository != null
@@ -206,10 +209,14 @@ private fun DemoGroupCard(
     CollapsibleCard(
         title = group,
         stateKey = "demo_group_$group",
-        summary = if (showingCount > 0) "$showingCount showing" else "${events.size} samples",
+        summary = if (showingCount > 0) stringResource(R.string.demo_summary_showing, showingCount)
+        else stringResource(R.string.demo_summary_samples, events.size),
         icon = iconFor(events.first()),
         initiallyExpanded = false
     ) {
+        // 1.0.9 BUGFIX: the content slot is a Box — without this Column every row
+        // of the group stacked on top of the previous one (the demo tab was unreadable)
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         events.forEachIndexed { rowIndex, event ->
             if (rowIndex > 0) {
                 SettingsDivider(0.2f)
@@ -247,6 +254,7 @@ private fun DemoGroupCard(
             if (event == IslandEvent.FACE_UNLOCK) {
                 FaceIdDemoRows(event = event, off = off, offNote = offNote, faceIdState = faceIdState)
             }
+        }
         }
     }
 }

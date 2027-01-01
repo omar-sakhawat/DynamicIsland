@@ -9,6 +9,7 @@ package com.dynamicisland.util
 
 import android.content.Context
 import com.dynamicisland.data.INotificationRepository
+import com.dynamicisland.R
 import com.dynamicisland.model.IslandEvent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,10 +19,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** Scripted arrivals for the collapsed pulse, played from the Demo tab. */
-enum class PulseScenario(val title: String, val hint: String) {
-    BURST("Burst", "Five events in a second: the queue keeps the best two behind the first"),
-    CALL_OVER_MUSIC("Call over music", "Music pulses, then a ringing call cuts it and opens the island"),
-    RULES("Rules", "A live event, then a message, and pairs that replace each other in the queue")
+enum class PulseScenario(val titleRes: Int, val hintRes: Int) {
+    BURST(R.string.demo_scenario_burst_title, R.string.demo_scenario_burst_hint),
+    CALL_OVER_MUSIC(R.string.demo_scenario_call_title, R.string.demo_scenario_call_hint),
+    RULES(R.string.demo_scenario_rules_title, R.string.demo_scenario_rules_hint)
 }
 
 object PulseDemo {

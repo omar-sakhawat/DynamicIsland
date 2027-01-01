@@ -1656,4 +1656,12 @@
     <string name="volume_muted_label">Muted</string>
     <string name="exempt_desc_landscape">While any selected app is open, the island stays hidden in landscape.</string>
     <string name="exempt_desc_portrait">While any selected app is open, the island either hides completely (no pop-ups or swipes) or stays visible as an inactive pill.</string>
+    <string name="demo_summary_showing">%1$d showing</string>
+    <string name="demo_summary_samples">%1$d samples</string>
+    <string name="demo_scenario_burst_title">Burst</string>
+    <string name="demo_scenario_burst_hint">Five events in a second: the queue keeps the best two behind the first</string>
+    <string name="demo_scenario_call_title">Call over music</string>
+    <string name="demo_scenario_call_hint">Music pulses, then a ringing call cuts it and opens the island</string>
+    <string name="demo_scenario_rules_title">Queue rules</string>
+    <string name="demo_scenario_rules_hint">A live event, then a message, and pairs that replace each other in the queue</string>
 </resources>

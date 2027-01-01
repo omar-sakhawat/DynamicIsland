@@ -1633,4 +1633,12 @@
     <string name="volume_muted_label">بی‌صدا</string>
     <string name="exempt_desc_landscape">وقتی برنامهٔ انتخاب‌شده‌ای باز است، جزیره در حالت افقی کاملاً مخفی می‌شود.</string>
     <string name="exempt_desc_portrait">وقتی برنامهٔ انتخاب‌شده‌ای باز است، جزیره یا کاملاً مخفی می‌شود (بدون پاپ‌آپ و کشیدن) یا به‌شکل قرص بی‌اثر دیده می‌شود.</string>
+    <string name="demo_summary_showing">%1$d در حال نمایش</string>
+    <string name="demo_summary_samples">%1$d نمونه</string>
+    <string name="demo_scenario_burst_title">انفجار</string>
+    <string name="demo_scenario_burst_hint">پنج رویداد در یک ثانیه: صف بهترین‌ها را نگه می‌دارد</string>
+    <string name="demo_scenario_call_title">تماس روی موزیک</string>
+    <string name="demo_scenario_call_hint">موزیک پالس می‌گیرد، بعد زنگ تماس آن را قطع و جزیره را باز می‌کند</string>
+    <string name="demo_scenario_rules_title">قواعد صف</string>
+    <string name="demo_scenario_rules_hint">یک رویداد زنده، بعد یک پیام، و جفت‌هایی که جای هم را در صف می‌گیرند</string>
 </resources>

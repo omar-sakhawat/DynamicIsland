@@ -1198,7 +1198,7 @@
     <string name="update_available">Update Available: %1$s</string>
     <string name="update_new_version">New Version %1$s</string>
     <string name="update_released">Released %1$s</string>
-    <string name="github_updates_hint">Tap 'Check for updates' to fetch the latest release notes &amp; changelogs.</string>
+    <string name="github_updates_hint">Tap \'Check for updates\' to fetch the latest release notes &amp; changelogs.</string>
     <string name="github_contribute">Contribute</string>
     <string name="github_commit_by">by %1$s</string>
     <string name="exempt_none">No apps excluded.</string>

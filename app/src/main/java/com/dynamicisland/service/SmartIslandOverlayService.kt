@@ -603,10 +603,16 @@ class SmartIslandOverlayService : AccessibilityService() {
         serviceScope.launch {
             runCatchingLogged(TAG, "pulse haptic collector failed") {
                 var knownKeys = emptySet<String>()
+                var seeded = false
                 notificationRepository.notifications.collect { cards ->
                     val keys = cards.map { it.key }.toSet()
                     val fresh = keys - knownKeys
                     knownKeys = keys
+                    // the first emission is the startup snapshot: seed, never haptic it
+                    if (!seeded) {
+                        seeded = true
+                        return@collect
+                    }
                     if (fresh.isEmpty() || !viewModelHolder.ready) return@collect
                     val snapshot = viewModel.settingsSnapshot()
                     if (!snapshot.pulseHapticEnabled) return@collect

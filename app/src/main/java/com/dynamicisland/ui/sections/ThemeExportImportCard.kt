@@ -28,6 +28,7 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
+import com.dynamicisland.ui.showToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -56,7 +57,8 @@ fun ThemeExportImportCard(
                         context.contentResolver.openOutputStream(uri)?.use { out ->
                             out.write(themeJson(settings).toByteArray())
                         }
-                    }
+                    }.onSuccess { context.showToast(context.getString(R.string.theme_toast_exported)) }
+                        .onFailure { context.showToast(context.getString(R.string.theme_toast_failed)) }
                 }
             }
         }
@@ -75,6 +77,10 @@ fun ThemeExportImportCard(
                 }
                 if (text != null) {
                     runCatching { applyThemeJson(text, repository) }
+                        .onSuccess { context.showToast(context.getString(R.string.theme_toast_imported)) }
+                        .onFailure { context.showToast(context.getString(R.string.theme_toast_failed)) }
+                } else {
+                    context.showToast(context.getString(R.string.theme_toast_failed))
                 }
             }
         }

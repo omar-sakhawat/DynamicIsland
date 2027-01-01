@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dynamicisland.R
+import com.dynamicisland.util.PersianDigits
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.model.IdleWidgets
 import com.dynamicisland.model.IslandNotification
@@ -151,6 +152,7 @@ fun BatteryExpanded(
             )
             if (charging) {
                 ChargingBody(
+                    persian = settings.persianDigits,
                     pct = pct,
                     percentFont = percentFont,
                     unitFont = unitFont,
@@ -162,6 +164,7 @@ fun BatteryExpanded(
                 )
             } else {
                 OnBatteryBody(
+                    persian = settings.persianDigits,
                     pct = pct,
                     percentFont = percentFont,
                     unitFont = unitFont,
@@ -236,10 +239,10 @@ private fun rememberBatteryTimeText(context: Context, pct: Float, visual: Batter
 }
 
 @Composable
-private fun BatteryDigits(pct: Float, color: Color, percentFont: TextUnit, unitFont: TextUnit) {
+private fun BatteryDigits(pct: Float, color: Color, percentFont: TextUnit, unitFont: TextUnit, persian: Boolean = false) {
     Row(verticalAlignment = Alignment.Bottom) {
         Text(
-            text = "${pct.toInt()}",
+            text = if (persian) PersianDigits.convert("${pct.toInt()}") else "${pct.toInt()}",
             color = color,
             fontSize = percentFont,
             lineHeight = percentFont,
@@ -278,6 +281,7 @@ private fun BatteryTitleRow(
 
 @Composable
 private fun ChargingBody(
+    persian: Boolean,
     pct: Float,
     percentFont: TextUnit,
     unitFont: TextUnit,
@@ -295,14 +299,14 @@ private fun ChargingBody(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box {
-            BatteryDigits(pct, dim, percentFont, unitFont)
+            BatteryDigits(pct, dim, percentFont, unitFont, persian)
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .drawWithContent {
                         clipRect(right = size.width * animatedProgress.value) { this@drawWithContent.drawContent() }
                     }
-            ) { BatteryDigits(pct, batteryColor, percentFont, unitFont) }
+            ) { BatteryDigits(pct, batteryColor, percentFont, unitFont, persian) }
         }
         val watts = WidgetIslandContent.batteryWatts(live.batteryCurrentRaw, live.batteryVoltageMv)
             ?.let { WidgetIslandContent.wattsText(it) }
@@ -318,6 +322,7 @@ private fun ChargingBody(
 
 @Composable
 private fun OnBatteryBody(
+    persian: Boolean,
     pct: Float,
     percentFont: TextUnit,
     unitFont: TextUnit,
@@ -356,8 +361,7 @@ private fun OnBatteryBody(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Box(modifier = Modifier.graphicsLayer { alpha =
-            if (visual == BatteryVisual.Low) pulse.value else 1f }) { BatteryDigits(pct, numberColor, percentFont,
-            unitFont) }
+            if (visual == BatteryVisual.Low) pulse.value else 1f }) { BatteryDigits(pct, numberColor, percentFont, unitFont, persian) }
         Column(modifier = Modifier.weight(1f)) {
             Text(text = sub, color = palette.text, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(text = temp ?: "\u00A0", color = palette.textMuted, fontSize = 12.sp, maxLines = 1)

@@ -1605,22 +1605,13 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>فارسی‌سازی ریشه‌ای همهٔ ۴۱ رویداد و ۴ گروه (کاشی‌ها، جست‌وجو، لیست‌ها، بنر)</item>
-        <item>بخش جدید «راهنما» برای نصب‌های تازه: ۱۳ پرسش‌وپاسخ + ابزارهای سریع</item>
-        <item>تور خودکار بعد از پنجرهٔ خوش‌آمد</item>
-        <item>پنجرهٔ «چیزهای جدید» بعد از هر به‌روزرسانی</item>
-        <item>ساعات سکوت با بازهٔ قابل عبور از نیمه‌شب</item>
-        <item>کلید اسمارت آیلند در تنظیمات سریع</item>
-        <item>کارت اسکرین‌شات</item>
-        <item>لرزش اختیاری روی کارت‌های جدید</item>
-        <item>فهرست مجاز اعلان به‌ازای برنامه</item>
-        <item>هالهٔ شارژ iOS و برق لبهٔ One UI</item>
-        <item>اعداد فارسی برای خواندهای عددی</item>
-        <item>راهنمای مخصوص برند گوشی (سامسونگ، شیائومی، هوآوی و بیشتر)</item>
-        <item>کارت سلامت سرویس در عیب‌یابی</item>
-        <item>اشتراک گزارش کامل با یک لمس از راهنما</item>
-        <item>زبانهٔ دمو برای تست رویدادها به‌صورت پیش‌فرض روشن است</item>
-        <item>حجم کمتر APK (فقط منابع انگلیسی و فارسی)</item>
+        <item>انیمیشن برق لبه با فنر Compose (قابل‌قطع، در فاز رسم و کم‌مصرف)</item>
+        <item>اعداد فارسی در صفحهٔ باتری و خواندهای جزیره</item>
+        <item>پیش‌تنظیم ساعات سکوت و کارت مرتب‌تر</item>
+        <item>کارت سلامت سرویس حالا force-stop را از کشته‌شدن توسط گوشی تفکیک می‌کند</item>
+        <item>لرزش با یک لمس برای همه یا هیچ رویدادی</item>
+        <item>تایل تنظیمات سریع بلافاصله می‌آید و برای دسترس‌پذیری برچسب درست دارد</item>
+        <item>پیام بازخورد برای خروجی و ورودی تم</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
@@ -1628,4 +1619,14 @@
     <string name="theme_share_import">ورودی</string>
     <string name="whatsnew_title">چیزهای جدید اسمارت آیلند</string>
     <string name="whatsnew_ok">متوجه شدم</string>
+    <string name="quiet_presets_label">پیش‌تنظیم‌ها</string>
+    <string name="quiet_preset_evening">۲۲:۰۰–۰۷:۰۰</string>
+    <string name="quiet_preset_late">۲۳:۰۰–۰۶:۳۰</string>
+    <string name="quiet_preset_midnight">۰۰:۰۰–۰۶:۰۰</string>
+    <string name="health_a11y_off">کلید دسترسی‌پذیری خاموش است (گوشی برنامه را force-stop کرده) — اسمارت آیلند را در تنظیمات دسترسی‌پذیری دوباره روشن کنید.</string>
+    <string name="haptic_all">لرزش: همهٔ رویدادها</string>
+    <string name="haptic_none">هیچ رویدادی</string>
+    <string name="theme_toast_exported">فایل تم ذخیره شد</string>
+    <string name="theme_toast_imported">تم اعمال شد</string>
+    <string name="theme_toast_failed">خواندن فایل تم ممکن نشد</string>
 </resources>

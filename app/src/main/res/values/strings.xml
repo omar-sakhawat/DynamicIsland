@@ -1628,22 +1628,13 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Root-level localization of all 41 events and 4 groups (tiles, search, lists, banner)</item>
-        <item>New Help section for fresh installs: 13 Q&amp;As + quick tools</item>
-        <item>Auto guided tour right after the welcome dialog</item>
-        <item>What\'s new dialog after every update</item>
-        <item>Quiet hours with midnight-wrapping window</item>
-        <item>Smart Island toggle in Quick Settings</item>
-        <item>Screenshot card</item>
-        <item>Optional haptic tick on new cards</item>
-        <item>Per-app notification pulse allowlist</item>
-        <item>iOS charging halo and One UI edge flash</item>
-        <item>Persian digits for numeric readouts</item>
-        <item>Brand-specific setup guide (Samsung, Xiaomi, Huawei and more)</item>
-        <item>Service health card in Diagnostics</item>
-        <item>One-tap full report sharing from Help</item>
-        <item>Demo tab is on by default for testing events</item>
-        <item>Smaller APK (English + Persian resources only)</item>
+        <item>Spring-based, interruptible edge-flash animation (drawn in the draw phase, battery friendly)</item>
+        <item>Persian digits in the battery screen and the island readouts</item>
+        <item>Quiet-hour presets and a tidier quiet-hours card</item>
+        <item>Service health card now tells a force-stop apart from an OEM kill</item>
+        <item>One-tap haptic for all or none of the events</item>
+        <item>Quick Settings tile renders instantly and is properly labelled for accessibility</item>
+        <item>Feedback toasts for theme export and import</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1651,4 +1642,14 @@
     <string name="theme_share_import">Import</string>
     <string name="whatsnew_title">What\'s new in Smart Island</string>
     <string name="whatsnew_ok">Got it</string>
+    <string name="quiet_presets_label">Presets</string>
+    <string name="quiet_preset_evening">22:00–07:00</string>
+    <string name="quiet_preset_late">23:00–06:30</string>
+    <string name="quiet_preset_midnight">00:00–06:00</string>
+    <string name="health_a11y_off">The accessibility switch is off (the phone force-stopped the app) — turn Smart Island back on in accessibility settings.</string>
+    <string name="haptic_all">Haptic: all events</string>
+    <string name="haptic_none">No events</string>
+    <string name="theme_toast_exported">Theme file saved</string>
+    <string name="theme_toast_imported">Theme applied</string>
+    <string name="theme_toast_failed">Theme file could not be read</string>
 </resources>

@@ -156,6 +156,12 @@ class SmartIslandSettingsRepository(private val context: Context, profile: FoldP
     suspend fun setEventHaptic(eventId: String, haptic: Boolean) = editSafely {
         it.setMembership(SettingsKeys.NoHapticEvents, eventId, !haptic)
     }
+
+    /** Bulk: every event haptic on, or every event silent. */
+    suspend fun setAllEventHaptics(enabled: Boolean) = editSafely {
+        it[SettingsKeys.NoHapticEvents] =
+            if (enabled) emptySet() else IslandEvent.entries.map { event -> event.id }.toSet()
+    }
     suspend fun setEnabled(value: Boolean) = put(SettingsKeys.Enabled, value)
     suspend fun setEnableShadow(value: Boolean) = put(SettingsKeys.EnableShadow, value)
     suspend fun setExpandedBlurMode(mode: ExpandedBlurMode) = editSafely {

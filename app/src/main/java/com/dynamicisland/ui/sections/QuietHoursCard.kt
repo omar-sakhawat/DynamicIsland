@@ -12,8 +12,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettingsRepository
+import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.util.PersianDigits
 import kotlinx.coroutines.launch
@@ -47,10 +47,7 @@ fun QuietHoursCard(
     repository: SmartIslandSettingsRepository
 ) {
     val scope = rememberCoroutineScope()
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-    ) {
+    SettingsCard {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -91,9 +88,36 @@ fun QuietHoursCard(
                     checked = settings.quietHoursKeepCalls,
                     onChecked = { scope.launch { repository.setQuietHoursKeepCalls(it) } }
                 )
+                Text(
+                    text = stringResource(R.string.quiet_presets_label),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    QuietPreset.values().forEach { preset ->
+                        FilterChip(
+                            selected = settings.quietStartMin == preset.startMin &&
+                                settings.quietEndMin == preset.endMin,
+                            onClick = {
+                                scope.launch {
+                                    repository.setQuietStartMin(preset.startMin)
+                                    repository.setQuietEndMin(preset.endMin)
+                                }
+                            },
+                            label = { Text(stringResource(preset.labelRes)) }
+                        )
+                    }
+                }
             }
         }
     }
+}
+
+/** Ready-made windows; the sliders keep any custom choice. */
+enum class QuietPreset(val startMin: Int, val endMin: Int, val labelRes: Int) {
+    Evening(22 * 60, 7 * 60, R.string.quiet_preset_evening),
+    Late(23 * 60, 6 * 60 + 30, R.string.quiet_preset_late),
+    Midnight(0, 6 * 60, R.string.quiet_preset_midnight)
 }
 
 @Composable

@@ -14,6 +14,8 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -113,7 +115,14 @@ fun IslandCollapsedContent(
     LaunchedEffect(notification?.key, settings.edgeGlowPulse) {
         if (settings.edgeGlowPulse && !notification?.key.isNullOrBlank()) {
             edgeFlash.snapTo(1f)
-            edgeFlash.animateTo(0f, animationSpec = tween(900))
+            // spring: interruptible when the user flips cards fast (velocity continuity)
+            edgeFlash.animateTo(
+                0f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioNoBouncy,
+                    stiffness = Spring.StiffnessMedium
+                )
+            )
         } else if (edgeFlash.value != 0f) {
             edgeFlash.snapTo(0f)
         }
@@ -132,10 +141,11 @@ fun IslandCollapsedContent(
                     }
                 }
                 if (edgeFlash.value > 0.01f) {
+                    // brightest and widest right at the arrival, shrinking back into the pill
                     drawRoundRect(
                         color = Color(settings.modeColors.notificationDotColor)
                             .copy(alpha = 0.55f * edgeFlash.value),
-                        cornerRadius = CornerRadius(radiusPx)
+                        cornerRadius = CornerRadius(radiusPx + 6.dp.toPx() * edgeFlash.value)
                     )
                 }
             }

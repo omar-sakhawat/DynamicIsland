@@ -41,6 +41,15 @@ class IslandToggleTileService : TileService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + exceptionHandler)
     private var syncJob: Job? = null
 
+    override fun onTileAdded() {
+        super.onTileAdded()
+        scope.launch {
+            runCatchingLogged(TAG, "island tile initial render failed") {
+                render(repository.settings.first().enabled)
+            }
+        }
+    }
+
     override fun onStartListening() {
         super.onStartListening()
         syncJob?.cancel()
@@ -84,7 +93,7 @@ class IslandToggleTileService : TileService() {
         val tile = qsTile ?: return
         runCatchingLogged(TAG, "island tile render failed") {
             tile.state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-            // subtitle needs API 29; the plain state icon works everywhere the app runs
+            tile.contentDescription = getString(com.dynamicisland.R.string.tile_island_label)
             tile.updateTile()
         }
     }

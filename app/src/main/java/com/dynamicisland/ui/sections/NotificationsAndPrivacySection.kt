@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -164,6 +165,14 @@ private fun NotificationsMasterCard(
                 checked = settings.pulseHapticEnabled,
                 onCheckedChange = { scope.launch { repository.setPulseHapticEnabled(it) } }
             )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TextButton(onClick = { scope.launch { repository.setAllEventHaptics(true) } }) {
+                    Text(stringResource(R.string.haptic_all))
+                }
+                TextButton(onClick = { scope.launch { repository.setAllEventHaptics(false) } }) {
+                    Text(stringResource(R.string.haptic_none))
+                }
+            }
             ToggleRowItem(
                 searchKey = "np.pulse_only",
                 title = stringResource(R.string.toggle_pulse_only_title),

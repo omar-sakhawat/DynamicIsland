@@ -39,6 +39,8 @@ fun IslandHealthCard() {
         }
     }
     val uptime = remember(ServiceHealth.startedAtElapsedMs) { ServiceHealth.uptimeSeconds() }
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val packageName = context.packageName
     SettingsCard {
         Column(
             modifier = Modifier
@@ -50,7 +52,19 @@ fun IslandHealthCard() {
                 title = stringResource(R.string.health_title),
                 description = stringResource(R.string.health_desc)
             )
+            // OEM insight: the accessibility toggle flips OFF on force-stop, while a killed
+            // process keeps the toggle ON. Reading it separates the two failure modes.
+            val a11yEnabled = remember {
+                runCatching {
+                    val enabled = android.provider.Settings.Secure.getString(
+                        context.contentResolver,
+                        android.provider.Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+                    ) ?: ""
+                    enabled.contains("$packageName/com.dynamicisland.service.SmartIslandOverlayService")
+                }.getOrDefault(true)
+            }
             val statusText = when {
+                !a11yEnabled -> stringResource(R.string.health_a11y_off)
                 sinceBeat < 0L -> stringResource(R.string.health_no_service)
                 sinceBeat <= 60L -> stringResource(R.string.health_alive, sinceBeat)
                 else -> stringResource(R.string.health_stale, sinceBeat)
@@ -60,7 +74,7 @@ fun IslandHealthCard() {
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = when {
-                    sinceBeat in 0L..60L -> MaterialTheme.colorScheme.primary
+                    a11yEnabled && sinceBeat in 0L..60L -> MaterialTheme.colorScheme.primary
                     else -> MaterialTheme.colorScheme.error
                 }
             )

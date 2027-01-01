@@ -412,8 +412,6 @@ private fun ModePill(icon: ImageVector, label: String, active: Boolean, beamColo
 @Composable
 private fun StrobeControls(state: TorchCardState, beamColor: Color) {
     val backToFlashlight = stringResource(R.string.flashlight_back_desc)
-    val backToFlashlight = stringResource(R.string.flashlight_back_desc)
-    val backToFlashlight = stringResource(R.string.flashlight_back_desc)
     val palette = LocalIslandPalette.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

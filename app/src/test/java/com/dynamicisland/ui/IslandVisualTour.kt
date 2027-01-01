@@ -8,6 +8,7 @@
 package com.dynamicisland.ui
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,9 +26,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.ViewRootForTest
+import androidx.compose.ui.test.fetchSemanticsNode
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.data.SmartIslandSettings
@@ -58,8 +59,15 @@ class IslandVisualTour {
     val rule = createComposeRule()
 
     private fun snap(name: String) {
+        // captureToImage() cannot work under Robolectric (its forceRedraw waits on a frame
+        // callback that never fires there), so we draw the host view into a software bitmap
+        // ourselves; NATIVE graphics mode rasterizes every draw op for real.
         val dir = File("build/tour").apply { mkdirs() }
-        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        val node = rule.onRoot().fetchSemanticsNode("Failed to resolve root node for capture")
+        val view = (node.root as ViewRootForTest).view
+        check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
         FileOutputStream(File(dir, "$name.png")).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }
@@ -335,8 +343,15 @@ class IslandVisualTourFa {
     val rule = createComposeRule()
 
     private fun snap(name: String) {
+        // captureToImage() cannot work under Robolectric (its forceRedraw waits on a frame
+        // callback that never fires there), so we draw the host view into a software bitmap
+        // ourselves; NATIVE graphics mode rasterizes every draw op for real.
         val dir = File("build/tour").apply { mkdirs() }
-        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        val node = rule.onRoot().fetchSemanticsNode("Failed to resolve root node for capture")
+        val view = (node.root as ViewRootForTest).view
+        check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
         FileOutputStream(File(dir, "$name.png")).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
         }

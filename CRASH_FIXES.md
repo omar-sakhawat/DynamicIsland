@@ -84,6 +84,19 @@ cd SmartIsland
 # signed with signing/smartisland-personal.jks automatically
 ```
 
+### New 1.0.1 source-built APK (for Galaxy A80 / Android 11)
+
+`DynamicIsland-1.0.1.apk` is **compiled from this repository on GitHub Actions** (`Personal release build`
+workflow, JDK 21, `lintDebug testDebugUnitTest assembleRelease` all green), then zipaligned and signed
+locally with the permanent personal key. Size **9.9 MB** — matching the known-good v7.6.0 size instead
+of the over-optimized 4.0 MB v7.9.2. It contains all 1131 Persian strings (100% of app strings),
+the v7.6.0 ProGuard/R8 rules, target-scoped hidden-API exemptions and `CrashReportActivity`.
+Certificate SHA-256: `6b02dabcf87eacd0f22d9cb9e72c9f5873e948bff23b61de13bb43c2ebc6eac9`
+(same permanent key as `1.0.0`, so it upgrades cleanly).
+
+If the app still crashes on the A80, a dedicated crash-report screen from the `:crash` process
+automatically appears with the exact stack trace and a Share button — no ADB or root needed.
+
 A signed `1.0.0` APK (`DynamicIsland-1.0.0.apk`) was produced by binary-patching the upstream
 v7.9.2 release: manifest/smali/resources package rename to `com.dynamicisland`, Persian strings,
 Dynamic Island branding, and a `try/catch Throwable` guard around `SmartIslandApp.onCreate()`.

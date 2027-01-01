@@ -10,7 +10,9 @@ package com.dynamicisland.ui
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.animateFloat
@@ -55,8 +57,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -74,6 +78,7 @@ import com.dynamicisland.model.SLOT_END_PADDING_DP
 import com.dynamicisland.model.SLOT_GLYPH_SIZE_DP
 import com.dynamicisland.model.SideCamera
 import com.dynamicisland.model.SlotSide
+import com.dynamicisland.ui.components.BatteryVisual
 import com.dynamicisland.ui.components.batteryVisualColor
 import com.dynamicisland.ui.components.resolveBatteryVisual
 import com.dynamicisland.util.MediaArt
@@ -158,6 +163,75 @@ fun IslandCollapsedContent(
             }
             .fillMaxSize()
     ) {
+        // 1.0.12: iOS-style fluid charging fill — while plugged in, the pill fills bottom-up with
+        // the battery level, a brighter surface line at the fill's top and a slow light sweep
+        if (mode == IslandMode.Battery) {
+            val fillPct = notification?.text?.replace("%", "")?.trim()?.toFloatOrNull() ?: 49f
+            val fillVisual = resolveBatteryVisual(notification?.category, notification?.title, fillPct)
+            val charging = fillVisual == BatteryVisual.PluggedIn || fillVisual == BatteryVisual.Full
+            if (charging) {
+                val fillAccent = batteryVisualColor(
+                    fillVisual, Color(settings.batteryColor), settings.cardEventColor
+                )
+                val fillLevel by animateFloatAsState(
+                    targetValue = if (fillVisual == BatteryVisual.Full) 1f
+                    else (fillPct / 100f).coerceIn(0.08f, 1f),
+                    animationSpec = spring(dampingRatio = 0.8f, stiffness = 90f),
+                    label = "chargingFillLevel"
+                )
+                val shimmerPhase by rememberInfiniteTransition(label = "chargingShimmer").animateFloat(
+                    initialValue = 0f,
+                    targetValue = 1f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(durationMillis = 2600, easing = LinearEasing),
+                        repeatMode = RepeatMode.Restart
+                    ),
+                    label = "chargingShimmerPhase"
+                )
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .fillMaxWidth()
+                        .fillMaxHeight(fillLevel)
+                        .clip(RectangleShape)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(fillAccent.copy(alpha = 0.30f), fillAccent.copy(alpha = 0.52f))
+                            )
+                        )
+                ) {
+                    // the fill's surface line, so the level reads even mid-animation
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.TopCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = 3.dp)
+                            .height(2.dp)
+                            .clip(CircleShape)
+                            .background(fillAccent.copy(alpha = 0.85f))
+                    )
+                    // a slow light sweep across the fill
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .fillMaxHeight()
+                            .fillMaxWidth(0.4f)
+                            .graphicsLayer {
+                                translationX = (shimmerPhase * 1.8f - 0.4f) * size.width
+                            }
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Color.White.copy(alpha = 0.12f),
+                                        Color.Transparent
+                                    )
+                                )
+                            )
+                    )
+                }
+            }
+        }
         // 1.0.7: iOS-style thin progress line along the pill's bottom while music plays
         if (mode == IslandMode.Music) {
             val durationMs = notification?.mediaDurationMs ?: 0L

@@ -84,10 +84,7 @@ class IslandToggleTileService : TileService() {
         val tile = qsTile ?: return
         runCatchingLogged(TAG, "island tile render failed") {
             tile.state = if (enabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-            tile.subtitle = getString(
-                if (enabled) com.dynamicisland.R.string.tile_island_on
-                else com.dynamicisland.R.string.tile_island_off
-            )
+            // subtitle needs API 29; the plain state icon works everywhere the app runs
             tile.updateTile()
         }
     }

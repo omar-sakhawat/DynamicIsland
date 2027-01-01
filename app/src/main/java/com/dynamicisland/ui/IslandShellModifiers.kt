@@ -67,7 +67,7 @@ private const val SMOOTH_CORNER_SPAN = 0.5f
 private const val SMOOTH_CORNER_HANDLE = 0.5523f
 
 /** How far each corner's curve reaches along the edges (already capped at half the short side). */
-internal class SmoothShellSpans(val top: Float, val bottom: Float)
+internal data class SmoothShellSpans(val top: Float, val bottom: Float)
 
 /** Pure geometry, testable without touching android.graphics: spans ease past the radius, capped. */
 internal fun smoothShellSpans(w: Float, h: Float, topRadius: Float, bottomRadius: Float): SmoothShellSpans {

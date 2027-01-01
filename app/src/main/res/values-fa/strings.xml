@@ -1543,12 +1543,4 @@
     <string name="timer_paused">موقتاً متوقف</string>
     <string name="timer_times_up">زمان تمام شد</string>
     <string name="stopwatch_lap">دور %1$d</string>
-    <string name="event_disconnected">قطع شد</string>
-    <string name="wifi_connected_text">وای‌فای وصل شد</string>
-    <string name="vpn_finding_location">در حال یافتن موقعیت…</string>
-    <string name="vpn_secure_active">اتصال امن فعال است</string>
-    <string name="timer_running">در حال اجرا</string>
-    <string name="timer_paused">موقتاً متوقف</string>
-    <string name="timer_times_up">زمان تمام شد</string>
-    <string name="stopwatch_lap">دور %1$d</string>
 </resources>

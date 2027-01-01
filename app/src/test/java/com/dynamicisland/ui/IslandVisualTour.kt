@@ -340,7 +340,7 @@ class IslandVisualTour {
 /** The same tour in Persian and RTL: strings, digits and mirrored layouts. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w411dp-h891dp-420dpi-fa")
+@Config(sdk = [34], qualifiers = "fa-w411dp-h891dp-420dpi")
 class IslandVisualTourFa {
 
     @get:Rule

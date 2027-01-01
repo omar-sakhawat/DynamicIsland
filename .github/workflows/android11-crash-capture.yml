@@ -33,18 +33,22 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Run on Android 11 emulator and capture logcat
         uses: reactivecircus/android-emulator-runner@v2
+        env:
+          # GitHub-hosted runners here have no KVM; allow TCG software emulation.
+          ANDROID_I_WANT_MY_TCG: "yes"
         with:
           api-level: 30
           target: google_apis
           arch: x86_64
           profile: pixel_4
+          emulator-boot-timeout: 900
           disable-animations: true
           script: |
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb logcat -c
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || true
+            adb logcat -c || true
             adb shell am start -W -n com.dynamicisland/.MainActivity || true
-            sleep 15
-            adb logcat -d -v threadtime > android11-logcat.txt
+            sleep 20
+            adb logcat -d -v threadtime > android11-logcat.txt || true
             adb shell dumpsys activity activities | grep -i -E 'dynamicisland|mResumedActivity' > android11-activities.txt || true
             adb shell run-as com.dynamicisland ls -la files/ > android11-files.txt || true
             adb shell run-as com.dynamicisland cat files/smartisland_crash_log.txt > android11-crash-log.txt || true

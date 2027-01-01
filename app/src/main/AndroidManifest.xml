@@ -140,6 +140,13 @@
             </intent-filter>
         </activity>
 
+        <!-- Separate process so it can show a crash stack trace even when the main process dies on launch. -->
+        <activity
+            android:name=".CrashReportActivity"
+            android:process=":crash"
+            android:exported="false"
+            android:theme="@style/Theme.SmartIsland" />
+
         <!-- The island's own pickers. -->
         <activity
             android:name=".ui.pickers.PickerActivity"

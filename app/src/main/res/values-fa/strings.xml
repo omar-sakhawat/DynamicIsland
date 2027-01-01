@@ -1132,4 +1132,7 @@
     <string name="status_bar_restore_title">بازگرداندن تنظیمات پیش‌فرض سیستم</string>
     <string name="status_bar_restore_progress">در حال بازگرداندن…</string>
     <string name="status_bar_restore_desc">نوار وضعیت به حالت پیش‌فرض خود بازگردانده شود. این کار تنظیمات پنهان‌سازی و انتخاب آیکون‌های سیستم تغییریافته توسط داینامیک آیلند را پاک می‌کند.</string>
+    <string name="crash_report_title">گزارش کرش داینامیک آیلند</string>
+    <string name="crash_report_share">اشتراک‌گذاری گزارش کرش</string>
+    <string name="crash_report_empty">هیچ ردپای کرش ثبت نشده است.</string>
 </resources>

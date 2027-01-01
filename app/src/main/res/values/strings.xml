@@ -1155,4 +1155,7 @@
     <string name="status_bar_restore_title">Restore system defaults</string>
     <string name="status_bar_restore_progress">Restoring…</string>
     <string name="status_bar_restore_desc">Restore the status bar to its default state. This clears the hide settings and system icon choices changed by Dynamic Island.</string>
+    <string name="crash_report_title">Dynamic Island crash report</string>
+    <string name="crash_report_share">Share crash report</string>
+    <string name="crash_report_empty">No crash stack trace was recorded.</string>
 </resources>

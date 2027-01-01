@@ -8,7 +8,9 @@
 package com.dynamicisland
 
 import android.app.Application
+import android.content.Intent
 import android.os.Build
+import android.util.Log
 import com.dynamicisland.util.AppLogRecorder
 import com.dynamicisland.util.DoNotDisturbState
 import com.dynamicisland.util.quietly
@@ -33,6 +35,15 @@ class SmartIslandApp : Application() {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             quietly { AppLogRecorder.recordCrash(thread, error) }
+            // Show the stack trace in a separate (:crash) process. If the app dies on launch,
+            // the user can still read and share the exact reason without root or ADB.
+            quietly {
+                val stack = Log.getStackTraceString(error).take(60_000)
+                startActivity(Intent(this, CrashReportActivity::class.java).apply {
+                    putExtra(CrashReportActivity.EXTRA_STACK, stack)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                })
+            }
             previous?.uncaughtException(thread, error)
         }
     }
@@ -41,9 +52,12 @@ class SmartIslandApp : Application() {
         // Hidden API restrictions only exist on API 28+, and HiddenApiBypass requires API 28
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
 
-        // Maintained library first; the hand-written reflection below stays as a fallback
+        // Only exempt the android.view.* hidden APIs we actually use (internal insets listener).
+        // A blanket "L" exemption has been observed to destabilise OEM platform code on
+        // Android 10/11 (e.g. NoSuchMethodError in ActivityThread / Resources on launch).
+        val exemption = "Landroid/view/"
         val exempted = quietly(false) {
-            HiddenApiBypass.addHiddenApiExemptions("L")
+            HiddenApiBypass.addHiddenApiExemptions(exemption)
         }
         if (exempted) return
         try {
@@ -63,7 +77,7 @@ class SmartIslandApp : Application() {
             ) as Method
 
             val vmRuntime = getRuntime.invoke(null)
-            setHiddenApiExemptions.invoke(vmRuntime, arrayOf("L") as Any)
+            setHiddenApiExemptions.invoke(vmRuntime, arrayOf(exemption) as Any)
         } catch (e: Exception) {
             AppLogRecorder.e("SmartIslandApp", "hidden API bypass failed", e)
         }

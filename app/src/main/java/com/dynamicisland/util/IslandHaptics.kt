@@ -46,7 +46,7 @@ object IslandHaptics {
         }
 }
 
-enum class HapticKind { Expand, Collapse, Swipe, Hold, Merge, Lock }
+enum class HapticKind { Expand, Collapse, Swipe, Hold, Merge, Lock, Pulse }
 
 /** Amplitude is 1..255; [effect] is preferred on Android 10+. */
 data class HapticSpec(val durationMs: Long, val amplitude: Int, val effect: Effect)
@@ -69,6 +69,8 @@ enum class HapticStrength(override val id: String, val scale: Float) : StableId 
             HapticKind.Swipe -> Triple(12L, 130, Effect.Tick)
             HapticKind.Hold -> Triple(60L, 200, Effect.HeavyClick)
             HapticKind.Merge -> Triple(10L, 90, Effect.Tick)
+            // A new card just pulsed onto the island
+            HapticKind.Pulse -> Triple(26L, 170, Effect.Click)
             // Dull and slightly longer, unlike the crisp tick
             HapticKind.Lock -> Triple(28L, 100, Effect.Click)
         }

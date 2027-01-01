@@ -53,12 +53,17 @@ import com.dynamicisland.ui.IslandViewModel
 import com.dynamicisland.ui.collapsedGroupSpan
 import com.dynamicisland.ui.collapsedTopShiftDp
 import com.dynamicisland.ui.expanded.SystemNight
+import com.dynamicisland.model.IslandEvent
 import com.dynamicisland.util.AppLogRecorder
 import com.dynamicisland.util.AppWindow
 import com.dynamicisland.util.FaceIdController
 import com.dynamicisland.util.ForegroundApp
 import com.dynamicisland.util.FullscreenProbe
 import com.dynamicisland.util.FullscreenProbeRunner
+import com.dynamicisland.util.HapticKind
+import com.dynamicisland.util.HapticStrength
+import com.dynamicisland.util.IslandHaptics
+import com.dynamicisland.util.ServiceHealth
 import com.dynamicisland.util.HotspotSettingsAutomation
 import com.dynamicisland.util.InAppStopwatch
 import com.dynamicisland.util.InAppTimer
@@ -197,6 +202,14 @@ class SmartIslandOverlayService : AccessibilityService() {
             ) {
                 // the status bar window comes and goes with the window list
                 fullscreenHide?.refresh()
+            }
+            if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
+                event?.packageName?.toString() == "com.android.systemui"
+            ) {
+                val cls = event?.className?.toString() ?: ""
+                if (cls.contains("screenshot", ignoreCase = true)) {
+                    eventMonitors?.onPossibleScreenshot()
+                }
             }
             if ((eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED ||
                     eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) &&
@@ -466,6 +479,8 @@ class SmartIslandOverlayService : AccessibilityService() {
             foreground.createChannel()
         }
 
+        startDiagnosticsCollectors()
+
         val resolvedWindowManager = runCatchingLogged(TAG, "WindowManager initialization failed") {
             getSystemService(WindowManager::class.java)
         }
@@ -571,6 +586,40 @@ class SmartIslandOverlayService : AccessibilityService() {
         } else {
             @Suppress("UnspecifiedRegisterReceiverFlag")
             registerReceiver(receiver, filter)
+        }
+    }
+
+    /**
+     * 1.0.5: heartbeat for the Diagnostics health card, and a short haptic tick
+     * whenever a brand-new event card pulses onto the island (opt-in, per-event opt-out).
+     */
+    private fun startDiagnosticsCollectors() {
+        serviceScope.launch {
+            while (true) {
+                ServiceHealth.beat()
+                delay(30_000L)
+            }
+        }
+        serviceScope.launch {
+            runCatchingLogged(TAG, "pulse haptic collector failed") {
+                var knownKeys = emptySet<String>()
+                notificationRepository.notifications.collect { cards ->
+                    val keys = cards.map { it.key }.toSet()
+                    val fresh = keys - knownKeys
+                    knownKeys = keys
+                    if (fresh.isEmpty() || !viewModelHolder.ready) return@collect
+                    val snapshot = viewModel.settingsSnapshot()
+                    if (!snapshot.pulseHapticEnabled) return@collect
+                    val newCard = cards.lastOrNull { it.key in fresh } ?: return@collect
+                    val eventId = IslandEvent.forNotification(newCard)?.id ?: return@collect
+                    if (eventId in snapshot.noHapticEvents) return@collect
+                    IslandHaptics.play(
+                        this@SmartIslandOverlayService,
+                        HapticStrength.fromId(snapshot.hapticStrength),
+                        HapticKind.Pulse
+                    )
+                }
+            }
         }
     }
 

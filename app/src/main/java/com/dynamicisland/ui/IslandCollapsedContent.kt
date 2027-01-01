@@ -9,6 +9,15 @@ package com.dynamicisland.ui
 
 import androidx.compose.ui.res.stringResource
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.CornerRadius
+import com.dynamicisland.util.PersianDigits
 import com.dynamicisland.R
 
 import androidx.compose.foundation.Image
@@ -85,7 +94,52 @@ fun IslandCollapsedContent(
     val translationProgress = 1f - collapsedAlpha
     val translationXLeft = translationProgress * maxTranslationPx
     val translationXRight = -translationProgress * maxTranslationPx
-    BoxWithConstraints(modifier = modifier.fillMaxSize()) {
+    // 1.0.5: iOS-style charging halo + One UI-style new-card edge flash
+    val chargeGlow = if (settings.iosChargingGlow &&
+        notification?.category == "battery_plugged_in"
+    ) {
+        rememberInfiniteTransition(label = "chargeGlow").animateFloat(
+            initialValue = 0.30f,
+            targetValue = 0.75f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(900),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "chargeGlowAlpha"
+        )
+    } else null
+    val edgeFlash = remember { Animatable(0f) }
+    LaunchedEffect(notification?.key, settings.edgeGlowPulse) {
+        if (settings.edgeGlowPulse && !notification?.key.isNullOrBlank()) {
+            edgeFlash.snapTo(1f)
+            edgeFlash.animateTo(0f, animationSpec = tween(900))
+        } else if (edgeFlash.value != 0f) {
+            edgeFlash.snapTo(0f)
+        }
+    }
+    BoxWithConstraints(
+        modifier = modifier
+            .drawBehind {
+                val radiusPx = settings.cornerRadius.dp.toPx()
+                if (chargeGlow != null) {
+                    val glowColor = Color(0xFF34D399)
+                    for (w in 3 downTo 1) {
+                        drawRoundRect(
+                            color = glowColor.copy(alpha = chargeGlow.value * (0.16f * w)),
+                            cornerRadius = CornerRadius(radiusPx + w * 5.dp.toPx())
+                        )
+                    }
+                }
+                if (edgeFlash.value > 0.01f) {
+                    drawRoundRect(
+                        color = Color(settings.modeColors.notificationDotColor)
+                            .copy(alpha = 0.55f * edgeFlash.value),
+                        cornerRadius = CornerRadius(radiusPx)
+                    )
+                }
+            }
+            .fillMaxSize()
+    ) {
         val slotPillWidth = if (pillWidthDp > 0f) pillWidthDp else maxWidth.value
         val classicPlan = remember(slotPillWidth, cameraCentreInPillDp, cameraGapDp) {
             CollapsedSlots.zone(slotPillWidth, cameraCentreInPillDp, cameraGapDp).plan
@@ -326,7 +380,11 @@ internal fun CollapsedValueContent(
             )
         }
         IslandMode.Battery -> {
-            val pctText = notification?.text ?: "49%"
+            val pctText = if (settings.persianDigits) {
+                PersianDigits.convert(notification?.text ?: "49%")
+            } else {
+                notification?.text ?: "49%"
+            }
             val textColor = batteryVisualColor(
                 resolveBatteryVisual(
                     notification?.category,

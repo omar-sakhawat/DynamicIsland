@@ -1,4 +1,4 @@
-name: Personal release build (unsigned)
+name: Personal release build (signed)
 
 on:
   workflow_dispatch:
@@ -24,10 +24,37 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon lintDebug testDebugUnitTest assembleRelease
+      # 1.0.5: CI signs the APK itself (key lives in repo secrets, never in the repo)
+      - name: Sign release APK
+        if: success()
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          SIGNING_KEYSTORE: ${{ secrets.SIGNING_KEYSTORE }}
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          echo "$SIGNING_KEYSTORE" | base64 -d > signing-ci.jks
+          BT="$ANDROID_HOME/build-tools/36.0.0"
+          "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk app-release-aligned.apk
+          "$BT/apksigner" sign --ks signing-ci.jks \
+            --ks-pass "pass:$SIGNING_STORE_PASSWORD" \
+            --key-pass "pass:$SIGNING_KEY_PASSWORD" \
+            --ks-key-alias "$SIGNING_KEY_ALIAS" \
+            --out app-release-signed.apk app-release-aligned.apk
+          "$BT/apksigner" verify --verbose app-release-signed.apk | head -5
+          rm -f signing-ci.jks
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: personal-release-unsigned
           path: app/build/outputs/apk/release/app-release-unsigned.apk
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: personal-release-signed
+          path: app-release-signed.apk
           if-no-files-found: error
           retention-days: 14

@@ -126,7 +126,7 @@ data class SmartIslandSettings(
     val notificationCooldownExcludedPackages: Set<String> = emptySet(),
     val notificationCooldownSystemEvents: Set<String> = emptySet(),
     val developerModeEnabled: Boolean = true,
-    val showDemoSection: Boolean = false,
+    val showDemoSection: Boolean = true,
     val recordLogs: Boolean = false,
     val faceUnlockMode: String = "face_only",
     val faceIdStyle: String = "square_tick",
@@ -320,6 +320,31 @@ data class SmartIslandSettings(
      * own, so the parts that hold a fixed colour of their own (a low battery's red, USB's magenta) take it too
      */
     val cardEventColor: Long? = null,
+    // --- 1.0.5 additions ---
+    /** Quiet hours: events stand down between start and end; calls can be exempt. */
+    val quietHoursEnabled: Boolean = false,
+    val quietStartMin: Int = 1320,
+    val quietEndMin: Int = 420,
+    val quietHoursKeepCalls: Boolean = false,
+    /** Brief "Screenshot" card when the user takes a screenshot. */
+    val screenshotEventEnabled: Boolean = true,
+    /** When on, only the apps in [notifPulseOnlyPackages] pulse as notifications. */
+    val notifPulseOnlyMode: Boolean = false,
+    val notifPulseOnlyPackages: Set<String> = emptySet(),
+    /** Short haptic tick when a brand-new event card pulses on. */
+    val pulseHapticEnabled: Boolean = false,
+    /** Events that must not haptic on pulse (IslandEvent ids). */
+    val noHapticEvents: Set<String> = emptySet(),
+    /** iOS-style soft glow around the island while charging. */
+    val iosChargingGlow: Boolean = true,
+    /** One UI-style border flash when a new card arrives. */
+    val edgeGlowPulse: Boolean = false,
+    /** Persian digits in numeric readouts (battery percent, timers). */
+    val persianDigits: Boolean = false,
+    /** First-launch guided tour completed (or dismissed for good). */
+    val tourDone: Boolean = false,
+    /** Version code the user last saw the "what's new" dialog for. */
+    val lastSeenVersionCode: Int = 0,
     val hideAllOnLockScreen: Boolean = false,
     val hideOnLockScreenEvents: Set<String> = emptySet(),
     val notificationsEnabled: Boolean = true,
@@ -366,7 +391,31 @@ data class SmartIslandSettings(
     fun keepsCardInForeground(card: IslandNotification): Boolean =
         IslandEvent.forNotification(card)?.id in showInForegroundEvents
 
-    fun isEventEnabled(eventId: String): Boolean = eventId !in disabledEvents && !notificationsSwitchedOff(eventId)
+    fun isEventEnabled(eventId: String): Boolean =
+        eventId !in disabledEvents && !notificationsSwitchedOff(eventId) && !quietHoursBlocking(eventId)
+
+    /** Quiet hours stand-down: calls can be exempt; off outside the window. */
+    private fun quietHoursBlocking(eventId: String): Boolean {
+        if (!quietHoursEnabled) return false
+        if (quietHoursKeepCalls && eventId == IslandEvent.CALL.id) return false
+        return quietHoursActiveNow()
+    }
+
+    /** True inside the quiet window; handles a window that wraps past midnight. */
+    fun quietHoursActiveNow(nowMinutes: Int = -1): Boolean {
+        if (!quietHoursEnabled || quietStartMin == quietEndMin) return false
+        val now = if (nowMinutes >= 0) nowMinutes else currentMinutesOfDay()
+        return if (quietStartMin < quietEndMin) {
+            now >= quietStartMin && now < quietEndMin
+        } else {
+            now >= quietStartMin || now < quietEndMin
+        }
+    }
+
+    private fun currentMinutesOfDay(): Int {
+        val time = java.time.LocalTime.now(java.time.ZoneId.systemDefault())
+        return time.hour * 60 + time.minute
+    }
 
     private fun notificationsSwitchedOff(eventId: String): Boolean =
         !notificationsEnabled && eventId == IslandEvent.NOTIFICATION.id

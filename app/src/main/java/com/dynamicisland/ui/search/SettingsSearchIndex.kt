@@ -11,6 +11,7 @@ import com.dynamicisland.model.EventTitleRes
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Download
@@ -638,6 +639,35 @@ private fun SearchIndexBuilder.addPermissionEntries() {
 
 private fun SearchIndexBuilder.addScreenEntries() {
     add(
+        "timing.quiet_hours", str(R.string.quiet_hours_title), detail(FeatureDetailSection.Timing), timingScreen, Icons.Rounded.Timer,
+        str(R.string.quiet_hours_desc),
+        listOf("quiet hours", "sleep", "silent", "night", "do not disturb", "سکوت", "خواب", "شب", "بی‌صدا"),
+        "timing.quiet_hours"
+    )
+    add(
+        "style.ios_oneui", str(R.string.ios_oneui_title), settingsTab, settingsTab, Icons.Rounded.AutoAwesome,
+        str(R.string.ios_oneui_desc),
+        listOf("ios", "one ui", "samsung", "glow", "halo", "edge", "corner", "رنگ لبه", "هاله", "گوشه")
+    )
+    add(
+        "np.screenshot_events", str(R.string.toggle_screenshot_title), detail(FeatureDetailSection.NotificationRules), notifScreen, Icons.Rounded.Notifications,
+        str(R.string.toggle_screenshot_desc),
+        listOf("screenshot", "flash", "capture", "اسکرین‌شات", "نماگر"),
+        "np.screenshot_events"
+    )
+    add(
+        "np.pulse_haptic", str(R.string.toggle_pulse_haptic_title), detail(FeatureDetailSection.NotificationRules), notifScreen, Icons.Rounded.Notifications,
+        str(R.string.toggle_pulse_haptic_desc),
+        listOf("haptic", "vibrate", "buzz", "لرزش", "ویبره"),
+        "np.pulse_haptic"
+    )
+    add(
+        "np.pulse_only", str(R.string.toggle_pulse_only_title), detail(FeatureDetailSection.NotificationRules), notifScreen, Icons.Rounded.Notifications,
+        str(R.string.toggle_pulse_only_desc),
+        listOf("only apps", "allowlist", "filter apps", "فقط این برنامه‌ها", "فیلتر"),
+        "np.pulse_only"
+    )
+    add(
         "help.screen", str(R.string.detail_title_help), detail(FeatureDetailSection.Help), home, Icons.Rounded.HelpCenter,
         str(R.string.help_entry_desc),
         listOf("help", "guide", "faq", "start", "first", "permissions", "troubleshooting", "crash",
@@ -647,14 +677,14 @@ private fun SearchIndexBuilder.addScreenEntries() {
     add(
         "faceid.screen", str(R.string.screen_faceid_title), detail(FeatureDetailSection.FaceIdSettings), home, Icons.Rounded.Face,
         str(R.string.screen_faceid_desc),
-        listOf("face id", "face unlock", "animation", "style", "expanded", "mix", "cutout", "app lock", "app face id", "scan", "fingerprint")
+        listOf("face id", "face unlock", "animation", "style", "expanded", "mix", "cutout", "app lock", "app face id", "scan", "fingerprint", "فیس آی‌دی", "قفل چهره", "اثر انگشت")
     )
 
     add(
         "statusbar.screen", str(R.string.screen_statusbar_title), detail(FeatureDetailSection.StatusBarHide), settingsTab,
             Icons.Rounded.VisibilityOff,
         str(R.string.screen_statusbar_desc),
-        listOf("status bar", "hide", "immersive", "clock", "battery", "icons", "notification icons", "system icons",
+        listOf("status bar", "hide", "immersive", "clock", "battery", "icons", "notification icons", "system icons", "نوار وضعیت", "مخفی", "ساعت",
             "wifi", "bluetooth", "cleanbar", "shizuku", "restore", "reboot", "persistent",
             "dynamic", "beta", "temporary", "auto restore")
     )
@@ -662,13 +692,13 @@ private fun SearchIndexBuilder.addScreenEntries() {
     add(
         "diag.screen", diagScreen, detail(FeatureDetailSection.Diagnostics), diagScreen, Icons.Rounded.BugReport,
         "Record what the island does, to find problems",
-        listOf("log", "debug", "bug", "report", "export", "record", "crash", "developer", "trace")
+        listOf("log", "debug", "bug", "report", "export", "record", "crash", "developer", "trace", "لاگ", "گزارش", "کرش")
     )
 
     add(
         "about.screen", aboutScreen, detail(FeatureDetailSection.About), aboutScreen, Icons.Rounded.Info,
         str(R.string.card_about_subtitle),
-        listOf("creator", "author", "original", "github", "link", "credits", "licence", "license", "gpl", "version", "animesh gupta")
+        listOf("creator", "author", "original", "github", "link", "credits", "licence", "license", "gpl", "version", "animesh gupta", "درباره", "سازنده", "نسخه")
     )
 
     val updatesScreen = str(R.string.card_updates_downloads_title)
@@ -676,7 +706,7 @@ private fun SearchIndexBuilder.addScreenEntries() {
         "updates.screen", updatesScreen, detail(FeatureDetailSection.UpdatesAndDownloads), updatesScreen,
             Icons.Rounded.Download,
         str(R.string.card_updates_downloads_desc),
-        listOf("update", "download", "version", "github", "release", "apk", "check", "changelog")
+        listOf("update", "download", "version", "github", "release", "apk", "check", "changelog", "به‌روزرسانی", "دانلود", "نسخه")
     )
 
     val supportScreen = str(R.string.card_support_requests_title)
@@ -684,13 +714,13 @@ private fun SearchIndexBuilder.addScreenEntries() {
         "support.screen", supportScreen, detail(FeatureDetailSection.SupportCommunity), supportScreen,
             Icons.Rounded.People,
         str(R.string.card_support_requests_desc),
-        listOf("support", "telegram", "community", "bug", "issue", "feedback", "feature request", "contact")
+        listOf("support", "telegram", "community", "bug", "issue", "feedback", "feature request", "contact", "پشتیبانی", "تلگرام", "بازخورد")
     )
 
     val devScreen = str(R.string.card_developer_options_title)
     add(
         "dev.screen", devScreen, detail(FeatureDetailSection.DeveloperOptions), devScreen, Icons.Rounded.Code,
         str(R.string.card_developer_options_desc),
-        listOf("developer", "debug", "dev", "logs", "options", "mock", "test")
+        listOf("developer", "debug", "dev", "logs", "options", "mock", "test", "توسعه‌دهنده", "لاگ", "تست")
     )
 }

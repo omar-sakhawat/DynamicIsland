@@ -177,6 +177,7 @@ fun DeveloperOptionsSection(
         SelectionToolbarLogSection()
 
         SystemSnapshotCard(settings)
+        IslandHealthCard()
     }
 
     if (showClearLogsDialog) {

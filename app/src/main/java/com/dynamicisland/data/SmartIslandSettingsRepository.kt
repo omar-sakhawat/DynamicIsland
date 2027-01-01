@@ -135,6 +135,27 @@ class SmartIslandSettingsRepository(private val context: Context, profile: FoldP
         }
 
     suspend fun setDeviceType(value: String) = put(SettingsKeys.DeviceType, value)
+    suspend fun setQuietHoursEnabled(value: Boolean) = put(SettingsKeys.QuietHoursEnabled, value)
+    suspend fun setQuietStartMin(value: Int) = putClamped(SettingsKeys.QuietStartMin, value, 0, 1439)
+    suspend fun setQuietEndMin(value: Int) = putClamped(SettingsKeys.QuietEndMin, value, 0, 1439)
+    suspend fun setQuietHoursKeepCalls(value: Boolean) = put(SettingsKeys.QuietHoursKeepCalls, value)
+    suspend fun setScreenshotEventEnabled(value: Boolean) = put(SettingsKeys.ScreenshotEventEnabled, value)
+    suspend fun setNotifPulseOnlyMode(value: Boolean) = put(SettingsKeys.NotifPulseOnlyMode, value)
+    suspend fun setPulseHapticEnabled(value: Boolean) = put(SettingsKeys.PulseHapticEnabled, value)
+    suspend fun setIosChargingGlow(value: Boolean) = put(SettingsKeys.IosChargingGlow, value)
+    suspend fun setEdgeGlowPulse(value: Boolean) = put(SettingsKeys.EdgeGlowPulse, value)
+    suspend fun setPersianDigits(value: Boolean) = put(SettingsKeys.PersianDigits, value)
+    suspend fun setTourDone(value: Boolean) = put(SettingsKeys.TourDone, value)
+    suspend fun setLastSeenVersionCode(value: Int) = put(SettingsKeys.LastSeenVersionCode, value)
+
+    suspend fun setNotifPulseOnlyApp(packageName: String, on: Boolean) = editSafely {
+        if (!validPackage(packageName)) return@editSafely
+        it.setMembership(SettingsKeys.NotifPulseOnlyPackages, packageName, on)
+    }
+
+    suspend fun setEventHaptic(eventId: String, haptic: Boolean) = editSafely {
+        it.setMembership(SettingsKeys.NoHapticEvents, eventId, !haptic)
+    }
     suspend fun setEnabled(value: Boolean) = put(SettingsKeys.Enabled, value)
     suspend fun setEnableShadow(value: Boolean) = put(SettingsKeys.EnableShadow, value)
     suspend fun setExpandedBlurMode(mode: ExpandedBlurMode) = editSafely {

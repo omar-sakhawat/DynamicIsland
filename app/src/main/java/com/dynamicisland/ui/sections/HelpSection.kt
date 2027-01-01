@@ -32,6 +32,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.NewReleases
+import androidx.compose.material.icons.rounded.Tour
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.ui.graphics.vector.ImageVector
 import com.dynamicisland.R
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.components.CollapsibleCard
@@ -58,7 +63,10 @@ private val HELP_TOPICS = listOf(
 @Composable
 fun HelpSection(
     onOpenGestures: () -> Unit,
-    onOpenPermissions: () -> Unit
+    onOpenPermissions: () -> Unit,
+    onShareReport: () -> Unit = {},
+    onShowWhatsNew: () -> Unit = {},
+    onReplayTour: () -> Unit = {}
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         SettingsCard {
@@ -88,6 +96,37 @@ fun HelpSection(
                     text = stringResource(R.string.help_intro_desc),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+        SettingsCard {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.help_tools_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                HelpToolRow(
+                    icon = Icons.Rounded.Description,
+                    title = stringResource(R.string.help_share_report),
+                    desc = stringResource(R.string.help_share_report_desc),
+                    onClick = onShareReport
+                )
+                HelpToolRow(
+                    icon = Icons.Rounded.NewReleases,
+                    title = stringResource(R.string.help_whats_new),
+                    desc = stringResource(R.string.help_whats_new_desc),
+                    onClick = onShowWhatsNew
+                )
+                HelpToolRow(
+                    icon = Icons.Rounded.Tour,
+                    title = stringResource(R.string.help_replay_tour),
+                    desc = stringResource(R.string.help_replay_tour_desc),
+                    onClick = onReplayTour
                 )
             }
         }
@@ -171,5 +210,48 @@ fun HelpEntryCard(onOpen: () -> Unit) {
             )
             Spacer(Modifier.width(2.dp))
         }
+    }
+}
+
+@Composable
+private fun HelpToolRow(
+    icon: ImageVector,
+    title: String,
+    desc: String,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable { onClick() }
+            .padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(22.dp)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Text(
+                text = desc,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        Icon(
+            imageVector = Icons.Rounded.ChevronRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(18.dp)
+        )
     }
 }

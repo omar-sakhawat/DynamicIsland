@@ -185,6 +185,8 @@ fun SmartIslandHomeScreen(
             onDismiss = {
                 showWelcomeDialog = false
                 scope.launch { resolvedRepository.setWelcomeDialogShown(true) }
+                // 1.0.5: first launch continues straight into the guided tour
+                if (!settings.tourDone) showTour = true
             },
             onTakeTour = {
                 showWelcomeDialog = false
@@ -195,7 +197,31 @@ fun SmartIslandHomeScreen(
     }
 
     if (showTour) {
-        NewUserTour(settings = settings, onFinish = { showTour = false })
+        NewUserTour(
+            settings = settings,
+            onFinish = {
+                showTour = false
+                scope.launch { resolvedRepository.setTourDone(true) }
+            }
+        )
+    }
+
+    // 1.0.5: "what's new" once per update, reopenable from Help
+    var showWhatsNew by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(settings.lastSeenVersionCode) {
+        if (settings.welcomeDialogShown &&
+            settings.lastSeenVersionCode < com.dynamicisland.BuildConfig.VERSION_CODE
+        ) {
+            showWhatsNew = true
+        }
+    }
+    if (showWhatsNew) {
+        WhatsNewDialog(
+            onDismiss = {
+                showWhatsNew = false
+                scope.launch { resolvedRepository.setLastSeenVersionCode(com.dynamicisland.BuildConfig.VERSION_CODE) }
+            }
+        )
     }
 
     val permissions = rememberHomePermissions(context, lifecycleOwner)

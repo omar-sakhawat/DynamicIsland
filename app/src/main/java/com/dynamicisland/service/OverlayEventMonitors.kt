@@ -13,6 +13,7 @@ import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.model.IslandEvent
 import com.dynamicisland.util.ConnectivityEventMonitor
 import com.dynamicisland.util.DeviceStateEventMonitor
+import com.dynamicisland.util.ScreenshotObserver
 import com.dynamicisland.util.HotspotStateMonitor
 import com.dynamicisland.util.TransferSpeedMonitor
 import com.dynamicisland.util.VolumeEventMonitor
@@ -34,8 +35,16 @@ internal class OverlayEventMonitors(
     private var hotspot: HotspotStateMonitor? = null
     private var transferSpeed: TransferSpeedMonitor? = null
     private var volume: VolumeEventMonitor? = null
+    private var screenshot: ScreenshotObserver? = null
 
     fun start() {
+        screenshot = ScreenshotObserver(
+            context = context,
+            scope = scope,
+            repository = repository,
+            settings = settings
+        ).also { it.register() }
+
         connectivity = ConnectivityEventMonitor(
             context = context,
             scope = scope,
@@ -93,6 +102,8 @@ internal class OverlayEventMonitors(
     }
 
     fun stop() {
+        screenshot?.unregister()
+        screenshot = null
         connectivity?.stop()
         connectivity = null
         wiredDevice?.stop()
@@ -105,5 +116,10 @@ internal class OverlayEventMonitors(
         transferSpeed = null
         volume?.stop()
         volume = null
+    }
+
+    /** The accessibility service saw a SystemUI screenshot window. */
+    fun onPossibleScreenshot() {
+        screenshot?.fireFromAccessibility()
     }
 }

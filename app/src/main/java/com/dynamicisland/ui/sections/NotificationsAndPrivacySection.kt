@@ -22,6 +22,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Vibration
+import androidx.compose.material.icons.rounded.Screenshot
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material3.CardDefaults
@@ -87,6 +90,7 @@ fun NotificationsAndPrivacySection(
         )
 
         NotificationsMasterCard(settings = settings, repository = repository, scope = scope)
+        NotifPulseOnlyAppsCard(settings = settings, repository = repository)
 
         LockScreenCard(settings = settings, repository = repository, scope = scope)
 
@@ -143,6 +147,30 @@ private fun NotificationsMasterCard(
                 icon = Icons.Rounded.Notifications,
                 checked = settings.notificationsEnabled,
                 onCheckedChange = { scope.launch { repository.setNotificationsEnabled(it) } }
+            )
+            ToggleRowItem(
+                searchKey = "np.screenshot_events",
+                title = stringResource(R.string.toggle_screenshot_title),
+                subtitle = stringResource(R.string.toggle_screenshot_desc),
+                icon = Icons.Rounded.Screenshot,
+                checked = settings.screenshotEventEnabled,
+                onCheckedChange = { scope.launch { repository.setScreenshotEventEnabled(it) } }
+            )
+            ToggleRowItem(
+                searchKey = "np.pulse_haptic",
+                title = stringResource(R.string.toggle_pulse_haptic_title),
+                subtitle = stringResource(R.string.toggle_pulse_haptic_desc),
+                icon = Icons.Rounded.Vibration,
+                checked = settings.pulseHapticEnabled,
+                onCheckedChange = { scope.launch { repository.setPulseHapticEnabled(it) } }
+            )
+            ToggleRowItem(
+                searchKey = "np.pulse_only",
+                title = stringResource(R.string.toggle_pulse_only_title),
+                subtitle = stringResource(R.string.toggle_pulse_only_desc),
+                icon = Icons.Rounded.Apps,
+                checked = settings.notifPulseOnlyMode,
+                onCheckedChange = { scope.launch { repository.setNotifPulseOnlyMode(it) } }
             )
             if (!settings.notificationsEnabled) {
                 Text(

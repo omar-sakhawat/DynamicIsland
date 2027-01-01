@@ -221,6 +221,21 @@ private fun SmartIslandSettings.readNotificationRules(prefs: Preferences): Smart
             ?: defaults.liveActivitiesEnabled,
         navigationEnabled = prefs[SettingsKeys.NavigationEnabled]
             ?: defaults.navigationEnabled,
+        quietHoursEnabled = prefs[SettingsKeys.QuietHoursEnabled] ?: defaults.quietHoursEnabled,
+        quietStartMin = prefs[SettingsKeys.QuietStartMin] ?: defaults.quietStartMin,
+        quietEndMin = prefs[SettingsKeys.QuietEndMin] ?: defaults.quietEndMin,
+        quietHoursKeepCalls = prefs[SettingsKeys.QuietHoursKeepCalls] ?: defaults.quietHoursKeepCalls,
+        screenshotEventEnabled = prefs[SettingsKeys.ScreenshotEventEnabled] ?: defaults.screenshotEventEnabled,
+        notifPulseOnlyMode = prefs[SettingsKeys.NotifPulseOnlyMode] ?: defaults.notifPulseOnlyMode,
+        notifPulseOnlyPackages = prefs[SettingsKeys.NotifPulseOnlyPackages]?.validPackages()
+            ?: defaults.notifPulseOnlyPackages,
+        pulseHapticEnabled = prefs[SettingsKeys.PulseHapticEnabled] ?: defaults.pulseHapticEnabled,
+        noHapticEvents = prefs[SettingsKeys.NoHapticEvents] ?: defaults.noHapticEvents,
+        iosChargingGlow = prefs[SettingsKeys.IosChargingGlow] ?: defaults.iosChargingGlow,
+        edgeGlowPulse = prefs[SettingsKeys.EdgeGlowPulse] ?: defaults.edgeGlowPulse,
+        persianDigits = prefs[SettingsKeys.PersianDigits] ?: defaults.persianDigits,
+        tourDone = prefs[SettingsKeys.TourDone] ?: defaults.tourDone,
+        lastSeenVersionCode = prefs[SettingsKeys.LastSeenVersionCode] ?: defaults.lastSeenVersionCode,
         disabledNotificationPackages = prefs[SettingsKeys.DisabledNotificationPackages]?.validPackages()
             ?: defaults.disabledNotificationPackages,
         disabledSoundPackages = prefs[SettingsKeys.DisabledSoundPackages]?.validPackages()

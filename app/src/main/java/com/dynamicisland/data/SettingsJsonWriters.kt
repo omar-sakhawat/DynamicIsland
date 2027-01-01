@@ -65,6 +65,27 @@ settingsObj.put("hideFromNotificationShade", hideFromNotificationShade)
 settingsObj.put("liveActivitiesEnabled", liveActivitiesEnabled)
 settingsObj.put("navigationEnabled", navigationEnabled)
 
+settingsObj.put("quietHoursEnabled", quietHoursEnabled)
+settingsObj.put("quietStartMin", quietStartMin)
+settingsObj.put("quietEndMin", quietEndMin)
+settingsObj.put("quietHoursKeepCalls", quietHoursKeepCalls)
+settingsObj.put("screenshotEventEnabled", screenshotEventEnabled)
+settingsObj.put("notifPulseOnlyMode", notifPulseOnlyMode)
+settingsObj.put("pulseHapticEnabled", pulseHapticEnabled)
+settingsObj.put("iosChargingGlow", iosChargingGlow)
+settingsObj.put("edgeGlowPulse", edgeGlowPulse)
+settingsObj.put("persianDigits", persianDigits)
+settingsObj.put("tourDone", tourDone)
+settingsObj.put("lastSeenVersionCode", lastSeenVersionCode)
+
+val notifPulseOnlyArray = JSONArray()
+notifPulseOnlyPackages.forEach { notifPulseOnlyArray.put(it) }
+settingsObj.put("notifPulseOnlyPackages", notifPulseOnlyArray)
+
+val noHapticArray = JSONArray()
+noHapticEvents.forEach { noHapticArray.put(it) }
+settingsObj.put("noHapticEvents", noHapticArray)
+
 val disabledNotifArray = JSONArray()
 disabledNotificationPackages.forEach { disabledNotifArray.put(it) }
 settingsObj.put("disabledNotificationPackages", disabledNotifArray)

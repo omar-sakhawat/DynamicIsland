@@ -1547,4 +1547,83 @@
     <string name="screen_faceid_desc">سبک انیمیشن، انیمیشن اثر انگشت و Face ID برنامه</string>
     <string name="screen_statusbar_title">نوار وضعیت</string>
     <string name="screen_statusbar_desc">مخفی‌کردن تک‌به‌تک آیکون‌های اعلان، ساعت و آیکون‌های سیستم؛ ماندگاری بعد از ریبوت و بازگردانی حالت پیش‌فرض</string>
+    <string name="screenshot_app_label">سیستم</string>
+    <string name="screenshot_card_title">اسکرین‌شات</string>
+    <string name="tile_island_label">اسمارت آیلند</string>
+    <string name="tile_island_on">روشن</string>
+    <string name="tile_island_off">خاموش</string>
+    <string name="quiet_hours_title">ساعات سکوت</string>
+    <string name="quiet_hours_desc">کارت‌های رویداد بین زمان شروع و پایان برجسته نمی‌شوند؛ بازه می‌تواند از نیمه‌شب بگذرد.</string>
+    <string name="quiet_hours_enabled">فعال‌کردن ساعات سکوت</string>
+    <string name="quiet_hours_start">زمان شروع</string>
+    <string name="quiet_hours_end">زمان پایان</string>
+    <string name="quiet_hours_keep_calls">تماس‌ها از راه بیایند</string>
+    <string name="health_title">سلامت سرویس جزیره</string>
+    <string name="health_desc">سرویس هر ۳۰ ثانیه یک‌بار «تپش» ثبت می‌کند؛ سکوت طولانی یعنی گوشی سرویس را متوقف کرده است.</string>
+    <string name="health_no_service">سرویس هنوز در این اجرای برنامه گزارشی ثبت نکرده است.</string>
+    <string name="health_alive">زنده — آخرین تپش %1$d ثانیه پیش</string>
+    <string name="health_stale">%1$d ثانیه بی‌خبر — سرویس احتمالاً متوقف شده</string>
+    <string name="health_uptime">زمان فعالیت در این اجرا: %1$d دقیقه و %2$d ثانیه</string>
+    <string name="health_recover_hint">اگر سکوت ادامه داشت: صفحهٔ برنامه‌های اخیر را باز کنید و کارت جزیره را ببندید، بعد جزیره را همین‌جا خاموش و روشن کنید.</string>
+    <string name="help_tools_title">ابزارهای سریع</string>
+    <string name="help_share_report">اشتراک گزارش کامل</string>
+    <string name="help_share_report_desc">نسخه‌ها، دسترسی‌ها و لاگ ثبت‌شده — آمادهٔ ارسال به گفت‌وگو.</string>
+    <string name="help_whats_new">چیزهای جدید این نسخه</string>
+    <string name="help_whats_new_desc">فهرست تغییراتی که این به‌روزرسانی آورده است.</string>
+    <string name="help_replay_tour">پخش دوبارهٔ تور شروع</string>
+    <string name="help_replay_tour_desc">مسیر ۴قدمی کشیدن، بازکردن و تنظیمات.</string>
+    <string name="toggle_screenshot_title">کارت اسکرین‌شات</string>
+    <string name="toggle_screenshot_desc">وقتی اسکرین‌شات می‌گیرید، یک کارت کوتاه روی جزیره می‌آید.</string>
+    <string name="toggle_pulse_haptic_title">لرزش روی کارت جدید</string>
+    <string name="toggle_pulse_haptic_desc">وقتی کارت رویداد ظاهر می‌شود یک تک‌لرزش کوتاه می‌آید؛ شدت از تنظیم هپتیک می‌آید.</string>
+    <string name="toggle_pulse_only_title">فقط برنامه‌های زیر پالس بگیرند</string>
+    <string name="toggle_pulse_only_desc">خاموش: اعلان همهٔ برنامه‌ها پالس می‌گیرد. روشن: فقط برنامه‌های انتخابی.</string>
+    <string name="pulse_only_apps_title">برنامه‌های مجاز به پالس</string>
+    <string name="pulse_only_apps_empty">هنوز برنامه‌ای انتخاب نشده — جزیره برای اعلان‌ها ساکت می‌ماند.</string>
+    <string name="pulse_only_apps_pick">انتخاب برنامه‌ها</string>
+    <string name="ios_oneui_title">ظاهر iOS و One UI</string>
+    <string name="ios_oneui_desc">پیش‌تنظیم‌های ظاهری از جزیره‌هایی که می‌شناسید.</string>
+    <string name="ios_charging_glow">هالهٔ شارژ (iOS)</string>
+    <string name="oneui_edge_glow">برق لبه روی کارت جدید (One UI)</string>
+    <string name="ios_oneui_corners">شکل گوشه‌ها</string>
+    <string name="ios_corner_preset">iOS (قرص کامل)</string>
+    <string name="oneui_corner_preset">One UI (گوش نرم)</string>
+    <string name="brand_guide_title">راهنمای راه‌اندازی برند گوشی</string>
+    <string name="brand_guide_intro">برند گوشی شما خودکار تشخیص داده می‌شود — مراحل همان برند را انجام دهید تا جزیره از بهینه‌سازهای باتری جان سالم به‌در ببرد.</string>
+    <string name="brand_guide_detected">تشخیص داده شد: %1$s</string>
+    <string name="brand_name_samsung">سامسونگ</string>
+    <string name="brand_name_xiaomi">شیائومی / ردمی / POCO</string>
+    <string name="brand_name_huawei">هوآوی / هانر</string>
+    <string name="brand_name_oppo">اوپو / ریلمی / وان‌پلاس</string>
+    <string name="brand_name_vivo">ویوو / آیکوو</string>
+    <string name="brand_name_google">گوگل / سایر</string>
+    <string name="brand_steps_samsung">تنظیمات → باتری → محدودیت‌های پس‌زمینه → اسمارت آیلند را از برنامه‌های خواب و خواب عمیق خارج کنید؛ بعد تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
+    <string name="brand_steps_xiaomi">برنامهٔ امنیت → شروع خودکار → اسمارت آیلند را روشن کنید؛ باتری → بدون محدودیت؛ و در صفحهٔ برنامه‌های اخیر کارت آن را قفل کنید.</string>
+    <string name="brand_steps_huawei">تنظیمات → باتری → اجرای برنامه → اسمارت آیلند → مدیریت دستی: هر سه کلید (شروع خودکار، شروع دوم، اجرا در پس‌زمینه) روشن شود.</string>
+    <string name="brand_steps_oppo">تنظیمات → باتری → تنظیمات بیشتر → بهینه‌سازی مصرف باتری → اسمارت آیلند → بهینه‌سازی نشود؛ بعد مدیریت برنامه‌ها → شروع خودکار مجاز شود.</string>
+    <string name="brand_steps_vivo">تنظیمات → باتری → مدیریت توان پس‌زمینه → اسمارت آیلند → مصرف توان زیاد در پس‌زمینه مجاز؛ بعد در مدیریت برنامه شروع خودکار مجاز شود.</string>
+    <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
+
+    <string-array name="whats_new_items">
+        <item>فارسی‌سازی ریشه‌ای همهٔ ۴۱ رویداد و ۴ گروه (کاشی‌ها، جست‌وجو، لیست‌ها، بنر)</item>
+        <item>بخش جدید «راهنما» برای نصب‌های تازه: ۱۳ پرسش‌وپاسخ + ابزارهای سریع</item>
+        <item>تور خودکار بعد از پنجرهٔ خوش‌آمد</item>
+        <item>پنجرهٔ «چیزهای جدید» بعد از هر به‌روزرسانی</item>
+        <item>ساعات سکوت با بازهٔ قابل عبور از نیمه‌شب</item>
+        <item>کلید اسمارت آیلند در تنظیمات سریع</item>
+        <item>کارت اسکرین‌شات</item>
+        <item>لرزش اختیاری روی کارت‌های جدید</item>
+        <item>فهرست مجاز اعلان به‌ازای برنامه</item>
+        <item>هالهٔ شارژ iOS و برق لبهٔ One UI</item>
+        <item>اعداد فارسی برای خواندهای عددی</item>
+        <item>راهنمای مخصوص برند گوشی (سامسونگ، شیائومی، هوآوی و بیشتر)</item>
+        <item>کارت سلامت سرویس در عیب‌یابی</item>
+        <item>اشتراک گزارش کامل با یک لمس از راهنما</item>
+        <item>زبانهٔ دمو برای تست رویدادها به‌صورت پیش‌فرض روشن است</item>
+        <item>حجم کمتر APK (فقط منابع انگلیسی و فارسی)</item>
+    </string-array>
+    <string name="theme_share_title">اشتراک این ظاهر</string>
+    <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
+    <string name="theme_share_export">خروجی</string>
+    <string name="theme_share_import">ورودی</string>
 </resources>

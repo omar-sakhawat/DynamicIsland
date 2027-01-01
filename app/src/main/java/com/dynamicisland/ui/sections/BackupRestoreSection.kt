@@ -113,6 +113,7 @@ fun BackupRestoreSection(
     }
 
     Column(
+        ThemeExportImportCard(settings = settings, repository = repository)
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

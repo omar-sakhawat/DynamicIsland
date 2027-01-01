@@ -103,6 +103,7 @@ fun TimingSection(
     val showSaved = { context.showToast(savedText) }
 
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        QuietHoursCard(settings = settings, repository = repository)
         Card(
             modifier = Modifier.fillMaxWidth(),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)

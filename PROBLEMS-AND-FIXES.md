@@ -73,3 +73,34 @@
 | ۱.۰.۲ | رفع «راه‌اندازی Shizuku ناموفق» روی One UI | سبز (lint + ۲۴۶۵ تست) |
 | ۱.۰.۳ | استایل «بدون بریدگی» + بنر خنثی + فارسی‌سازی ۱۴۰+ رشتهٔ باقی‌مانده | سبز (lint + ۲۴۶۵+ تست) |
 | ۱.۰.۴ | فارسی‌سازی بدنهٔ ژست‌ها/تور، نام رویدادها و پالس، fallbackهای داخل جزیره، بخش «راهنما» | سبز ✅ (run 53121782299) |
+
+## ۶. بخش «راهنما» و پوشش جست‌وجو (۱.۰.۴)
+- `HelpSection.kt`: ۱۳ پرسش/پاسخ برای تازه‌نصب + ابزارهای سریع (اشتراک گزارش، چیزهای جدید، تور).
+- راهنما در جست‌وجوی تنظیمات هم پیدا می‌شود (`help.screen`).
+
+## ۷. نسخهٔ ۱.۰.۵ — همهٔ پیشنهادها همزمان (iOS + One UI)
+قابلیت‌های تازه و ریشهٔ هر تصمیم:
+
+| # | قابلیت | فایل(ها) | وضعیت |
+|---|---|---|---|
+| ۱ | تایل QS روشن/خاموش جزیره | `service/IslandToggleTileService.kt` + manifest | ✅ |
+| ۲ | اشتراک گزارش کامل (بدون کامپیوتر) | `util/ReportSharer.kt` + Help ابزار | ✅ |
+| ۳ | کارت سلامت سرویس + heartbeat | `util/ServiceHealth.kt` + Diagnostics | ✅ |
+| ۴ | تور خودکار اولین اجرا + پخش دوباره | Home + `NewUserTour` | ✅ |
+| ۵ | دکمهٔ تست رویداد: زبانهٔ دمو پیش‌فرض روشن | `showDemoSection` default | ✅ |
+| ۶ | راهنمای برند (سامسونگ/شیائومی/...) | `BrandGuideCard.kt` در مرکز دسترسی‌ها | ✅ |
+| ۷ | «چیزهای جدید» بعد از هر آپدیت | `WhatsNewDialog.kt` + `lastSeenVersionCode` | ✅ |
+| ۸ | ساعات سکوت (عبور از نیمه‌شب، استثنای تماس) | `QuietHoursCard.kt` + gate در `isEventEnabled` | ✅ |
+| ۹ | لرزش اختیاری روی کارت جدید | `HapticKind.Pulse` + کالکتور سرویس | ✅ |
+| ۱۰ | اعداد فارسی | `PersianDigits.kt` (قرص باتری + اسلایدرهای ساعت) | ✅ |
+| ۱۱ | کارت اسکرین‌شات | `ScreenshotObserver.kt` (MediaStore + accessibility) | ✅ |
+| ۱۲ | فهرست مجاز اعلان per-app | `NotificationAdmission` + `NotifPulseOnlyAppsCard` | ✅ |
+| ۱۳ | خروجی/ورودی تم | `ThemeExportImportCard.kt` در پشتیبان‌گیری | ✅ |
+| ۱۴ | مترادف‌های فارسی در جست‌وجو | `SettingsSearchIndex` | ✅ |
+| ۱۵ | هالهٔ شارژ iOS | `IslandCollapsedContent` drawBehind | ✅ |
+| ۱۶ | برق لبهٔ One UI | همان فایل، `edgeGlowPulse` | ✅ |
+| ۱۷ | پریست گوشه iOS / One UI | `IosOneUiStyleCard.kt` | ✅ |
+| ۱۸ | حذف ۴ زبانهٔ بلااستفاده (حجم) | `localeFilters = [en, fa]` | ✅ |
+| ۱۹ | تست معماری و کلید golden هم‌گام شد | `EventTitleRes→model`، golden +۱۴ کلید | ✅ |
+
+نکتهٔ seek موزیک: از قبل موجود بود (`MusicExpanded` + `transportControls.seekTo`) — نیازی به تغییر نبود.

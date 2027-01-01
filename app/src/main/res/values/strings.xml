@@ -1570,4 +1570,83 @@
     <string name="screen_faceid_desc">Animation style, fingerprint animation and App Face ID</string>
     <string name="screen_statusbar_title">Status bar</string>
     <string name="screen_statusbar_desc">Hide notification icons, the clock and system icons one by one, keep it after reboot, restore the default</string>
+    <string name="screenshot_app_label">System</string>
+    <string name="screenshot_card_title">Screenshot</string>
+    <string name="tile_island_label">Smart Island</string>
+    <string name="tile_island_on">On</string>
+    <string name="tile_island_off">Off</string>
+    <string name="quiet_hours_title">Quiet hours</string>
+    <string name="quiet_hours_desc">Event cards stand down between the start and end times. The window may wrap past midnight.</string>
+    <string name="quiet_hours_enabled">Turn quiet hours on</string>
+    <string name="quiet_hours_start">Start time</string>
+    <string name="quiet_hours_end">End time</string>
+    <string name="quiet_hours_keep_calls">Calls still come through</string>
+    <string name="health_title">Island service health</string>
+    <string name="health_desc">The overlay service beats every 30 seconds; a long silence usually means the phone\'s task killer stopped it.</string>
+    <string name="health_no_service">The service has not reported in this process yet.</string>
+    <string name="health_alive">Alive — last beat %1$d seconds ago</string>
+    <string name="health_stale">No beat for %1$d seconds — the service was probably stopped</string>
+    <string name="health_uptime">Uptime in this process: %1$d min %2$d s</string>
+    <string name="health_recover_hint">If it stays silent: open the phone\'s recent-apps screen, swipe the island away, then toggle the island off and on here.</string>
+    <string name="help_tools_title">Quick tools</string>
+    <string name="help_share_report">Share full report</string>
+    <string name="help_share_report_desc">Versions, permissions and the recorded log, ready to paste to a chat.</string>
+    <string name="help_whats_new">What\'s new in this version</string>
+    <string name="help_whats_new_desc">See the list of changes the update brought.</string>
+    <string name="help_replay_tour">Play the getting-started tour</string>
+    <string name="help_replay_tour_desc">The 4-step walkthrough of pull, expand and settings.</string>
+    <string name="toggle_screenshot_title">Screenshot card</string>
+    <string name="toggle_screenshot_desc">A brief island card when you take a screenshot.</string>
+    <string name="toggle_pulse_haptic_title">Haptic on new card</string>
+    <string name="toggle_pulse_haptic_desc">A short tick when an event card pulses on; strength follows the haptics setting.</string>
+    <string name="toggle_pulse_only_title">Only the apps below pulse</string>
+    <string name="toggle_pulse_only_desc">Off: every app\'s notification pulses. On: only the picked apps.</string>
+    <string name="pulse_only_apps_title">Apps allowed to pulse</string>
+    <string name="pulse_only_apps_empty">No app picked yet — the island stays quiet for notifications.</string>
+    <string name="pulse_only_apps_pick">Pick apps</string>
+    <string name="ios_oneui_title">iOS &amp; One UI looks</string>
+    <string name="ios_oneui_desc">Style presets borrowed from the islands you know.</string>
+    <string name="ios_charging_glow">Charging glow (iOS)</string>
+    <string name="oneui_edge_glow">Edge flash on new card (One UI)</string>
+    <string name="ios_oneui_corners">Corner shape</string>
+    <string name="ios_corner_preset">iOS (full pill)</string>
+    <string name="oneui_corner_preset">One UI (soft corners)</string>
+    <string name="brand_guide_title">Phone-maker setup guide</string>
+    <string name="brand_guide_intro">Your phone\'s brand is detected automatically — follow its steps so the island survives battery savers.</string>
+    <string name="brand_guide_detected">Detected: %1$s</string>
+    <string name="brand_name_samsung">Samsung</string>
+    <string name="brand_name_xiaomi">Xiaomi / Redmi / POCO</string>
+    <string name="brand_name_huawei">Huawei / Honor</string>
+    <string name="brand_name_oppo">OPPO / Realme / OnePlus</string>
+    <string name="brand_name_vivo">Vivo / iQOO</string>
+    <string name="brand_name_google">Google / other</string>
+    <string name="brand_steps_samsung">Settings → Battery → Background limits → remove Smart Island from Sleeping apps and Deep sleeping apps; also Settings → Apps → Smart Island → Battery → Unrestricted.</string>
+    <string name="brand_steps_xiaomi">Security app → Autostart → enable Smart Island; Battery → No restrictions; and in Recents, lock the island\'s card (pull down, lock).</string>
+    <string name="brand_steps_huawei">Settings → Battery → App launch → Smart Island → Manage manually: turn on all three switches (auto-launch, secondary launch, run in background).</string>
+    <string name="brand_steps_oppo">Settings → Battery → More settings → Optimize battery use → Smart Island → Do not optimize; then App management → Smart Island → allow Autostart.</string>
+    <string name="brand_steps_vivo">Settings → Battery → Background power management → Smart Island → Allow high background power; then in App management allow Autostart.</string>
+    <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
+
+    <string-array name="whats_new_items">
+        <item>Root-level localization of all 41 events and 4 groups (tiles, search, lists, banner)</item>
+        <item>New Help section for fresh installs: 13 Q&amp;As + quick tools</item>
+        <item>Auto guided tour right after the welcome dialog</item>
+        <item>What\'s new dialog after every update</item>
+        <item>Quiet hours with midnight-wrapping window</item>
+        <item>Smart Island toggle in Quick Settings</item>
+        <item>Screenshot card</item>
+        <item>Optional haptic tick on new cards</item>
+        <item>Per-app notification pulse allowlist</item>
+        <item>iOS charging halo and One UI edge flash</item>
+        <item>Persian digits for numeric readouts</item>
+        <item>Brand-specific setup guide (Samsung, Xiaomi, Huawei and more)</item>
+        <item>Service health card in Diagnostics</item>
+        <item>One-tap full report sharing from Help</item>
+        <item>Demo tab is on by default for testing events</item>
+        <item>Smaller APK (English + Persian resources only)</item>
+    </string-array>
+    <string name="theme_share_title">Share this look</string>
+    <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
+    <string name="theme_share_export">Export</string>
+    <string name="theme_share_import">Import</string>
 </resources>

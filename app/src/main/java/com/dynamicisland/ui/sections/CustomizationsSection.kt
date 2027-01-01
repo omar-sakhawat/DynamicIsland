@@ -190,6 +190,7 @@ fun CustomizationsSection(
     }
 
     Column(
+        IosOneUiStyleCard(settings = settings, repository = repository)
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(),

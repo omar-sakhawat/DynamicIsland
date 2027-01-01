@@ -77,6 +77,17 @@ internal class NotificationAdmission(
                 return "event-disabled-everywhere(${event.id})"
             }
         }
+        if (settings().notifPulseOnlyMode) {
+            val mode = sbn.notification.toIslandMode(
+                sbn,
+                settings().liveActivitiesEnabled,
+                settings().navigationEnabled,
+                settings().deviceType
+            )
+            if (mode == IslandMode.Notification && sbn.packageName !in settings().notifPulseOnlyPackages) {
+                return "notif-pulse-only(${sbn.packageName})"
+            }
+        }
         return NotificationFilter.suppressionReason(
             sbn,
             pm,

@@ -8,6 +8,17 @@
 package com.dynamicisland.ui
 
 import android.annotation.SuppressLint
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.dynamicisland.ui.whatsnew.WhatsNewDialog
+import com.dynamicisland.ui.sections.NewUserTour
+import com.dynamicisland.util.AppLogRecorder
+import com.dynamicisland.util.ReportSharer
+import androidx.compose.runtime.remember
+import kotlinx.coroutines.launch
 import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
@@ -57,6 +68,7 @@ import com.dynamicisland.ui.sections.CustomizationsSection
 import com.dynamicisland.ui.sections.DeveloperOptionsSection
 import com.dynamicisland.ui.sections.FaceIdSettingsSection
 import com.dynamicisland.ui.sections.GesturesSection
+import com.dynamicisland.ui.sections.BrandGuideCard
 import com.dynamicisland.ui.sections.HelpSection
 import com.dynamicisland.ui.sections.IdleWidgetsSettingsSection
 import com.dynamicisland.ui.sections.NetSpeedSettingsCard
@@ -234,6 +246,7 @@ private fun ColumnScope.DetailBody(
                 onBluetoothClick = onBluetoothClick,
                 onRefreshPermissions = onRefreshPermissions
             )
+            BrandGuideCard()
         }
         FeatureDetailSection.BackupRestore -> {
             BackupRestoreSection(settings = settings, repository = repository)
@@ -298,6 +311,10 @@ private fun ColumnScope.DetailBody(
             StatusBarHideSection(settings = settings, repository = repository)
         }
         FeatureDetailSection.Help -> {
+            val shareContext = LocalContext.current
+            val shareScope = rememberCoroutineScope()
+            var showWhatsNewInHelp by rememberSaveable { mutableStateOf(false) }
+            var showTourInHelp by rememberSaveable { mutableStateOf(false) }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -305,8 +322,23 @@ private fun ColumnScope.DetailBody(
             ) {
                 HelpSection(
                     onOpenGestures = { onNavigateTo(FeatureDetailSection.GesturesGuide) },
-                    onOpenPermissions = { onNavigateTo(FeatureDetailSection.PermissionsCenter) }
+                    onOpenPermissions = { onNavigateTo(FeatureDetailSection.PermissionsCenter) },
+                    onShareReport = {
+                        shareScope.launch {
+                            runCatching {
+                                ReportSharer.share(shareContext, AppLogRecorder.generateDiagnosticReport(shareContext, settings))
+                            }
+                        }
+                    },
+                    onShowWhatsNew = { showWhatsNewInHelp = true },
+                    onReplayTour = { showTourInHelp = true }
                 )
+            }
+            if (showWhatsNewInHelp) {
+                WhatsNewDialog(onDismiss = { showWhatsNewInHelp = false })
+            }
+            if (showTourInHelp) {
+                NewUserTour(settings = settings, onFinish = { showTourInHelp = false })
             }
         }
     }

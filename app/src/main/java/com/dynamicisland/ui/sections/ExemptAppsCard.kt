@@ -68,9 +68,9 @@ fun ExemptAppsCard(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
             text = if (landscape) {
-                "Smart Island stays hidden in landscape while any selected app is open."
+                stringResource(R.string.exempt_desc_landscape)
             } else {
-                "While any selected app is open, Smart Island either hides completely (no pop-ups or swipes) or stays visible as an inactive pill."
+                stringResource(R.string.exempt_desc_portrait)
             },
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant

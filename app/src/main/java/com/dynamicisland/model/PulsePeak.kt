@@ -126,7 +126,10 @@ object PulsePeak {
         IslandMode.CallEnded -> ValueKind.Text to CallEnds.format(card.callEnd?.durationMs ?: 0L)
         IslandMode.IncomingCall ->
             if (card.isCallRinging || card.isCallConnecting) {
-                ValueKind.Text to card.callStatusText.ifBlank { "Ringing..." }
+                ValueKind.Text to card.callStatusText.ifBlank {
+                    PulseTitles.text(com.dynamicisland.R.string.call_status_ringing)
+                        .ifBlank { "Ringing..." }
+                }
             } else {
                 ValueKind.Clock to ""
             }

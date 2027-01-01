@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.dynamicisland.ui.components.MirroredChevron
+import androidx.compose.material3.LocalContentColor
 import com.dynamicisland.R
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.ui.components.TonalIconBadge
@@ -182,10 +184,9 @@ internal fun MasterPowerCard(
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Icon(
-                                    imageVector = Icons.Rounded.ChevronRight,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(18.dp)
+                                MirroredChevron(
+                                    tint = LocalContentColor.current,
+                                    size = 18.dp
                                 )
                             }
                         }

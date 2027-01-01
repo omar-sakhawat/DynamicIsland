@@ -35,11 +35,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.rounded.Description
 import androidx.compose.material.icons.rounded.NewReleases
 import androidx.compose.material.icons.rounded.Tour
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.dynamicisland.R
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.components.CollapsibleCard
+import com.dynamicisland.ui.components.MirroredChevron
 
 private data class HelpTopic(val key: String, val questionRes: Int, val answerRes: Int)
 
@@ -247,11 +247,9 @@ private fun HelpToolRow(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
+        MirroredChevron(
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.size(18.dp)
+            size = 18.dp
         )
     }
 }

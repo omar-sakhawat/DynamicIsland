@@ -199,7 +199,8 @@ internal fun VolumeExpanded(
                     maxLines = 1
                 )
                 Text(
-                    text = if (currentMuted) "Muted" else "$currentLevel / $currentMax",
+                    text = if (currentMuted) stringResource(R.string.volume_muted_label)
+                    else "$currentLevel / $currentMax",
                     color = palette.textMuted,
                     fontSize = 11.sp,
                     maxLines = 1

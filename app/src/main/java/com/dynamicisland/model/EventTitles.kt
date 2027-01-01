@@ -125,4 +125,10 @@ object PulseTitles {
         val ctx = appContext ?: return e.shortLabel
         return runCatching { ctx.getString(EventTitleRes.shortResOf(e)) }.getOrDefault(e.shortLabel)
     }
+
+    /** Any localized string for non-composable model code; empty before init. */
+    fun text(res: Int): String {
+        val ctx = appContext ?: return ""
+        return runCatching { ctx.getString(res) }.getOrDefault("")
+    }
 }

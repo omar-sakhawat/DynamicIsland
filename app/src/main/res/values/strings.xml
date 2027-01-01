@@ -1628,10 +1628,9 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Optional photo-library permission makes screenshot detection reliable on Android 13+</item>
-        <item>Haptic on/off badge on every event tile</item>
-        <item>iOS-style music progress line along the pill</item>
-        <item>Tidier permissions page: the media card reports its state on its own</item>
+        <item>RTL polish: mirrored chevrons, correct music progress direction, no English leftovers on the island</item>
+        <item>Ringing and muted labels now follow the app language</item>
+        <item>Brand guide chips, whats-new and app picker dialogs no longer overflow small screens</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1653,4 +1652,8 @@
     <string name="perm_media_desc">Makes screenshot detection reliable on Android 13+. Nothing is read beyond noticing a fresh screenshot.</string>
     <string name="event_haptic_on">Haptic on</string>
     <string name="event_haptic_off">Haptic off</string>
+    <string name="call_status_ringing">Ringing…</string>
+    <string name="volume_muted_label">Muted</string>
+    <string name="exempt_desc_landscape">While any selected app is open, the island stays hidden in landscape.</string>
+    <string name="exempt_desc_portrait">While any selected app is open, the island either hides completely (no pop-ups or swipes) or stays visible as an inactive pill.</string>
 </resources>

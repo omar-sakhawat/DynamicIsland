@@ -131,3 +131,17 @@
 | ۲ | نشان لرزش per-event | `HapticBadge` در EventTile (گوشهٔ مقابل نشان auto-expand)؛ فقط وقتی لرزش پالس روشن است دیده می‌شود |
 | ۳ | خط پیشرفت موزیک روی قرص | خط ۲dp پایین قرص در حالت Music با تخمین موقعیت و تیک ۱ثانیه‌ای هنگام پخش |
 | ۴ | بکاپ Drive پس از هر انتشار | رویهٔ ثابت ثبت شد در همین سند؛ نسخه‌های ۱.۰.۵/۱.۰.۶/۱.۰.۷ به پوشهٔ `SmartIsland-Backup` رفتند |
+
+## ۱۰. نسخهٔ ۱.۰.۸ — شکار باگ UI/RTL (اسکن سیستماتیک)
+اسکن: آیکون‌های جهت‌دار، TextAlign.Left/Right، AbsoluteAlignment، absolutePadding، متن‌های انگلیسی هاردکد قابل‌مشاهده، سرریز چیدمان. مغز RTL جزیره (statusBarRtl برای reserves پالس، مارکی معکوس در RTL) از قبل سالم بود — تأیید شد.
+
+| # | باگ/بهبود | نوع | ریشه و رفع |
+|---|---|---|---|
+| ۱ | ChevronRight در ۴ ردیف «برو به» در RTL جهت اشتباه | RTL | `MirroredChevron` (graphicsLayer scaleX=-1 در RTL) در MasterPowerCard، ClickableRowItem، SettingsSearchUi، HelpSection |
+| ۲ | خط پیشرفت موزیک در RTL از راست پر می‌شد | RTL | force `LayoutDirection.Ltr` فقط روی همان Box (زمان همیشه چپ→راست مثل iOS) |
+| ۳ | fallback «Ringing...» انگلیسی روی قرص تماس | i18n | کلید `call_status_ringing`؛ در PulsePeak از طریق `PulseTitles.text(res)` (الگوی مجاز model) و در CollapsedContent با stringResource |
+| ۴ | «Muted» انگلیسی در کارت باز صدا | i18n | کلید `volume_muted_label` |
+| ۵ | توضیح دو زبانهٔ ExemptAppsCard هاردکد | i18n | کلیدهای exempt_desc_landscape/portrait |
+| ۶ | سرریز افقی ۶ چیپ برند در صفحهٔ باریک | layout | FlowRow |
+| ۷ | پنجرهٔ «چیزهای جدید» با ۱۶ آیتم از صفحه بیرون می‌زد | layout | verticalScroll + heightIn(420dp) |
+| ۸ | LazyColumn انتخاب برنامه در دیالوگ بی‌سقف | layout | heightIn(max=360dp) |

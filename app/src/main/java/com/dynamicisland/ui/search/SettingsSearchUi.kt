@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.dynamicisland.ui.components.MirroredChevron
 import com.dynamicisland.R
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.components.AppSearchField
@@ -156,11 +157,9 @@ private fun SearchResultRow(entry: SettingsSearchEntry, onClick: () -> Unit) {
                 )
             }
         }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
+        MirroredChevron(
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            modifier = Modifier.size(20.dp)
+            size = 20.dp
         )
     }
 }

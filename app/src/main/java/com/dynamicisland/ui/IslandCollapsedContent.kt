@@ -175,22 +175,28 @@ fun IslandCollapsedContent(
                 }
                 val elapsedMs = if (playing) secondTick * 1000L else 0L
                 val musicProgress = ((basePosition + elapsedMs).toFloat() / durationMs).coerceIn(0f, 1f)
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp, vertical = 3.dp)
-                        .height(2.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = 0.18f))
+                // time fills left-to-right like iOS, whatever the locale's direction
+                androidx.compose.runtime.CompositionLocalProvider(
+                    androidx.compose.ui.platform.LocalLayoutDirection provides
+                        androidx.compose.ui.unit.LayoutDirection.Ltr
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(musicProgress)
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 3.dp)
+                            .height(2.dp)
                             .clip(CircleShape)
-                            .background(Color(settings.musicVisualizerColor))
-                    )
+                            .background(Color.White.copy(alpha = 0.18f))
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .fillMaxWidth(musicProgress)
+                                .clip(CircleShape)
+                                .background(Color(settings.musicVisualizerColor))
+                        )
+                    }
                 }
             }
         }
@@ -411,7 +417,8 @@ internal fun CollapsedValueContent(
         }
         IslandMode.IncomingCall -> {
             if (notification?.isCallRinging == true || notification?.isCallConnecting == true) {
-                val status = notification?.callStatusText?.takeIf { it.isNotBlank() } ?: "Ringing..."
+                val status = notification?.callStatusText?.takeIf { it.isNotBlank() }
+                    ?: stringResource(R.string.call_status_ringing)
                 FitSlotText(
                     text = status,
                     color = Color(settings.callColor),

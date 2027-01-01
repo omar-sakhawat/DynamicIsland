@@ -101,11 +101,9 @@ fun ClickableRowItem(
         if (!infoDescription.isNullOrBlank()) {
             InfoDescriptionButton(title = label, description = infoDescription)
         }
-        Icon(
-            imageVector = Icons.Rounded.ChevronRight,
-            contentDescription = null,
+        MirroredChevron(
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-            modifier = Modifier.size(20.dp)
+            size = 20.dp
         )
     }
 }

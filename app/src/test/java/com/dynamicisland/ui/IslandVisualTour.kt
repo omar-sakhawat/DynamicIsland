@@ -9,6 +9,8 @@ package com.dynamicisland.ui
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -41,6 +43,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -67,6 +70,15 @@ class IslandVisualTour {
         val dir = File("build/tour").apply { mkdirs() }
         val view = requireNotNull(hostView) { "Host view not captured from composition" }
         check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
+        // Compose records its draw phase inside Choreographer frame callbacks; Robolectric's
+        // paused looper never delivers them, so run the pending frame(s) by hand first.
+        val mainHandler = Handler(Looper.getMainLooper())
+        val shadowLooper = Shadows.shadowOf(Looper.getMainLooper())
+        repeat(4) {
+            shadowLooper.idle()
+            mainHandler.post { view.invalidate() }
+            shadowLooper.idle()
+        }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         FileOutputStream(File(dir, "$name.png")).use { out ->
@@ -355,6 +367,15 @@ class IslandVisualTourFa {
         val dir = File("build/tour").apply { mkdirs() }
         val view = requireNotNull(hostView) { "Host view not captured from composition" }
         check(view.width > 0 && view.height > 0) { "Host view not sized: ${view.width}x${view.height}" }
+        // Compose records its draw phase inside Choreographer frame callbacks; Robolectric's
+        // paused looper never delivers them, so run the pending frame(s) by hand first.
+        val mainHandler = Handler(Looper.getMainLooper())
+        val shadowLooper = Shadows.shadowOf(Looper.getMainLooper())
+        repeat(4) {
+            shadowLooper.idle()
+            mainHandler.post { view.invalidate() }
+            shadowLooper.idle()
+        }
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         FileOutputStream(File(dir, "$name.png")).use { out ->

@@ -1299,4 +1299,6 @@
     <string name="swipe_disabled_notice">Swipe actions on the collapsed pill are disabled. Tapping still expands the pill.</string>
     <string name="expanded_battery_unplugged">Unplugged</string>
     <string name="expanded_battery_full">Fully Charged</string>
+    <string name="expanded_battery_plugged_in">Plugged in</string>
+    <string name="event_bluetooth_device">Bluetooth Device</string>
 </resources>

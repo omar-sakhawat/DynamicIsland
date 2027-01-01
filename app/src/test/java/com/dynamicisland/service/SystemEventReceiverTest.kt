@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.BatteryManager
 import android.os.PowerManager
+import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandNotificationRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -33,6 +34,7 @@ class SystemEventReceiverTest {
 
         val intent = mockk<Intent>()
         every { intent.action } returns Intent.ACTION_POWER_DISCONNECTED
+        every { context.getString(R.string.event_unplugged) } returns "Unplugged"
         every { intent.hasExtra(BatteryManager.EXTRA_LEVEL) } returns true
         every { intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) } returns 80
         every { intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1) } returns 100
@@ -66,6 +68,7 @@ class SystemEventReceiverTest {
             every { it.getIntExtra(BatteryManager.EXTRA_STATUS, -1) } returns BatteryManager.BATTERY_STATUS_CHARGING
         }
 
+        every { context.getString(R.string.expanded_battery_plugged_in) } returns "Plugged in"
         receiver.onReceive(context, plugIntent(Intent.ACTION_POWER_CONNECTED))
         // the battery broadcast that follows a plug-in must not replace the plug card
         receiver.onReceive(context, plugIntent(Intent.ACTION_BATTERY_CHANGED))
@@ -121,6 +124,7 @@ class SystemEventReceiverTest {
 
         val intent = mockk<Intent>()
         every { intent.action } returns Intent.ACTION_BATTERY_LOW
+        every { context.getString(R.string.event_low_battery) } returns "Low Battery"
         every { intent.hasExtra(BatteryManager.EXTRA_LEVEL) } returns true
         every { intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) } returns 15
         every { intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1) } returns 100
@@ -182,6 +186,7 @@ class SystemEventReceiverTest {
         @Suppress("DEPRECATION")
         every { intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE) } returns audioDevice
         every { intent.getIntExtra(any(), -1) } returns 85
+        every { context.getString(R.string.event_connected_battery, 85) } returns "Connected • 85%"
 
         // first connection: autoExpand = true
         receiver.onReceive(context, intent)
@@ -223,6 +228,7 @@ class SystemEventReceiverTest {
         @Suppress("DEPRECATION")
         every { connectIntent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE) } returns audioDevice
         every { connectIntent.getIntExtra(any(), -1) } returns 90
+        every { context.getString(R.string.event_connected_battery, 90) } returns "Connected • 90%"
         receiver.onReceive(context, connectIntent)
 
         // now an unrelated watch disconnects

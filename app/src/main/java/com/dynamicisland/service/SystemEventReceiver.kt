@@ -84,9 +84,9 @@ class SystemEventReceiver(
                         intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE)
                     }
                     val deviceName = try {
-                        device?.name?.takeIf { it.isNotBlank() } ?: "Bluetooth Device"
+                        device?.name?.takeIf { it.isNotBlank() } ?: context.getString(R.string.event_bluetooth_device)
                     } catch (e: SecurityException) {
-                        "Bluetooth Device"
+                        context.getString(R.string.event_bluetooth_device)
                     }
 
                     // Smartwatches, trackers and peripherals must not hijack the island with connection alerts
@@ -144,7 +144,7 @@ class SystemEventReceiver(
                         if (existing != null) {
                             notificationRepository.postNotification(
                                 existing.copy(
-                                    text = "Connected • $batteryLevel%",
+                                    text = context.getString(R.string.event_connected_battery, batteryLevel),
                                     progress = batteryLevel,
                                     progressMax = 100
                                 ),
@@ -380,7 +380,7 @@ class SystemEventReceiver(
             notificationRepository.removeNotification("system_battery")
             return
         }
-        val title = if (isFull) "Fully Charged" else "Plugged in"
+        val title = if (isFull) context.getString(R.string.expanded_battery_full) else context.getString(R.string.expanded_battery_plugged_in)
         val category = if (isFull) "battery_full" else "battery_plugged_in"
         val cooldownEvent = if (isFull) IslandEvent.FULLY_CHARGED else IslandEvent.PLUGGED_IN
 

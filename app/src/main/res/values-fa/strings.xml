@@ -1276,4 +1276,6 @@
     <string name="swipe_disabled_notice">کنش‌های کشیدن روی قرص جمع‌شده غیرفعال‌اند. ضربه زدن همچنان قرص را باز می‌کند.</string>
     <string name="expanded_battery_unplugged">از برق جدا شد</string>
     <string name="expanded_battery_full">شارژ کامل شد</string>
+    <string name="expanded_battery_plugged_in">به برق وصل شد</string>
+    <string name="event_bluetooth_device">دستگاه بلوتوث</string>
 </resources>

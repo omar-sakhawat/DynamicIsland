@@ -202,3 +202,20 @@
 | ۵ | «(0 dp)» انگلیسی در y_offset_locked_notch_mode | هاردکد | «(۰dp)» |
 | ۶ | «~19°» و «↓ 4.2M» و «/8» در رشته‌های فارسی | نمونه‌های عددی لاتین | ۱۹°، ۴٫۲M، ۸ |
 | — | سالم تأیید شد | — | ۱۶۳۱→۱۶۷۰ رشته en=fa؛ صفر TextAlign.Left/Right و آیکون جهت‌دار بدون آینه؛ «LMO Freeform» و «Open-Meteo» نام‌های خاص‌اند و عمداً ماندند |
+
+## §17 — بازبینی کامل اپ با tinydroid + تور بصری CI (۱.۰.۱۳، پس از انتشار)
+
+**هدف:** بررسی «همه جا و همه بخش‌ها» بدون شبیه‌ساز سنتی (سندباکس بدون KVM/RAM).
+
+**ابزار:**
+- `zhinea/tinydroid v0.11.5` — لایهٔ سازگاری AOSP-11 (بدون VM/KVM)، در سندباکس Debian 13 اجرا شد؛ اپ از adb نصب و با `input tap` + `screencap` اتومیشن شد (فقط روی APK debuggable). کل سیستم در حین کار ~۵–۶MB RAM.
+- `visual-tour.yml` — workflow dispatchable که ۱۸ اسکرین‌شات Robolectric NG را رندر و آرتیفکت می‌کند.
+
+**یافته‌ها و فیکس‌ها:**
+1. **[رفع شد] شکستن حرف‌به‌حرف عنوان ردیف‌ها** (`ClickableRowItem`): وقتی چیپ value + دکمهٔ info + شورون کنار هم بودند، عنوان بدون سقف خط حرف‌به‌حرف می‌شکست («Perm/issio/ns»، «Colors/&/Opacit/y»). فیکس: `maxLines=2 + Ellipsis` — تأیید بصری روی debug3.
+2. **[محدودیت ابزار] expanded خالی در tinydroid:** resize ویندوز overlay در tinydroid بعد از مورف، re-layout کامپوز را اجرا نمی‌کند؛ compact/queue/morph/pulse همه درست‌اند فقط expanded خالی رندر می‌شود — در دستگاه واقعی قابل وقوع نیست (روی Robolectric پوشش داده می‌شود).
+3. **[محدودیت ابزار] تور Robolectric:** فاز draw کامپوز به Choreographer واقعی نیاز دارد؛ فقط ساب‌ویوهای View-محور (نوبار) و پس‌زمینهٔ تم در PNG رندر می‌شوند. capture دستی host-view + looper-idle هم کافی نبود. اسکرین‌شات‌های واقعی از tinydroid مکمل همین گزارش‌اند.
+4. کوالیفایر Robolectric: locale باید قبل از ابعاد بیاید (`fa-w411dp-...`) و `ui-test-manifest` باید `debugImplementation` باشد (lint: TestManifestGradleConfiguration).
+5. tinydroid: `<queries>`/`<property>` مانیفست پارس نمی‌شوند و `cmd notification` ندارد؛ locale سیستم بدون root عوض نمی‌شود → رشته‌های fa از تور CI (تست‌های سبز) تأیید شده‌اند نه از اسکرین‌شات سیستم.
+
+**مستندات تور:** ۱۶ سناریوی جزیره + ۲ صحنهٔ fa در `app/src/test/.../IslandVisualTour.kt`؛ ~۵۰ اسکرین‌شات واقعی tinydroid از همهٔ تب‌ها و زیرصفحه‌ها.

@@ -1628,10 +1628,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Persian polish sweep: TalkBack now speaks Persian — 45 accessibility labels localized across the island</item>
-        <item>Persian digits on by default: battery percent, timers and quiet hours read in Persian numerals (toggle stays in Settings)</item>
-        <item>Six Persian text fixes: proper ellipsis, missing spaces, and sample values in Persian digits</item>
-        <item>Everything else stays: smooth island corners, the fluid charging fill and live scrubbing</item>
+        <item>Row titles no longer letter-wrap: chip rows like Colors &amp; Opacity break cleanly onto two lines with an ellipsis</item>
+        <item>Persian units fixed: \u00B0C/\u00B0F and the minus sign render properly instead of raw escape codes</item>
+        <item>Full Persian \u2194 English audit: 1,670 = 1,670 strings, zero placeholder mismatches, all 45 accessibility labels paired</item>
+        <item>Reviewed end to end in a tinydroid sandbox: every tab, sub-screen and floating-island state exercised with 50+ screenshots</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

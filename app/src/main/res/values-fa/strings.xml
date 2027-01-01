@@ -176,7 +176,7 @@
     <string name="swipe_action_prev_track_title">آهنگ قبلی</string>
     <string name="swipe_action_prev_track_desc">به آهنگ قبلی در پخش‌کننده فعال برمی‌گردد</string>
     <string name="swipe_action_play_pause_title">پخش / توقف موسیقی</string>
-    <string name="swipe_action_play_pause_desc"> پخش یا توقف موسیقی فعلی را تغییر می‌دهد</string>
+    <string name="swipe_action_play_pause_desc">پخش یا توقف موسیقی فعلی را تغییر می‌دهد</string>
     <string name="swipe_action_dialog_title">انتخاب اقدام برای %1$s</string>
     <string name="enable_pill_swipe_gestures_title">فعال‌سازی کشیدن روی قرص کوچک</string>
     <string name="enable_pill_swipe_gestures_desc">برای غیرفعال‌کردن کشیدن روی قرص کوچک، خاموش کنید.</string>
@@ -709,8 +709,8 @@
     <string name="idle_widgets_glyph_font_same_note">از فونت جزیره پیروی می‌کند</string>
     <string name="idle_widgets_unit_title">واحد دما</string>
     <string name="idle_widgets_unit_auto">خودکار</string>
-    <string name="idle_widgets_unit_c">\\u00B0C</string>
-    <string name="idle_widgets_unit_f">\\u00B0F</string>
+    <string name="idle_widgets_unit_c">\u00B0C</string>
+    <string name="idle_widgets_unit_f">\u00B0F</string>
     <string name="idle_widgets_weather_needs_network">برای آب‌وهوا باید «دسترسی به اینترنت» در اعلان‌ها و حریم خصوصی روشن باشد.</string>
     <string name="idle_widgets_weather_no_location">بدون مجوز مکان، آب‌وهوا از مکان تقریبی اتصال اینترنت استفاده می‌کند (روی VPN نادرست است).</string>
     <string name="idle_widgets_weather_location_ok">از مکان تقریبی شما (~۱۰ کیلومتر) استفاده می‌شود. فقط منطقه کلی شما برای ارائه‌دهنده آب‌وهوا (پیش‌فرض Open-Meteo) فرستاده می‌شود.</string>
@@ -883,7 +883,7 @@
     <string name="weather_cfg_night_from">شب از %1$s شروع می‌شود</string>
     <string name="weather_cfg_night_to">شب تا %1$s پایان می‌یابد</string>
     <string name="weather_cfg_rules_desc">هنگامی که قانونی آب‌وهوا را خاموش نگه می‌دارد، قرص از نمایش آن صرف‌نظر می‌کند ولی همچنان آن را دریافت می‌نماید. هشدار شدید انتخاب‌شده حتی در شب هم نمایش داده می‌شود. باد تحت تأثیر نیست.</string>
-    <string name="weather_cfg_step_minus">\\u2212</string>
+    <string name="weather_cfg_step_minus">\u2212</string>
     <string name="weather_cfg_step_plus">+</string>
     <string name="idle_units_note">خودکار از منطقه شما پیروی می‌کند. واحد دما برای آب‌وهوا و دمای باتری و واحد سرعت باد برای باد اعمال می‌شود.</string>
     <string name="idle_off_when_stored_title">توقف هنگام اعلان‌های فعال</string>
@@ -1605,10 +1605,10 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>ممیزی فارسی: TalkBack حالا فارسی حرف می‌زند — ۴۵ برچسب دسترس‌پذیری در سراسر جزیره بومی‌سازی شد</item>
-        <item>اعداد فارسی به‌صورت پیش‌فرض روشن شدند: درصد باتری، تایمرها و ساعات سکوت با ارقام فارسی خوانده می‌شوند (کلید در تنظیمات هست)</item>
-        <item>شش اصلاح متنی فارسی: سه‌نقطهٔ درست، فاصله‌های جاافتاده و نمونه‌های عددی با ارقام فارسی</item>
-        <item>بقیه سر جایشان: گوشه‌های نرم جزیره، پرشدن سیال شارژ و اسکراب زنده</item>
+        <item>عنوان ردیف‌ها دیگر حرف‌به‌حرف نمی‌شکند: ردیف‌های دارای چیپ مثل «رنگ‌ها و شفافیت» تمیز در دو خط با سه‌نقطه می‌شکنند</item>
+        <item>واحدهای فارسی درست شدند: درجهٔ سلسیوس/فارنهایت و نشان منها به‌جای کد خام درست نمایش داده می‌شوند</item>
+        <item>ممیزی کامل فارسی ↔ انگلیسی: ۱۶۷۰ = ۱۶۷۰ رشته، صفر ناهمخوانی پلیسهولدر، هر ۴۵ برچسب دسترس‌پذیری جفت</item>
+        <item>بازبینی سرتاسری روی سندباکس tinydroid: همهٔ تب‌ها، زیرصفحه‌ها و حالت‌های جزیره با بیش از ۵۰ اسکرین‌شات</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>

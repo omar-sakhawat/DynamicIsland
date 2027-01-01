@@ -29,7 +29,6 @@ class SmartIslandApp : Application() {
         // never take down the whole app before the user can reach Settings (issues #196, #182, #191).
         quietly { AppLogRecorder.restore(this) }
         quietly { PulseTitles.init(this) }
-        quietly { PulseTitles.init(this) }
         quietly { DoNotDisturbState.init(this) }
         quietly { installCrashLogger() }
         quietly { bypassHiddenApis() }

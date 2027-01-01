@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.expanded
 
+import com.dynamicisland.R
+
+import androidx.compose.ui.res.stringResource
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement

@@ -205,6 +205,7 @@ private fun hintText(hint: TorchHint): String = when (hint) {
 @Composable
 private fun Stage(state: TorchCardState, beamColor: Color, modifier: Modifier) {
     val palette = LocalIslandPalette.current
+    val torchCd = stringResource(R.string.cd_a11y_flashlight)
     Box(modifier.fillMaxWidth()) {
         BeamZone(state, beamColor, Modifier.fillMaxSize().padding(top = 8.dp, bottom = POWER_SIZE - POWER_OVERLAP))
         val iconColor by animateColorAsState(if (state.active) beamColor else palette.textMuted, tween(60), label = "torchIcon")
@@ -219,7 +220,7 @@ private fun Stage(state: TorchCardState, beamColor: Color, modifier: Modifier) {
                 // Answers the touch itself (a press scale) instead of only after the finger lifts and the colour fades
                 .bounceClick { TorchController.powerTap() }
                 .semantics {
-                    contentDescription = stringResource(R.string.cd_a11y_flashlight)
+                    contentDescription = torchCd
                     role = Role.Button
                     onClick { TorchController.powerTap(); true }
                 }
@@ -273,6 +274,7 @@ private fun BeamZone(state: TorchCardState, beamColor: Color, modifier: Modifier
         TorchBeam.alpha(state.beamLevel, state.maxLevel), tween(220), label = "beamAlpha"
     )
     val showTicks = state.supportsBrightness && state.active && pattern == null && external == null && state.view == TorchView.Main
+    val brightnessCd = stringResource(R.string.cd_a11y_brightness)
 
     BoxWithConstraints(
         modifier = modifier
@@ -294,7 +296,7 @@ private fun BeamZone(state: TorchCardState, beamColor: Color, modifier: Modifier
                 }
             }
             .semantics {
-                contentDescription = stringResource(R.string.cd_a11y_brightness)
+                contentDescription = brightnessCd
                 if (canAdjust) {
                     progressBarRangeInfo = ProgressBarRangeInfo(level.toFloat(), 1f..maxLevel.toFloat(), maxLevel - 1)
                     setProgress { value ->
@@ -462,6 +464,7 @@ private fun strobeNote(state: TorchCardState): String {
 @Composable
 private fun StrobeSlider(hz: Int, beamColor: Color) {
     val palette = LocalIslandPalette.current
+    val strobeCd = stringResource(R.string.cd_a11y_strobe_hz)
     val currentHz by rememberUpdatedState(hz)
     BoxWithConstraints(
         Modifier
@@ -484,7 +487,7 @@ private fun StrobeSlider(hz: Int, beamColor: Color) {
                 }
             }
             .semantics {
-                contentDescription = stringResource(R.string.cd_a11y_strobe_hz)
+                contentDescription = strobeCd
                 progressBarRangeInfo = ProgressBarRangeInfo(
                     currentHz.toFloat(), TorchCardState.MIN_HZ.toFloat()..TorchCardState.MAX_HZ.toFloat(),
                     TorchCardState.MAX_HZ - TorchCardState.MIN_HZ - 1

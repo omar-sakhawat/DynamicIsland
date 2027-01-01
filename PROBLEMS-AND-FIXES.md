@@ -231,3 +231,10 @@
 4. مقایسهٔ معنایی ~۳۰ رشتهٔ پرکاربرد: همه ترجمهٔ سالم و همسو (اعطای مجوزها، پیش‌تنظیم‌های سریع، بریدگی دوربین، کارت‌های نمونه، …).
 
 **هم‌زمان:** فیکس wrap عنوان ردیف‌ها (§۱۷-۱) و تنظیم `ui-test-manifest` به debugImplementation (lint) با ۱.۰.۱۴ عرضه می‌شوند.
+
+## §۱۹ — الهام از بهترین رقیب (dynamicSpot) → ۱.۰.۱۵
+
+۱. **پیش‌نمایش زندهٔ جزیره در Home** — کامپوننت جدید `ui/components/IslandLivePreview.kt`: قرص مینیاتوری ۲۲۰×۴۴ با رنگ واقعی کاربر (`pillColor`/`musicVisualizerColor`)، لمس آن چهار حالت نمونه را با Crossfade می‌چرخاند (موسیقی/شارژ/تایمر/تماس). الهام از هدر dSpot.
+۲. **Moods** — کارت جدید در بالای Color Studio: ۵ پالت یک‌لمسی (iOS Orange/Midnight/Ocean/Rose/Forest) که accent+music+call+battery+dot را با هم ست می‌کنند؛ حلقهٔ انتخاب با border ضخیم.
+۳. کشف در بنچمارک: swipe-through کارت‌ها (ادعای اصلی dSpot 3.0) در این اپ از قبل با HorizontalPager هست؛ پاسخ از جزیره، میان‌برهای پین‌شده و قفل‌صفحه هم موجودند — چندشان در dSpot پولی‌اند.
+۴. رشته‌های جدید ۴+۴ (island_preview_title/hint، moods_title/desc) — ۱۶۷۴=۱۶۷۴ متوازن.

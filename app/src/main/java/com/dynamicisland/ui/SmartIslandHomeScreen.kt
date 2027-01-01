@@ -67,6 +67,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dynamicisland.BuildConfig
 import com.dynamicisland.data.INotificationRepository
+import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import com.dynamicisland.data.NoCutoutPrompt
 import com.dynamicisland.data.SmartIslandSettings
@@ -525,17 +526,21 @@ private fun StudioMainTab(
     }
 
     Box(Modifier.springEntrance(1)) {
-        HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
+        IslandLivePreviewCard(settings = editing.settings)
     }
 
     Box(Modifier.springEntrance(2)) {
+        HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
+    }
+
+    Box(Modifier.springEntrance(3)) {
         LayoutModeTabs(
             selected = editing.mode,
             foldableMode = editing.foldableMode,
             onSelected = onLayoutModeChange
         )
     }
-    Box(Modifier.springEntrance(3)) {
+    Box(Modifier.springEntrance(4)) {
         EventTogglesSection(
             settings = editing.settings,
             repository = editing.repository,

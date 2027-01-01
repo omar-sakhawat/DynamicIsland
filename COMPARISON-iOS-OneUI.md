@@ -204,3 +204,24 @@ _iOS: Dynamic Island از iPhone 14 Pro به بعد (iOS 16 تا iOS 26) — One
 - Lifehacker — The Now Bar is Samsung's take on iOS Live Activities: <https://lifehacker.com/tech/now-bar-samsungs-take-on-ios-live-activities>
 - 9to5Google — One UI 7 full changelog (Now bar + Live notifications): <https://9to5google.com/samsung-one-ui-7-android-15-update-changelog-everything-new/>
 - Yahoo Tech — One UI 7 review: <https://tech.yahoo.com/phones/articles/one-ui-7-review-samsungs-143749429.html>
+
+## رقیبان ثالث — بنچمارک با dynamicSpot و بقیه (ژانویه ۲۰۲۷)
+
+**بهترین اپ مشابه بازار: dynamicSpot (Jawomo)** — «استاندارد طلایی» در همهٔ بررسی‌ها (AndroidFit ۲۰۲۶، BGR، Yahoo Tech)؛ به‌روزرسانی ۳.x: نوامبر/دسامبر ۲۰۲۶. بقیه: NotiGuy (Energy Ring/LED)، TheNotch (محرمانه، سه سبک بازشدن)، Material Capsule (Material You + ۵۰+ انیمیشن)، Action Notch (ژست روی cutout).
+
+| قابلیت | dynamicSpot 3.x | Smart Island |
+|---|---|---|
+| قرص اعلان + مورف | ✓ | ✓ |
+| پاسخ از جزیره | ✓ | ✓ (NotificationReply) |
+| swipe-through کارت‌ها | ✓ (امضای 3.0) | ✓ از قبل (HorizontalPager + onSelectIndex) |
+| Live Activities/میان‌بر روی قرص | Pro (پولی) | ✓ رایگان (PinnedApps + ExpandedLauncher) |
+| ویژوالایزر موزیک | ✓ | ✓ |
+| seekbar لمسی | ✓ | ✓ (اسکراب زنده) |
+| قفل‌صفحه | Pro | ✓ (showOnLockScreen) |
+| Now-Brief-مانند | ✗ | ✓ (Idle widgets + weather Open-Meteo) |
+| OTP copy | — | ✓ |
+| شیلد حریم خصوصی / per-app | ✓ | ✓ |
+| فارسی + ارقام فارسی + TalkBack فارسی | ✗ | ✓ |
+| آزاد/متن‌باز/بدون تبلیغ | ✗ (پرو + تبلیغ در نسخهٔ رایگان) | ✓ GPL-3.0 |
+
+**جمع‌بندی:** هستهٔ رفتاری جزیره در Smart Island هم‌تراز یا جلوتر است (چند قابلیت Pro دSpot رایگان اینجاست)؛ برتری dSpot در پختگی، توزیع و چند جزئیات سمت اپ است. الهام‌گرفته‌شده و اعمال‌شده در همین نسخه: **پیش‌نمایش زندهٔ قرص در Home** (الگوی هدر dSpot) و **Moods** (پالت‌های یک‌لمسی به سبک تم‌های رقیبان). اقلام بعدی نقشه (موج صوتی تماس، پارک پایین، پشتهٔ عمودی) در §۱۷.

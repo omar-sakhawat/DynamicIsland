@@ -13,6 +13,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.AvTimer
@@ -195,6 +203,7 @@ fun CustomizationsSection(
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        MoodsCard(settings = settings, repository = repository, scope = scope)
         IosOneUiStyleCard(settings = settings, repository = repository)
         PillLookCard(settings, repository, scope, localOpacity, openColorPicker)
         ExpandedStyleCard(
@@ -222,6 +231,65 @@ fun CustomizationsSection(
 }
 
 @Composable
+
+/** 1.0.15: one-tap island palettes, inspired by competitor theme presets (Rose, Ocean, ...). */
+@Composable
+private fun MoodsCard(
+    settings: SmartIslandSettings,
+    repository: SmartIslandSettingsRepository,
+    scope: CoroutineScope
+) {
+    data class Mood(val accent: Long, val music: Long, val call: Long, val battery: Long, val dot: Long)
+    val moods = listOf(
+        Mood("ios", 0xFFFF9500, 0xFFFF375F, 0xFF34C759, 0xFFFF9500),
+        Mood("midnight", 0xFF8E8E93, 0xFF5E5CE6, 0xFF30D158, 0xFF8E8E93),
+        Mood("ocean", 0xFF0A84FF, 0xFF64D2FF, 0xFF30D158, 0xFF0A84FF),
+        Mood("rose", 0xFFFF375F, 0xFFFF6482, 0xFFFF9F0A, 0xFFFF375F),
+        Mood("forest", 0xFF30D158, 0xFF63E6BE, 0xFF32D74B, 0xFF30D158)
+    )
+    SettingsCard {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            SettingsGroupTitle(text = stringResource(R.string.moods_title))
+            Text(
+                text = stringResource(R.string.moods_desc),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                moods.forEach { mood ->
+                    val selected = settings.accentColor == mood.accent
+                    Box(
+                        modifier = Modifier
+                            .size(36.dp)
+                            .clip(CircleShape)
+                            .background(Color(mood.accent))
+                            .border(
+                                width = if (selected) 3.dp else 1.dp,
+                                color = if (selected) MaterialTheme.colorScheme.onSurface
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
+                                shape = CircleShape
+                            )
+                            .clickable {
+                                scope.launch {
+                                    repository.setAccentColor(mood.accent)
+                                    repository.setMusicVisualizerColor(mood.music)
+                                    repository.setCallColor(mood.call)
+                                    repository.setBatteryColor(mood.battery)
+                                    repository.setNotificationDotColor(mood.dot)
+                                }
+                            }
+                    )
+                }
+            }
+        }
+    }
+}
+
 private fun PillLookCard(
     settings: SmartIslandSettings,
     repository: SmartIslandSettingsRepository,

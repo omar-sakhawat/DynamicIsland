@@ -94,6 +94,6 @@ class ImportBoundaryTest {
 
     private companion object {
         /** The first name after the app package: `data` in `<app>.data.X`, `MainActivity` in `<app>.MainActivity` */
-        val IMPORT = Regex("""^\s*import\s+com\.agupta07505\.smartisland\.([A-Za-z_][A-Za-z0-9_]*)""")
+        val IMPORT = Regex("""^\s*import\s+${Regex.escape(appPackage)}\.([A-Za-z_][A-Za-z0-9_]*)""")
     }
 }

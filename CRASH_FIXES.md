@@ -27,6 +27,31 @@ adb shell run-as com.dynamicisland cat files/smartisland_crash_log.txt
 
 (or via the app's Diagnostics → export log if the app opens).
 
+## Galaxy A80 / Android 11 (One UI) root-cause investigation
+
+Confirmed on the user's Galaxy A80 (Android 11):
+
+* **Both** the personal APK (binary-patched from v7.9.2) and the unmodified upstream v7.9.2 crash.
+* **Clearing app data / Clear storage does not help** — the crash happens deterministically on a
+  clean install, so it is *not* corrupted SharedPreferences/DataStore state.
+* Upstream v7.6.0 shipped with `-dontoptimize` + `-keep class androidx.compose.** { *; }` and had no
+  launch-crash reports on Android 10/11 (issues #196, #182); v7.9.0 removed both and shrank the APK
+  from ~9.8 MB to ~3.9 MB. The personal APK was binary-patched from v7.9.2, so it inherited the same
+  aggressively optimized DEX — which explains why both crashed identically on A80.
+* Secondary risk on Samsung Android 11: `HiddenApiBypass.addHiddenApiExemptions("L")` grants a
+  blanket exemption for all platform classes; blanket `"L"` exemptions are known to destabilise OEM
+  platform code during launch. Only `Landroid/view/` is actually needed (the internal insets listener
+  used by `OverlayTouchableRegion`).
+
+Fixes for this device class (all in this repository, built from source on GitHub Actions):
+
+* Real release build from source with the known-good v7.6.0 ProGuard/R8 configuration applied.
+* Targeted hidden-API exemption (`"Landroid/view/"`) instead of blanket `"L"`.
+* `CrashReportActivity` in a separate `:crash` process: if the main process still dies on launch, a
+  screen appears with the exact stack trace, device model/Android version and a Share button, so the
+  cause can be reported **without root or ADB**. `AppLogRecorder` continues to write
+  `files/smartisland_crash_log.txt`.
+
 ## Fixes applied in this fork
 
 1. `app/proguard-rules.pro` — restored `-keep class androidx.compose.** { *; }` and

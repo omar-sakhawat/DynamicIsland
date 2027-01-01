@@ -1628,11 +1628,11 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>CRITICAL: demo tab rows no longer overlap — the groups are readable again</item>
-        <item>Demo scenarios localized (Burst, Call over music, Queue rules)</item>
-        <item>Material 3 Expressive redesign: softer shapes, bolder headlines, airier spacing across the whole app</item>
-        <item>Wallpaper-based colors on by default on Android 12+; expressive accent palette on Android 8–11</item>
-        <item>RTL polish kept: mirrored chevrons, correct music progress direction</item>
+        <item>A full expressive pass: floating pill navigation bar, springy icons and staggered card entrances</item>
+        <item>Buttons, chips and menus are full pills now; dialogs got even softer corners</item>
+        <item>Colour runs deeper: tinted surfaces in both themes, grown from your accent or wallpaper</item>
+        <item>Cards breathe: bolder titles, springy expand and collapse, cleaner tonal fills</item>
+        <item>The power card and the app header got the expressive hero treatment</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

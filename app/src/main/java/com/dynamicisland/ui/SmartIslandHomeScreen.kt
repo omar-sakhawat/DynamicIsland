@@ -452,13 +452,16 @@ private fun StudioPage(
             ),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        StudioTopHeader(
-            isIslandEnabled = settings.enabled,
-            canEnable = canEnable,
-            onHealthClick = {
-                onNavigateTo(FeatureDetailSection.PermissionsCenter)
-            }
-        )
+        // 1.0.10: each page enters as a springy cascade — header first, then the cards
+        Box(Modifier.springEntrance(0)) {
+            StudioTopHeader(
+                isIslandEnabled = settings.enabled,
+                canEnable = canEnable,
+                onHealthClick = {
+                    onNavigateTo(FeatureDetailSection.PermissionsCenter)
+                }
+            )
+        }
 
         when (selectedTab) {
             StudioTab.Studio -> StudioMainTab(
@@ -502,38 +505,46 @@ private fun StudioMainTab(
     scope: CoroutineScope,
     context: Context
 ) {
-    MasterPowerCard(
-        enabled = settings.enabled,
-        canEnable = canEnable,
-        overlayGranted = overlayGranted,
-        notificationGranted = notificationGranted,
-        batteryIgnored = batteryIgnored,
-        onCheckedChange = { turnOn ->
-            if (turnOn) {
-                SystemServiceRecovery.requestRecovery(context)
+    Box(Modifier.springEntrance(0)) {
+        MasterPowerCard(
+            enabled = settings.enabled,
+            canEnable = canEnable,
+            overlayGranted = overlayGranted,
+            notificationGranted = notificationGranted,
+            batteryIgnored = batteryIgnored,
+            onCheckedChange = { turnOn ->
+                if (turnOn) {
+                    SystemServiceRecovery.requestRecovery(context)
+                }
+                scope.launch { resolvedRepository.setEnabled(turnOn) }
+            },
+            onSetupPermissionsClick = {
+                onNavigateTo(FeatureDetailSection.PermissionsCenter)
             }
-            scope.launch { resolvedRepository.setEnabled(turnOn) }
-        },
-        onSetupPermissionsClick = {
-            onNavigateTo(FeatureDetailSection.PermissionsCenter)
-        }
-    )
+        )
+    }
 
-    HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
+    Box(Modifier.springEntrance(1)) {
+        HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
+    }
 
-    LayoutModeTabs(
-        selected = editing.mode,
-        foldableMode = editing.foldableMode,
-        onSelected = onLayoutModeChange
-    )
-    EventTogglesSection(
-        settings = editing.settings,
-        repository = editing.repository,
-        landscape = editing.mode.landscape,
-        onOpenFaceIdSettings = {
-            onNavigateTo(FeatureDetailSection.FaceIdSettings)
-        }
-    )
+    Box(Modifier.springEntrance(2)) {
+        LayoutModeTabs(
+            selected = editing.mode,
+            foldableMode = editing.foldableMode,
+            onSelected = onLayoutModeChange
+        )
+    }
+    Box(Modifier.springEntrance(3)) {
+        EventTogglesSection(
+            settings = editing.settings,
+            repository = editing.repository,
+            landscape = editing.mode.landscape,
+            onOpenFaceIdSettings = {
+                onNavigateTo(FeatureDetailSection.FaceIdSettings)
+            }
+        )
+    }
 }
 
 @NonRestartableComposable
@@ -545,46 +556,56 @@ private fun PositionTab(
     onLayoutModeChange: (LayoutMode) -> Unit,
     onNavigateTo: (FeatureDetailSection) -> Unit
 ) {
-    LayoutModeTabs(
-        selected = editing.mode,
-        foldableMode = editing.foldableMode,
-        onSelected = onLayoutModeChange
-    )
-    run {
-        if (editing.mode.landscape) {
-            LandscapeSection(
-                settings = editing.settings,
-                repository = editing.repository
-            )
-        } else {
-            PositionsSection(
-                settings = editing.settings,
-                repository = editing.repository,
-                onNavigateToBackup = {
-                    onNavigateTo(FeatureDetailSection.BackupRestore)
-                }
-            )
+    Box(Modifier.springEntrance(0)) {
+        LayoutModeTabs(
+            selected = editing.mode,
+            foldableMode = editing.foldableMode,
+            onSelected = onLayoutModeChange
+        )
+    }
+    Box(Modifier.springEntrance(1)) {
+        run {
+            if (editing.mode.landscape) {
+                LandscapeSection(
+                    settings = editing.settings,
+                    repository = editing.repository
+                )
+            } else {
+                PositionsSection(
+                    settings = editing.settings,
+                    repository = editing.repository,
+                    onNavigateToBackup = {
+                        onNavigateTo(FeatureDetailSection.BackupRestore)
+                    }
+                )
+            }
         }
     }
     val showLandscapeExtra = !editing.mode.landscape || editing.settings.showInLandscape
     if (showLandscapeExtra) {
-        AnimationSpeedSection(
-            settings = editing.settings,
-            repository = editing.repository,
-            landscape = editing.mode.landscape
-        )
-        MergeStyleSection(
-            settings = editing.settings,
-            repository = editing.repository,
-            landscape = editing.mode.landscape
-        )
-        IdleWidgetsSection(
-            settings = settings,
-            repository = resolvedRepository,
-            onOpenSettings = {
-                onNavigateTo(FeatureDetailSection.IdleWidgets)
-            }
-        )
+        Box(Modifier.springEntrance(2)) {
+            AnimationSpeedSection(
+                settings = editing.settings,
+                repository = editing.repository,
+                landscape = editing.mode.landscape
+            )
+        }
+        Box(Modifier.springEntrance(3)) {
+            MergeStyleSection(
+                settings = editing.settings,
+                repository = editing.repository,
+                landscape = editing.mode.landscape
+            )
+        }
+        Box(Modifier.springEntrance(4)) {
+            IdleWidgetsSection(
+                settings = settings,
+                repository = resolvedRepository,
+                onOpenSettings = {
+                    onNavigateTo(FeatureDetailSection.IdleWidgets)
+                }
+            )
+        }
     }
 }
 
@@ -603,29 +624,31 @@ private fun SettingsTab(
     onNavigateTo: (FeatureDetailSection) -> Unit,
     scope: CoroutineScope
 ) {
-    SettingsOverviewSection(
-        settings = settings,
-        searchQuery = searchQuery,
-        onSearchQueryChange = onSearchQueryChange,
-        searchResults = searchResults,
-        onSearchPick = onSearchPick,
-        overlayGranted = overlayGranted,
-        notificationGranted = notificationGranted,
-        batteryIgnored = batteryIgnored,
-        onThemeModeChange = { mode ->
-            scope.launch { resolvedRepository.setThemeMode(mode) }
-        },
-        onLiquidGlassChange = { on -> scope.launch { resolvedRepository.setLiquidGlassTheme(on) } },
-        onMaterialYouChange = { on -> scope.launch { resolvedRepository.setMaterialYou(on) } },
-        onAccentChange = { argb -> scope.launch { resolvedRepository.setAccentColor(argb) } },
-        onIslandFontChange = { font ->
-            scope.launch { resolvedRepository.setIslandFont(font) }
-        },
-        onFontMixChange = { enabled, light, regular, medium ->
-            scope.launch { resolvedRepository.setFontMix(enabled, light, regular, medium) }
-        },
-        onNavigateTo = onNavigateTo
-    )
+    Box(Modifier.springEntrance(0)) {
+        SettingsOverviewSection(
+            settings = settings,
+            searchQuery = searchQuery,
+            onSearchQueryChange = onSearchQueryChange,
+            searchResults = searchResults,
+            onSearchPick = onSearchPick,
+            overlayGranted = overlayGranted,
+            notificationGranted = notificationGranted,
+            batteryIgnored = batteryIgnored,
+            onThemeModeChange = { mode ->
+                scope.launch { resolvedRepository.setThemeMode(mode) }
+            },
+            onLiquidGlassChange = { on -> scope.launch { resolvedRepository.setLiquidGlassTheme(on) } },
+            onMaterialYouChange = { on -> scope.launch { resolvedRepository.setMaterialYou(on) } },
+            onAccentChange = { argb -> scope.launch { resolvedRepository.setAccentColor(argb) } },
+            onIslandFontChange = { font ->
+                scope.launch { resolvedRepository.setIslandFont(font) }
+            },
+            onFontMixChange = { enabled, light, regular, medium ->
+                scope.launch { resolvedRepository.setFontMix(enabled, light, regular, medium) }
+            },
+            onNavigateTo = onNavigateTo
+        )
+    }
 }
 
 @NonRestartableComposable

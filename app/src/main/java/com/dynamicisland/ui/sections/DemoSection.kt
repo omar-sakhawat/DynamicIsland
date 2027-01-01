@@ -15,6 +15,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -52,6 +53,7 @@ import com.dynamicisland.model.IslandEvent
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsGroupTitle
+import com.dynamicisland.ui.springEntrance
 import com.dynamicisland.ui.components.InfoDescriptionButton
 import com.dynamicisland.ui.components.AppSwitchRow
 import com.dynamicisland.ui.components.CollapsibleCard
@@ -78,29 +80,36 @@ fun DemoSection(
     val cards by (notificationRepository?.notifications ?: noCards).collectAsState()
     val showingKeys = cards.filter { DemoEvents.isDemoKey(it.key) }.map { it.key }.toSet()
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        DemoControlsCard(
-            settings = settings,
-            notificationRepository = notificationRepository,
-            openExpanded = openExpanded,
-            onOpenExpandedChange = { openExpanded = it },
-            showingKeys = showingKeys
-        )
-
-        PulseScenarioCard(notificationRepository, settings.enabled, context)
-
-        val faceIdState by FaceIdController.state.collectAsState()
-        DemoEvents.available.groupBy { it.group }.forEach { (group, events) ->
-            DemoGroupCard(
-                group = group,
-                events = events,
+    // 1.0.10: expressive cascade — controls, scenarios and groups rise in one after another
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Box(Modifier.springEntrance(0)) {
+            DemoControlsCard(
                 settings = settings,
                 notificationRepository = notificationRepository,
                 openExpanded = openExpanded,
-                showingKeys = showingKeys,
-                faceIdState = faceIdState,
-                context = context
+                onOpenExpandedChange = { openExpanded = it },
+                showingKeys = showingKeys
             )
+        }
+
+        Box(Modifier.springEntrance(1)) {
+            PulseScenarioCard(notificationRepository, settings.enabled, context)
+        }
+
+        val faceIdState by FaceIdController.state.collectAsState()
+        DemoEvents.available.groupBy { it.group }.forEachIndexed { groupIndex, (group, events) ->
+            Box(Modifier.springEntrance(2 + groupIndex)) {
+                DemoGroupCard(
+                    group = group,
+                    events = events,
+                    settings = settings,
+                    notificationRepository = notificationRepository,
+                    openExpanded = openExpanded,
+                    showingKeys = showingKeys,
+                    faceIdState = faceIdState,
+                    context = context
+                )
+            }
         }
     }
 }

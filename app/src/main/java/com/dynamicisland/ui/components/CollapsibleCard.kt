@@ -9,6 +9,7 @@ package com.dynamicisland.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.ui.AppDesignTokens
 import com.dynamicisland.ui.glass.Card
+import com.dynamicisland.ui.glass.LocalLiquidGlass
 import com.dynamicisland.ui.search.LocalSearchFocus
 
 /** Header always shows (icon, title, summary, optional trailing control), the body folds away. */
@@ -77,9 +79,10 @@ fun CollapsibleCard(
         }
     }
 
+    // 1.0.10: springy chevron flip and spring-backed expand, the expressive way to fold
     val chevronAngle by animateFloatAsState(
         targetValue = if (expanded) 180f else 0f,
-        animationSpec = tween(220),
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = 320f),
         label = "collapsibleChevron"
     )
 
@@ -98,8 +101,8 @@ fun CollapsibleCard(
                     TonalIconBadge(
                         icon = icon,
                         tint = MaterialTheme.colorScheme.primary,
-                        size = 38.dp,
-                        iconSize = 20.dp
+                        size = 40.dp,
+                        iconSize = 21.dp
                     )
                 }
                 Column(
@@ -108,7 +111,7 @@ fun CollapsibleCard(
                 ) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
@@ -130,10 +133,10 @@ fun CollapsibleCard(
                 }
                 Box(
                     modifier = Modifier
-                        .size(28.dp)
+                        .size(30.dp)
                         .clip(CircleShape)
                         .background(
-                            if (expanded) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
+                            if (expanded) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.9f)
                             else MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.7f)
                         ),
                     contentAlignment = Alignment.Center
@@ -144,7 +147,7 @@ fun CollapsibleCard(
                         tint = if (expanded) MaterialTheme.colorScheme.onPrimaryContainer
                         else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier
-                            .size(18.dp)
+                            .size(20.dp)
                             .rotate(chevronAngle)
                     )
                 }
@@ -152,8 +155,8 @@ fun CollapsibleCard(
 
             AnimatedVisibility(
                 visible = expanded,
-                enter = expandVertically(tween(220)) + fadeIn(tween(180)),
-                exit = shrinkVertically(tween(200)) + fadeOut(tween(150))
+                enter = expandVertically(tween(260)) + fadeIn(tween(160)),
+                exit = shrinkVertically(tween(220)) + fadeOut(tween(130))
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     HorizontalDivider(
@@ -172,12 +175,14 @@ fun CollapsibleCard(
         }
     }
 
+    // 1.0.10: clean tonal fill in the solid themes, hairline only in liquid glass where edges need definition
+    val isGlass = LocalLiquidGlass.current
     if (framed) {
         Card(
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(AppDesignTokens.CardCornerRadius),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-            border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+            border = if (isGlass) BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)) else null,
             elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
         ) {
             body()

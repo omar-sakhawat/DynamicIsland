@@ -55,10 +55,11 @@ internal fun accentColorScheme(seed: Color, dark: Boolean): ColorScheme {
     val hsl = FloatArray(3)
     ColorUtils.colorToHSL(seed.toArgb(), hsl)
     val h = hsl[0]
-    val s = hsl[1].coerceIn(0.40f, 0.95f)
+    // 1.0.10 Expressive: deeper chroma so the palette reads as designed colour, not grey + accent
+    val s = hsl[1].coerceIn(0.45f, 0.95f)
     val h3 = h + 58f
     // A touch of the accent in the neutrals (more in the light theme, where it shows as a tinted white)
-    val n = (s * 0.16f).coerceIn(0.05f, 0.14f)
+    val n = (s * 0.20f).coerceIn(0.07f, 0.17f)
     return if (!dark) {
         lightColorScheme(
             primary = hsl(h, s, 0.42f),
@@ -73,11 +74,11 @@ internal fun accentColorScheme(seed: Color, dark: Boolean): ColorScheme {
             onTertiary = Color.White,
             tertiaryContainer = hsl(h3, s * 0.65f, 0.91f),
             onTertiaryContainer = hsl(h3, s * 0.70f, 0.15f),
-            background = hsl(h, n * 1.8f, 0.965f),
+            background = hsl(h, n * 2.0f, 0.97f),
             onBackground = hsl(h, 0.20f, 0.11f),
-            surface = hsl(h, n * 1.2f, 0.99f),
+            surface = hsl(h, n * 1.3f, 0.99f),
             onSurface = hsl(h, 0.20f, 0.11f),
-            surfaceVariant = hsl(h, n * 1.6f, 0.93f),
+            surfaceVariant = hsl(h, n * 1.8f, 0.93f),
             onSurfaceVariant = hsl(h, 0.10f, 0.34f),
             surfaceTint = hsl(h, s, 0.42f),
             outline = hsl(h, 0.08f, 0.72f),
@@ -85,30 +86,30 @@ internal fun accentColorScheme(seed: Color, dark: Boolean): ColorScheme {
             surfaceBright = hsl(h, n, 0.99f),
             surfaceDim = hsl(h, n * 1.4f, 0.90f),
             surfaceContainerLowest = Color.White,
-            surfaceContainerLow = hsl(h, n * 1.4f, 0.965f),
-            surfaceContainer = hsl(h, n * 1.5f, 0.945f),
-            surfaceContainerHigh = hsl(h, n * 1.6f, 0.925f),
-            surfaceContainerHighest = hsl(h, n * 1.7f, 0.905f)
+            surfaceContainerLow = hsl(h, n * 1.6f, 0.965f),
+            surfaceContainer = hsl(h, n * 1.7f, 0.945f),
+            surfaceContainerHigh = hsl(h, n * 1.8f, 0.925f),
+            surfaceContainerHighest = hsl(h, n * 1.9f, 0.905f)
         )
     } else {
         darkColorScheme(
-            primary = hsl(h, s, 0.74f),
-            onPrimary = hsl(h, s, 0.14f),
-            primaryContainer = hsl(h, s * 0.60f, 0.26f),
+            primary = hsl(h, s, 0.78f),
+            onPrimary = hsl(h, s, 0.13f),
+            primaryContainer = hsl(h, s * 0.68f, 0.30f),
             onPrimaryContainer = hsl(h, s * 0.75f, 0.90f),
             secondary = hsl(h, s * 0.45f, 0.76f),
             onSecondary = hsl(h, s * 0.5f, 0.14f),
-            secondaryContainer = hsl(h, s * 0.35f, 0.25f),
+            secondaryContainer = hsl(h, s * 0.35f, 0.27f),
             onSecondaryContainer = hsl(h, s * 0.50f, 0.90f),
             tertiary = hsl(h3, s * 0.55f, 0.76f),
             onTertiary = hsl(h3, s * 0.5f, 0.14f),
-            tertiaryContainer = hsl(h3, s * 0.40f, 0.26f),
+            tertiaryContainer = hsl(h3, s * 0.40f, 0.28f),
             onTertiaryContainer = hsl(h3, s * 0.55f, 0.90f),
-            background = hsl(h, n, 0.075f),
+            background = hsl(h, n * 1.2f, 0.07f),
             onBackground = hsl(h, 0.06f, 0.92f),
-            surface = hsl(h, n, 0.115f),
+            surface = hsl(h, n * 1.1f, 0.115f),
             onSurface = hsl(h, 0.06f, 0.92f),
-            surfaceVariant = hsl(h, n * 1.1f, 0.19f),
+            surfaceVariant = hsl(h, n * 1.2f, 0.19f),
             onSurfaceVariant = hsl(h, 0.08f, 0.72f),
             surfaceTint = hsl(h, s, 0.74f),
             outline = hsl(h, 0.08f, 0.40f),
@@ -208,12 +209,12 @@ fun SmartIslandTheme(
     }
 }
 
-/** 1.0.9: M3 Expressive rounding — every Material component (buttons, sheets, dialogs, chips)
- *  inherits these, so the whole app reads as one softer, bolder system. */
+/** 1.0.10: M3 Expressive rounding, one step bolder — buttons, chips and menus are full pills,
+ *  dialogs and sheets get extra-soft corners, so the whole app reads as one expressive system. */
 internal val SmartIslandShapes = Shapes(
-    extraSmall = RoundedCornerShape(10.dp),
-    small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(26.dp),
-    extraLarge = RoundedCornerShape(32.dp)
+    extraSmall = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(20.dp),
+    medium = RoundedCornerShape(24.dp),
+    large = RoundedCornerShape(28.dp),
+    extraLarge = RoundedCornerShape(36.dp)
 )

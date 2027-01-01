@@ -74,11 +74,12 @@ internal fun MasterPowerCard(
         else -> MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
     }
 
+    // 1.0.10: expressive hero — three big corners plus one tight corner, the signature asymmetry
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomEnd = 8.dp, bottomStart = 28.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, borderColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -175,7 +176,7 @@ internal fun MasterPowerCard(
                             FilledTonalButton(
                                 onClick = onSetupPermissionsClick,
                                 modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(18.dp),
                                 contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
                             ) {
                                 Text(

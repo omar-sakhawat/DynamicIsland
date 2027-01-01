@@ -113,10 +113,10 @@ fun BackupRestoreSection(
     }
 
     Column(
-        ThemeExportImportCard(settings = settings, repository = repository)
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        ThemeExportImportCard(settings = settings, repository = repository)
         BackupOverviewCard(settings = settings)
 
         ExportBackupCard(onExport = { exportLauncher.launch("smartisland_backup_${fileTimestamp()}.json") })

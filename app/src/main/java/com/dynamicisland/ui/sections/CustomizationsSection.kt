@@ -190,12 +190,12 @@ fun CustomizationsSection(
     }
 
     Column(
-        IosOneUiStyleCard(settings = settings, repository = repository)
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        IosOneUiStyleCard(settings = settings, repository = repository)
         PillLookCard(settings, repository, scope, localOpacity, openColorPicker)
         ExpandedStyleCard(
             settings = settings,

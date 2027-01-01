@@ -7,7 +7,7 @@
 
 package com.dynamicisland.ui.search
 
-import com.dynamicisland.util.EventTitles
+import com.dynamicisland.model.EventTitleRes
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.FlashOn
 import androidx.compose.material.icons.rounded.Gesture
 import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.HelpCenter
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.OpenInFull
@@ -118,13 +119,13 @@ private fun SearchIndexBuilder.addEventEntries() {
     IslandEvent.entries.forEach { event ->
         add(
             id = "event.${event.id}",
-            title = str(EventTitles.labelResOf(event)),
+            title = str(EventTitleRes.labelResOf(event)),
             target = SearchTarget.Tab(StudioTab.Studio),
             screen = home,
             icon = iconFor(event),
             keywords = listOf(
-                str(EventTitles.shortResOf(event)), event.shortLabel,
-                str(EventTitles.groupResOf(event.group)), event.group,
+                str(EventTitleRes.shortResOf(event)), event.shortLabel,
+                str(EventTitleRes.groupResOf(event.group)), event.group,
                 "event", "switch", "toggle", "show"
             ),
             rowKey = eventSearchKey(event)
@@ -637,15 +638,22 @@ private fun SearchIndexBuilder.addPermissionEntries() {
 
 private fun SearchIndexBuilder.addScreenEntries() {
     add(
-        "faceid.screen", "Face ID settings", detail(FeatureDetailSection.FaceIdSettings), home, Icons.Rounded.Face,
-        "Animation style, fingerprint animation and App Face ID",
+        "help.screen", str(R.string.detail_title_help), detail(FeatureDetailSection.Help), home, Icons.Rounded.HelpCenter,
+        str(R.string.help_entry_desc),
+        listOf("help", "guide", "faq", "start", "first", "permissions", "troubleshooting", "crash",
+            "battery", "shizuku", "cutout", "راهنما", "شروع", "دسترسی", "عیب‌یابی", "کرش", "باتری", "مجوز")
+    )
+
+    add(
+        "faceid.screen", str(R.string.screen_faceid_title), detail(FeatureDetailSection.FaceIdSettings), home, Icons.Rounded.Face,
+        str(R.string.screen_faceid_desc),
         listOf("face id", "face unlock", "animation", "style", "expanded", "mix", "cutout", "app lock", "app face id", "scan", "fingerprint")
     )
 
     add(
-        "statusbar.screen", "Status bar", detail(FeatureDetailSection.StatusBarHide), settingsTab,
+        "statusbar.screen", str(R.string.screen_statusbar_title), detail(FeatureDetailSection.StatusBarHide), settingsTab,
             Icons.Rounded.VisibilityOff,
-        "Hide notification icons, the clock and system icons one by one, keep it after reboot, restore the default",
+        str(R.string.screen_statusbar_desc),
         listOf("status bar", "hide", "immersive", "clock", "battery", "icons", "notification icons", "system icons",
             "wifi", "bluetooth", "cleanbar", "shizuku", "restore", "reboot", "persistent",
             "dynamic", "beta", "temporary", "auto restore")

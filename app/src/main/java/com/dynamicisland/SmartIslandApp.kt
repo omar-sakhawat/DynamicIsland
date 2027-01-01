@@ -7,7 +7,7 @@
 
 package com.dynamicisland
 
-import com.dynamicisland.util.PulseTitles
+import com.dynamicisland.model.PulseTitles
 
 import android.app.Application
 import android.content.Intent

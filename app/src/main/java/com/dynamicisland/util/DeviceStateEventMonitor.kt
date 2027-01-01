@@ -7,7 +7,7 @@
 
 package com.dynamicisland.util
 
-import com.dynamicisland.util.PulseTitles
+import com.dynamicisland.model.PulseTitles
 
 import android.app.NotificationManager
 import android.content.BroadcastReceiver

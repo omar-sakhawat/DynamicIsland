@@ -7,7 +7,6 @@
 
 package com.dynamicisland.model
 
-import com.dynamicisland.util.PulseTitles
 
 object PulsePeak {
     enum class ValueKind { Text, Clock, Bars, State, Icon, Reading, None }

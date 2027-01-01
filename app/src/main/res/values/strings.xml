@@ -1566,4 +1566,8 @@
     <string name="timer_paused">Paused</string>
     <string name="timer_times_up">Time\'s up</string>
     <string name="stopwatch_lap">Lap %1$d</string>
+    <string name="screen_faceid_title">Face ID settings</string>
+    <string name="screen_faceid_desc">Animation style, fingerprint animation and App Face ID</string>
+    <string name="screen_statusbar_title">Status bar</string>
+    <string name="screen_statusbar_desc">Hide notification icons, the clock and system icons one by one, keep it after reboot, restore the default</string>
 </resources>

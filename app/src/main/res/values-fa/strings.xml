@@ -1543,4 +1543,8 @@
     <string name="timer_paused">موقتاً متوقف</string>
     <string name="timer_times_up">زمان تمام شد</string>
     <string name="stopwatch_lap">دور %1$d</string>
+    <string name="screen_faceid_title">تنظیمات Face ID</string>
+    <string name="screen_faceid_desc">سبک انیمیشن، انیمیشن اثر انگشت و Face ID برنامه</string>
+    <string name="screen_statusbar_title">نوار وضعیت</string>
+    <string name="screen_statusbar_desc">مخفی‌کردن تک‌به‌تک آیکون‌های اعلان، ساعت و آیکون‌های سیستم؛ ماندگاری بعد از ریبوت و بازگردانی حالت پیش‌فرض</string>
 </resources>

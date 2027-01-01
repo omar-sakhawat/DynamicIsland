@@ -97,7 +97,7 @@ fun DemoSection(
         }
 
         val faceIdState by FaceIdController.state.collectAsState()
-        DemoEvents.available.groupBy { it.group }.forEachIndexed { groupIndex, (group, events) ->
+        DemoEvents.available.groupBy { it.group }.toList().forEachIndexed { groupIndex, (group, events) ->
             Box(Modifier.springEntrance(2 + groupIndex)) {
                 DemoGroupCard(
                     group = group,

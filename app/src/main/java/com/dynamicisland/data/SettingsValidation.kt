@@ -15,6 +15,7 @@ internal val VALID_CIRCLE_POSITIONS = setOf(
 )
 internal val VALID_CUTOUT_STYLES = setOf(
     SmartIslandSettings.CUTOUT_STYLE_AUTO,
+    SmartIslandSettings.CUTOUT_STYLE_NONE,
     SmartIslandSettings.CUTOUT_STYLE_LEFT,
     SmartIslandSettings.CUTOUT_STYLE_CENTER,
     SmartIslandSettings.CUTOUT_STYLE_RIGHT,

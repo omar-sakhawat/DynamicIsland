@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.expanded
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -165,7 +169,7 @@ private fun TorchHeader(state: TorchCardState, beamColor: Color) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Icon(Icons.Rounded.FlashlightOn, null, tint = palette.textMuted, modifier = Modifier.size(18.dp))
-            Text("Flashlight", color = palette.textMuted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.flashlight_title), color = palette.textMuted, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
         }
         Text(
             text = chipText(state.chip),
@@ -407,6 +411,9 @@ private fun ModePill(icon: ImageVector, label: String, active: Boolean, beamColo
 
 @Composable
 private fun StrobeControls(state: TorchCardState, beamColor: Color) {
+    val backToFlashlight = stringResource(R.string.flashlight_back_desc)
+    val backToFlashlight = stringResource(R.string.flashlight_back_desc)
+    val backToFlashlight = stringResource(R.string.flashlight_back_desc)
     val palette = LocalIslandPalette.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -417,12 +424,12 @@ private fun StrobeControls(state: TorchCardState, beamColor: Color) {
                     .background(palette.tint(0.1f))
                     .border(1.dp, palette.tint(0.12f), CircleShape)
                     .clickable { TorchController.back() }
-                    .semantics { contentDescription = "Back to flashlight" },
+                    .semantics { contentDescription = backToFlashlight },
                 contentAlignment = Alignment.Center
             ) {
                 Icon(Icons.AutoMirrored.Rounded.ArrowBack, null, tint = palette.text, modifier = Modifier.size(20.dp))
             }
-            Text("Strobe", color = palette.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.strobe_title), color = palette.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text("${state.hz}", color = palette.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
             Text("Hz", color = palette.textMuted, fontSize = 13.sp, modifier = Modifier.offset(x = (-7).dp))
         }
@@ -536,10 +543,10 @@ private fun StrobeGate(beamColor: Color, modifier: Modifier) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Icon(Icons.Rounded.Warning, null, tint = WARN, modifier = Modifier.size(20.dp))
-            Text("Flashing light warning", color = palette.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.flash_warning_title), color = palette.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
         Text(
-            "Strobe flashes the light up to 30 times a second. This can trigger seizures in people with photosensitive epilepsy. Start only if it is safe for everyone nearby.",
+            stringResource(R.string.flash_warning_desc),
             color = palette.textSecondary, fontSize = 12.sp, lineHeight = 16.sp,
             modifier = Modifier.padding(vertical = 8.dp)
         )

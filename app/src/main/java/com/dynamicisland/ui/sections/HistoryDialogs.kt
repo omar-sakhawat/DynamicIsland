@@ -418,8 +418,8 @@ private fun DeleteByAppDialog(
 ) {
     HistoryListDialog(
         icon = Icons.Rounded.Apps,
-        title = "Delete by App",
-        hint = "Select an app to filter or delete all recorded notification logs for that app.",
+        title = stringResource(R.string.history_delete_by_app),
+        hint = stringResource(R.string.history_delete_by_app_hint),
         onDismiss = onDismiss
     ) {
         items(appSummaries, key = { it.packageName }) { app ->
@@ -499,26 +499,26 @@ private fun NotificationDetailDialog(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            DetailFieldItem(label = "Application", value = "${entry.appName} (${entry.packageName})")
+            DetailFieldItem(label = stringResource(R.string.detail_application), value = "${entry.appName} (${entry.packageName})")
             if (entry.title.isNotBlank()) {
-                DetailFieldItem(label = "Title", value = entry.title)
+                DetailFieldItem(label = stringResource(R.string.detail_title), value = entry.title)
             }
             if (entry.text.isNotBlank()) {
-                DetailFieldItem(label = "Text Content", value = entry.text)
+                DetailFieldItem(label = stringResource(R.string.detail_text_content), value = entry.text)
             }
             if (!entry.subText.isNullOrBlank()) {
-                DetailFieldItem(label = "SubText", value = entry.subText)
+                DetailFieldItem(label = stringResource(R.string.detail_sub_text), value = entry.subText)
             }
-            DetailFieldItem(label = "Received Time", value = fullDateFormatted)
+            DetailFieldItem(label = stringResource(R.string.detail_received_time), value = fullDateFormatted)
             if (!entry.category.isNullOrBlank()) {
-                DetailFieldItem(label = "Category", value = entry.category)
+                DetailFieldItem(label = stringResource(R.string.detail_category), value = entry.category)
             }
             if (!entry.channelId.isNullOrBlank()) {
-                DetailFieldItem(label = "Channel ID", value = entry.channelId)
+                DetailFieldItem(label = stringResource(R.string.detail_channel_id), value = entry.channelId)
             }
-            DetailFieldItem(label = "Island Mode", value = entry.mode)
+            DetailFieldItem(label = stringResource(R.string.detail_island_mode), value = entry.mode)
             if (entry.actionTitles.isNotEmpty()) {
-                DetailFieldItem(label = "Action Buttons", value = entry.actionTitles.joinToString(", "))
+                DetailFieldItem(label = stringResource(R.string.detail_action_buttons), value = entry.actionTitles.joinToString(", "))
             }
         }
 
@@ -539,14 +539,14 @@ private fun NotificationDetailDialog(
                 ) {
                     Icon(Icons.Rounded.Delete, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Delete Log")
+                    Text(stringResource(R.string.history_delete_log))
                 }
 
                 Button(
                     onClick = onDismiss,
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.btn_close))
                 }
             }
 
@@ -557,7 +557,7 @@ private fun NotificationDetailDialog(
             ) {
                 Icon(Icons.Rounded.DeleteSweep, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
-                Text("Delete All from ${entry.appName}", fontSize = 12.sp)
+                Text(stringResource(R.string.history_delete_all_from, entry.appName), fontSize = 12.sp)
             }
         }
     }

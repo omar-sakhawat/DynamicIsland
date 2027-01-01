@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.sections
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -309,9 +313,11 @@ private fun HistoryItemButtons(
         ) {
             Icon(Icons.AutoMirrored.Rounded.Launch, contentDescription = null, modifier = Modifier.size(12.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Open App", fontSize = 11.sp)
+            Text(stringResource(R.string.history_open_app), fontSize = 11.sp)
         }
 
+        val clipLabel = stringResource(R.string.clipboard_notification_label)
+        val copiedToast = stringResource(R.string.history_toast_copied)
         OutlinedButton(
             onClick = {
                 val fullText = buildString {
@@ -319,9 +325,9 @@ private fun HistoryItemButtons(
                     if (entry.text.isNotBlank()) append(entry.text)
                 }
                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                val clip = ClipData.newPlainText("SmartIsland Notification", fullText)
+                val clip = ClipData.newPlainText(clipLabel, fullText)
                 clipboard?.setPrimaryClip(clip)
-                context.showToast("Notification text copied")
+                context.showToast(copiedToast)
             },
             shape = RoundedCornerShape(8.dp),
             contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
@@ -329,7 +335,7 @@ private fun HistoryItemButtons(
         ) {
             Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(12.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Copy", fontSize = 11.sp)
+            Text(stringResource(R.string.btn_copy), fontSize = 11.sp)
         }
     }
 }

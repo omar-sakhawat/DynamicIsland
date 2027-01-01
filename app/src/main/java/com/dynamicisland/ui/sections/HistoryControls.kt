@@ -466,7 +466,7 @@ private fun ActiveFilterBadge(appName: String, onClear: () -> Unit) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Filter: $appName",
+                text = stringResource(R.string.history_filter, appName),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onPrimaryContainer

@@ -521,6 +521,7 @@ data class SmartIslandSettings(
         const val LANDSCAPE_SHAPE_PILL = "pill"
         const val LANDSCAPE_SHAPE_CIRCLE = "circle"
         const val CUTOUT_STYLE_AUTO = "auto"
+        const val CUTOUT_STYLE_NONE = "none"
         const val CUTOUT_STYLE_LEFT = "left"
         const val CUTOUT_STYLE_CENTER = "center"
         const val CUTOUT_STYLE_RIGHT = "right"

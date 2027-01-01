@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.R
+
 import android.content.Context
 import android.media.AudioManager
 import android.net.ConnectivityManager
@@ -204,7 +206,7 @@ class TransferSpeedMonitor(
                 packageName = "com.android.systemui",
                 appName = "Network",
                 title = if (upload) FallbackTitles.UPLOADING else FallbackTitles.DOWNLOADING,
-                text = "Network activity",
+                text = context.getString(R.string.event_network_activity),
                 timeMillis = cardStartedAt,
                 category = "progress",
                 mode = IslandMode.DownloadUpload,

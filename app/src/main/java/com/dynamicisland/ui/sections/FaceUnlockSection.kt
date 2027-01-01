@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.sections
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -120,17 +124,17 @@ internal fun FaceStyleChips(selected: String, onSelect: (String) -> Unit) {
         FilterChip(
             selected = selected == "square_tick",
             onClick = { onSelect("square_tick") },
-            label = { Text("Expanded") }
+            label = { Text(stringResource(R.string.faceid_style_expanded)) }
         )
         FilterChip(
             selected = selected != "cutout" && selected != "square_tick",
             onClick = { onSelect("square") },
-            label = { Text("Mix") }
+            label = { Text(stringResource(R.string.faceid_style_mix)) }
         )
         FilterChip(
             selected = selected == "cutout",
             onClick = { onSelect("cutout") },
-            label = { Text("Cutout") }
+            label = { Text(stringResource(R.string.faceid_style_cutout)) }
         )
     }
 }
@@ -138,21 +142,22 @@ internal fun FaceStyleChips(selected: String, onSelect: (String) -> Unit) {
 @Composable
 private fun FaceUnlockIntro(lastUnlock: UnlockRecord?) {
     Text(
-        text = "Face ID unlock",
+        text = stringResource(R.string.face_unlock_title),
         style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold
     )
     Text(
-        text = "What plays the tick after the scan. \"Face unlock only\" reads the system log through Shizuku and needs the " +
-            "phone's face-unlock success line plus the unlock itself. Without Shizuku only \"Any unlock\" works.",
+        text = stringResource(R.string.face_unlock_desc),
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
     Text(
         text = lastUnlock?.let {
-            "Last unlock seen in the log: ${it.type.label}, " +
+            stringResource(
+                R.string.face_unlock_last, it.type.label,
                 DateFormat.getTimeInstance().format(Date(it.atMillis))
-        } ?: "Last unlock seen in the log: none yet (needs Shizuku and the Face ID event on).",
+            )
+        } ?: stringResource(R.string.face_unlock_last_none),
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.primary
     )
@@ -168,12 +173,12 @@ private fun FaceUnlockModeChips(
         FilterChip(
             selected = mode == FaceUnlockMode.FaceOnly,
             onClick = { scope.launch { repository.setFaceUnlockMode(FaceUnlockMode.FaceOnly.id) } },
-            label = { Text("Face unlock only") }
+            label = { Text(stringResource(R.string.face_unlock_mode_face_only)) }
         )
         FilterChip(
             selected = mode == FaceUnlockMode.Any,
             onClick = { scope.launch { repository.setFaceUnlockMode(FaceUnlockMode.Any.id) } },
-            label = { Text("Any unlock") }
+            label = { Text(stringResource(R.string.face_unlock_mode_any)) }
         )
     }
 }
@@ -181,14 +186,12 @@ private fun FaceUnlockModeChips(
 @Composable
 private fun CaptureInstructions() {
     Text(
-        text = "Capture face unlock log",
+        text = stringResource(R.string.face_capture_title),
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.SemiBold
     )
     Text(
-        text = "1. Tap Start. 2. Lock the phone, wake it and unlock with your face (and once with a finger or PIN). " +
-            "To record an app unlock instead, open a locked app and unlock it with your face. " +
-            "3. Come back and tap Stop, then save the file and send it in.",
+        text = stringResource(R.string.face_capture_instructions),
         style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant
     )
@@ -226,7 +229,7 @@ private fun CaptureControls(
         OutlinedButton(
             enabled = captureText != null && !capturing,
             onClick = onSaveCapture
-        ) { Text("Save capture") }
+        ) { Text(stringResource(R.string.face_capture_save)) }
     }
 }
 
@@ -242,11 +245,12 @@ private fun StartCaptureButton(
     var capturing by capturingState
     var status by statusState
     var captureText by captureTextState
+    val faceContext = LocalContext.current
     Button(
         enabled = !busy,
         onClick = {
             if (!ShizukuManager.hasPermission()) {
-                status = "Shizuku is not running or not allowed for Smart Island."
+                status = faceContext.getString(R.string.face_status_no_shizuku)
                 return@Button
             }
             busy = true
@@ -258,13 +262,16 @@ private fun StartCaptureButton(
                 if (result.isSuccess) {
                     capturing = true
                     captureText = null
-                    status = "Recording. Unlock with your face now, then come back."
+                    status = faceContext.getString(R.string.face_status_recording)
                 } else {
-                    status = "Could not start: ${result.exceptionOrNull()?.localizedMessage ?: "shell error"}"
+                    status = faceContext.getString(
+                        R.string.face_status_could_not_start,
+                        result.exceptionOrNull()?.localizedMessage ?: "shell error"
+                    )
                 }
             }
         }
-    ) { Text("Start") }
+    ) { Text(stringResource(R.string.btn_start)) }
 }
 
 @Composable
@@ -279,6 +286,7 @@ private fun StopCaptureButton(
     var capturing by capturingState
     var status by statusState
     var captureText by captureTextState
+    val faceContext = LocalContext.current
     Button(
         enabled = !busy,
         onClick = {
@@ -289,7 +297,10 @@ private fun StopCaptureButton(
                 capturing = false
                 val dump = result.getOrNull()
                 if (dump == null) {
-                    status = "Could not read the log: ${result.exceptionOrNull()?.localizedMessage ?: "shell error"}"
+                    status = faceContext.getString(
+                        R.string.face_status_could_not_read,
+                        result.exceptionOrNull()?.localizedMessage ?: "shell error"
+                    )
                     return@launch
                 }
                 val lines = FaceUnlockLog.extractCapture(dump)
@@ -316,11 +327,12 @@ private fun StopCaptureButton(
                         appendLine(if (note == null) line else "$line   <<< $note")
                     }
                 }
-                status = "Captured ${lines.size} lines. Face: " +
-                    "start ${found[FaceUnlockLogEvent.Start] ?: 0}, success ${found[FaceUnlockLogEvent.Success] ?: 0}, " +
-                    "failure ${found[FaceUnlockLogEvent.Failure] ?: 0}, ended ${found[FaceUnlockLogEvent.End] ?: 0}. " +
-                    "Unlocks: $unlockSummary."
+                status = faceContext.getString(
+                    R.string.face_status_captured, lines.size,
+                    found[FaceUnlockLogEvent.Start] ?: 0, found[FaceUnlockLogEvent.Success] ?: 0,
+                    found[FaceUnlockLogEvent.Failure] ?: 0, found[FaceUnlockLogEvent.End] ?: 0, unlockSummary
+                )
             }
         }
-    ) { Text("Stop") }
+    ) { Text(stringResource(R.string.btn_stop)) }
 }

@@ -7,6 +7,8 @@
 
 package com.dynamicisland.service
 
+import com.dynamicisland.R
+
 import android.content.Context
 import android.hardware.camera2.CameraManager
 import android.media.AudioManager
@@ -220,12 +222,12 @@ internal class OverlayTorchController(
                     key = TORCH_EVENT_KEY,
                     packageName = "com.android.systemui",
                     appName = "Flashlight",
-                    title = "Flashlight ON",
-                    text = "Tap to turn off",
+                    title = context.getString(R.string.event_flashlight_on),
+                    text = context.getString(R.string.event_tap_to_turn_off),
                     mode = IslandMode.Flashlight,
                     timeMillis = System.currentTimeMillis(),
                     actionIntents = listOf(
-                        IslandNotificationAction("Turn Off", null)
+                        IslandNotificationAction(context.getString(R.string.event_turn_off_action), null)
                     )
                 ),
                 IslandEvent.FLASHLIGHT.id,

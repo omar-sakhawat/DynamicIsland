@@ -178,6 +178,7 @@ fun SmartIslandSettings.withContentPillWidth(screenWidthDp: Float): SmartIslandS
 
 fun SmartIslandSettings.portraitCameraWidthDp(state: OrientationState): Float = when {
     enableNotchMode -> 0f
+    cameraCutoutStyle == SmartIslandSettings.CUTOUT_STYLE_NONE -> 0f
     CutoutPlacement.isPlaced(this) -> cameraCutoutWidth
     else -> state.portraitCameraWidthDp
 }

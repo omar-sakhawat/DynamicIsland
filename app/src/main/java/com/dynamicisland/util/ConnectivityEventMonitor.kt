@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.R
+
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -313,8 +315,8 @@ class ConnectivityEventMonitor(
                         key = KEY_VPN_OFF,
                         packageName = "com.android.systemui",
                         appName = "VPN",
-                        title = "VPN disconnected",
-                        text = "Traffic is not protected",
+                        title = context.getString(R.string.event_vpn_disconnected),
+                        text = context.getString(R.string.event_vpn_unprotected),
                         category = "vpn_disconnected",
                         mode = IslandMode.Bluetooth,
                         timeMillis = System.currentTimeMillis()

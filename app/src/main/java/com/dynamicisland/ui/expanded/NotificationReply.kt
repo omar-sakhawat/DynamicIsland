@@ -57,6 +57,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandCommand
 import com.dynamicisland.di.SmartIslandRepositories
@@ -278,7 +279,7 @@ private fun ReplyInputRow(
                     decorationBox = { innerTextField ->
                         if (replyText.isEmpty()) {
                             Text(
-                                text = "Reply to ${notification.title.ifBlank { notification.appName }}...",
+                                text = stringResource(R.string.reply_placeholder, notification.title.ifBlank { notification.appName }),
                                 color = LocalIslandPalette.current.placeholder,
                                 fontSize = 12.sp
                             )

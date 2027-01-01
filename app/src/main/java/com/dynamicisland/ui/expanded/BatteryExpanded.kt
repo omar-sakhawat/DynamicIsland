@@ -120,8 +120,8 @@ fun BatteryExpanded(
         BatteryVisual.Saver -> stringResource(R.string.expanded_battery_saver)
         BatteryVisual.Low -> stringResource(R.string.expanded_battery_low)
         BatteryVisual.PluggedIn -> stringResource(R.string.expanded_battery_charging)
-        BatteryVisual.PluggedOut -> "Unplugged"
-        BatteryVisual.Full -> "Fully Charged"
+        BatteryVisual.PluggedOut -> stringResource(R.string.expanded_battery_unplugged)
+        BatteryVisual.Full -> stringResource(R.string.expanded_battery_full)
     }
     val icon: ImageVector = when (visual) {
         BatteryVisual.Low -> Icons.Rounded.BatteryAlert

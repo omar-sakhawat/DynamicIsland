@@ -47,7 +47,7 @@ internal fun PillSwipeCard(
             PillSwipeHeader(settings = settings, onEnabledChange = onEnabledChange)
 
             if (!settings.enablePillSwipeActions) {
-                SwipeDisabledNotice(text = "Swipe actions on the collapsed pill are disabled. Tapping still expands the pill.")
+                SwipeDisabledNotice(text = stringResource(R.string.swipe_disabled_notice))
             }
 
             SettingsDivider(0.3f)

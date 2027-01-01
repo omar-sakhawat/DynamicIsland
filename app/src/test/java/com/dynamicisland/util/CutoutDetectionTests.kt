@@ -7,6 +7,8 @@
 
 package com.dynamicisland.util
 
+import com.dynamicisland.data.CutoutPlacement
+import com.dynamicisland.data.NoCutoutPrompt
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.model.CutoutArea
 import com.dynamicisland.model.EdgePillTuning
@@ -174,6 +176,21 @@ class CameraCutoutDetectorTest {
             CameraCutoutDetector.detectedArea(leftHole),
             CameraCutoutDetector.areaFor(actualAuto, leftHole, false, 400f, assumeCentre = true)
         )
+    }
+
+    @Test
+    fun noneStyleHasNoHoleAnywhere() {
+        // Phones without any camera hole (e.g. the Galaxy A80's rotating camera): "none" means no hole,
+        // never an assumed centre camera, in portrait or landscape, detected hole or not
+        val none = styled(SmartIslandSettings.CUTOUT_STYLE_NONE)
+        assertNull(CameraCutoutDetector.areaFor(none, leftHole, false, 400f))
+        assertNull(CameraCutoutDetector.areaFor(none, noHole, false, 400f))
+        assertNull(CameraCutoutDetector.areaFor(none, noHole, false, 400f, assumeCentre = true))
+        assertNull(CameraCutoutDetector.layoutAreaFor(none, leftHole, false, 400f))
+        assertFalse(CutoutPlacement.isPlaced(none))
+        assertNull(CutoutPlacement.styledArea(none, 400f))
+        assertNull(CutoutPlacement.area(none, 400f))
+        assertFalse(NoCutoutPrompt.shouldShow(false, SmartIslandSettings.CUTOUT_STYLE_NONE, false, false, true))
     }
 }
 

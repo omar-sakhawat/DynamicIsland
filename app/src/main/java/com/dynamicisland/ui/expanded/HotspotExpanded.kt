@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.expanded
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -250,7 +254,7 @@ private fun HotspotActionRow(
         if (powerAction != null && !turnedOff) {
             PillButton(
                 glyph = Icons.Rounded.PowerSettingsNew,
-                label = "Turn off",
+                label = stringResource(R.string.hotspot_turn_off),
                 description = powerAction.title,
                 fill = accentColor,
                 content = Color(0xFF1A1000),
@@ -264,8 +268,8 @@ private fun HotspotActionRow(
         if (powerAction == null && ownCard && !turnedOff) {
             PillButton(
                 glyph = Icons.Rounded.PowerSettingsNew,
-                label = "Turn off",
-                description = "Turn off hotspot",
+                label = stringResource(R.string.hotspot_turn_off),
+                description = stringResource(R.string.hotspot_turn_off_desc),
                 fill = accentColor,
                 content = Color(0xFF1A1000),
                 modifier = Modifier.weight(1f),
@@ -277,8 +281,8 @@ private fun HotspotActionRow(
         }
         PillButton(
             glyph = Icons.Rounded.Settings,
-            label = "Settings",
-            description = "Hotspot settings",
+            label = stringResource(R.string.btn_settings),
+            description = stringResource(R.string.hotspot_settings_desc),
             fill = palette.tint(0.2f),
             content = palette.text,
             modifier = Modifier.weight(1f),

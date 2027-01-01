@@ -7,6 +7,8 @@
 
 package com.dynamicisland.service
 
+import com.dynamicisland.R
+
 import android.app.Notification
 import android.content.Context
 import android.service.notification.StatusBarNotification
@@ -136,8 +138,8 @@ internal class VoipCardCoordinator(
                         IslandNotification(
                             key = VOIP_CARD_KEY,
                             packageName = ownPackage,
-                            appName = "Voice call",
-                            title = "Call in progress",
+                            appName = context.getString(R.string.event_voice_call),
+                            title = context.getString(R.string.event_call_in_progress),
                             text = "",
                             timeMillis = VoipCallSignal.sinceMillis
                                 .takeIf { it > 0 } ?: System.currentTimeMillis(),

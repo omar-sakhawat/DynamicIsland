@@ -98,7 +98,7 @@ private fun OtpChip.action(): IslandNotificationAction? = when (this) {
 private fun copyCode(context: Context, code: String): Boolean =
     runCatchingLogged("OtpCopy", "Code could not be copied") {
         val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("One-time code", code)
+        val clip = ClipData.newPlainText(context.getString(R.string.otp_clip_label), code)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             clip.description.extras = PersistableBundle().apply { putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true) }
         }

@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.sections
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -71,24 +75,22 @@ fun SelectionToolbarLogSection() {
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(
-                text = "Selection toolbar log",
+                text = stringResource(R.string.sellog_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold
             )
             Text(
-                text = "Always on, no recording switch needed. Long-press text in the island and in the reply " +
-                    "box, then come back here. Each line shows one step of the toolbar: asked for by the text, " +
-                    "handed to the island, placed on screen. Send it in with the toolbar issue.",
+                text = stringResource(R.string.sellog_desc),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "${lines.size} lines",
+                text = stringResource(R.string.sellog_lines, lines.size),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.primary
             )
             Text(
-                text = if (lines.isEmpty()) "Nothing logged yet." else lines.joinToString("\n"),
+                text = if (lines.isEmpty()) stringResource(R.string.sellog_empty) else lines.joinToString("\n"),
                 fontFamily = FontFamily.Monospace,
                 fontSize = 10.sp,
                 lineHeight = 13.sp,
@@ -98,17 +100,19 @@ fun SelectionToolbarLogSection() {
                     .heightIn(max = 240.dp)
                     .verticalScroll(scroll)
             )
+            val clipLabel = stringResource(R.string.sellog_title)
+            val copiedToast = stringResource(R.string.sellog_toast_copied)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Button(onClick = {
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    clipboard?.setPrimaryClip(ClipData.newPlainText("Selection toolbar log", SelectionToolbarLog.asText()))
-                    context.showToast("Log copied")
-                }) { Text("Copy") }
+                    clipboard?.setPrimaryClip(ClipData.newPlainText(clipLabel, SelectionToolbarLog.asText()))
+                    context.showToast(copiedToast)
+                }) { Text(stringResource(R.string.btn_copy)) }
                 OutlinedButton(onClick = {
                     val stamp = fileTimestamp()
                     exportLauncher.launch("smartisland_selection_toolbar_$stamp.txt")
-                }) { Text("Export") }
-                OutlinedButton(onClick = { SelectionToolbarLog.clear() }) { Text("Clear") }
+                }) { Text(stringResource(R.string.btn_export)) }
+                OutlinedButton(onClick = { SelectionToolbarLog.clear() }) { Text(stringResource(R.string.btn_clear)) }
             }
         }
     }

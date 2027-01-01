@@ -317,7 +317,7 @@ private fun ShortcutsToggleCard(
                         shape = RoundedCornerShape(10.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Grant Usage Access Permission", fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.shortcuts_grant_usage), fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

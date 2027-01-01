@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import android.content.res.Configuration
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
@@ -163,8 +167,9 @@ fun OverlayIsland(
     )
 
     val isContentRedacted = isLocked && settings.lockScreenPrivacy == "AppIconOnly"
-    val processedNotifications = remember(notifications, isContentRedacted) {
-        if (isContentRedacted) redactContents(notifications) else notifications
+    val hiddenContentsText = stringResource(R.string.contents_hidden)
+    val processedNotifications = remember(notifications, isContentRedacted, hiddenContentsText) {
+        if (isContentRedacted) redactContents(notifications, hiddenContentsText) else notifications
     }
     val launcherApps by rememberLauncherApps(settings)
 
@@ -513,12 +518,12 @@ private fun morphPillPath(r: CutoutRect, top: Float, d: Float): Path = Path().ap
 }
 
 /** Lock screen privacy "app icon only": a notification card keeps its app name and loses its contents. */
-private fun redactContents(notifications: List<IslandNotification>): List<IslandNotification> =
+private fun redactContents(notifications: List<IslandNotification>, hiddenText: String): List<IslandNotification> =
     notifications.map { notif ->
         if (notif.mode == IslandMode.Notification) {
             notif.copy(
                 title = notif.appName,
-                text = "Contents hidden",
+                text = hiddenText,
                 actionIntents = emptyList(),
                 media = emptyList()
             )

@@ -55,6 +55,9 @@ object CameraCutoutDetector {
         assumeCentre: Boolean = false
     ): CutoutArea? {
         if (isLandscape) return null
+        // "no cutout": phones without any camera hole (e.g. a rotating camera) get no hole at all,
+        // so the island never splits around an assumed centre camera
+        if (settings.cameraCutoutStyle == SmartIslandSettings.CUTOUT_STYLE_NONE) return null
         val placed = if (settings.enableNotchMode) CutoutPlacement.styledArea(settings, screenWidthDp)
         else CutoutPlacement.area(settings, screenWidthDp)
         return placed?.clampedTo(screenWidthDp)

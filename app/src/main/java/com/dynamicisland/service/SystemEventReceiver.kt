@@ -7,6 +7,8 @@
 
 package com.dynamicisland.service
 
+import com.dynamicisland.R
+
 import android.annotation.SuppressLint
 import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
@@ -114,9 +116,9 @@ class SystemEventReceiver(
                         }
                     }
                     val statusText = if (batteryLevel in 0..100) {
-                        "Connected • $batteryLevel%"
+                        context.getString(R.string.event_connected_battery, batteryLevel)
                     } else {
-                        "Connected"
+                        context.getString(R.string.event_connected)
                     }
                     notificationRepository.postSystemEvent(
                         IslandNotification(
@@ -259,7 +261,7 @@ class SystemEventReceiver(
                 key = "system_battery",
                 packageName = "com.android.systemui",
                 appName = "System",
-                title = "Unplugged",
+                title = context.getString(R.string.event_unplugged),
                 text = "$pct%",
                 category = "battery_plugged_out",
                 mode = IslandMode.Battery,
@@ -298,7 +300,7 @@ class SystemEventReceiver(
         }
 
         if (isPowerSave) {
-            val title = "Battery Saver ON"
+            val title = context.getString(R.string.event_battery_saver_on)
             // Announced once per state, not again for every percent after
             if (!autoExpand && title == lastBatteryTitle) return
             lastBatteryPct = batteryPct
@@ -321,7 +323,7 @@ class SystemEventReceiver(
                 wantsExpand = autoExpand
             )
         } else if (isLowBattery) {
-            val title = "Low Battery"
+            val title = context.getString(R.string.event_low_battery)
             val tier = if (batteryPct < 10) 2 else 1
             val reachedCritical = tier > lastLowTier && tier == 2 && lastBatteryTitle == title
             if (!autoExpand && title == lastBatteryTitle && tier <= lastLowTier) return

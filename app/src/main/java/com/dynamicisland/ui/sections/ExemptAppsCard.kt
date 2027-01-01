@@ -76,7 +76,7 @@ fun ExemptAppsCard(
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         if (exempt.isEmpty()) {
-            Text("No apps excluded.", style = MaterialTheme.typography.bodyMedium)
+            Text(stringResource(R.string.exempt_none), style = MaterialTheme.typography.bodyMedium)
         } else {
             exempt.sortedBy { (labels[it] ?: it).lowercase() }.forEach { pkg ->
                 Row(
@@ -96,7 +96,7 @@ fun ExemptAppsCard(
                         }
                     }
                     TextButton(onClick = { scope.launch { repository.setIslandExemptApp(landscape, pkg,
-                        false) } }) { Text("Remove") }
+                        false) } }) { Text(stringResource(R.string.exempt_remove)) }
                 }
                 if (!landscape) {
                     val isStatic = pkg in staticApps
@@ -104,12 +104,12 @@ fun ExemptAppsCard(
                         FilterChip(
                             selected = !isStatic,
                             onClick = { scope.launch { repository.setIslandExemptStatic(pkg, false) } },
-                            label = { Text("Hide completely") }
+                            label = { Text(stringResource(R.string.exempt_hide_completely)) }
                         )
                         FilterChip(
                             selected = isStatic,
                             onClick = { scope.launch { repository.setIslandExemptStatic(pkg, true) } },
-                            label = { Text("Keep pill inactive") }
+                            label = { Text(stringResource(R.string.exempt_keep_pill_inactive)) }
                         )
                     }
                 }
@@ -166,7 +166,7 @@ fun ExemptAppsCard(
                     }
                 }
             },
-            confirmButton = { TextButton(onClick = { picking = false }) { Text("Done", fontWeight = FontWeight.Bold) } }
+            confirmButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.btn_done), fontWeight = FontWeight.Bold) } }
         )
     }
 }

@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.expanded
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -248,10 +252,10 @@ private fun LiveActivityProgress(progressRatio: Float, brandColor: Color) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("Initial", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
-            Text("Traveled ${(progressRatio * 100).toInt()}%", color = brandColor, fontSize = 10.sp,
+            Text(stringResource(R.string.live_initial), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+            Text(stringResource(R.string.live_traveled, (progressRatio * 100).toInt()), color = brandColor, fontSize = 10.sp,
                 fontWeight = FontWeight.Bold)
-            Text("Destination", color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
+            Text(stringResource(R.string.live_destination), color = LocalIslandPalette.current.textMuted, fontSize = 10.sp)
         }
     }
 }

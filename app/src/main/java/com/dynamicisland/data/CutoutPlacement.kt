@@ -17,7 +17,8 @@ object CutoutPlacement {
 
     fun isPlaced(settings: SmartIslandSettings): Boolean =
         !settings.enableNotchMode &&
-            (settings.cameraCutoutStyle != SmartIslandSettings.CUTOUT_STYLE_AUTO || settings.cameraCutoutManual)
+            ((settings.cameraCutoutStyle != SmartIslandSettings.CUTOUT_STYLE_AUTO &&
+                settings.cameraCutoutStyle != SmartIslandSettings.CUTOUT_STYLE_NONE) || settings.cameraCutoutManual)
 
     /** The radius slider: the hole is round, so width and height are both its diameter (12 to 60 dp). */
     val RADIUS_RANGE_DP = SmartIslandSettings.MIN_CUTOUT_WIDTH / 2f..SmartIslandSettings.MAX_CUTOUT_HEIGHT / 2f
@@ -44,10 +45,12 @@ object CutoutPlacement {
     /** A teardrop hangs from the top edge of the screen, so it has no top offset of its own. */
     fun isFlushWithTop(style: String): Boolean = style == SmartIslandSettings.CUTOUT_STYLE_TEARDROP
 
-    /** The hole a style puts on the screen, whatever detection finds; null for auto. */
+    /** The hole a style puts on the screen, whatever detection finds; null for auto and for "no cutout". */
     fun styledArea(settings: SmartIslandSettings, screenWidthDp: Float): CutoutArea? {
         val style = settings.cameraCutoutStyle
-        if (style == SmartIslandSettings.CUTOUT_STYLE_AUTO) return null
+        if (style == SmartIslandSettings.CUTOUT_STYLE_AUTO || style == SmartIslandSettings.CUTOUT_STYLE_NONE) {
+            return null
+        }
         val topDp = if (isFlushWithTop(style)) 0f else settings.cameraCutoutY
         return areaAt(settings, anchorXDp(style, screenWidthDp), topDp)
     }

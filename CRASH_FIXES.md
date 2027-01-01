@@ -97,6 +97,22 @@ Certificate SHA-256: `6b02dabcf87eacd0f22d9cb9e72c9f5873e948bff23b61de13bb43c2eb
 If the app still crashes on the A80, a dedicated crash-report screen from the `:crash` process
 automatically appears with the exact stack trace and a Share button — no ADB or root needed.
 
+### New 1.0.3: "no cutout" style + full Persian sweep (Galaxy A80)
+
+Real-device testing on the Galaxy A80 (Android 11) then showed two UX problems, both fixed in
+1.0.3 (see `PROBLEMS-AND-FIXES.md` for the full Persian report):
+
+- **Camera cutout "not detected" red banner**: the A80 has *no* camera cutout at all (rotating
+  camera), so auto-detection legitimately never finds one — but the app showed it as a red error
+  card. The banner is now a neutral info card, and a new **None** (`CUTOUT_STYLE_NONE`) camera
+  style draws/plans no hole at all (portrait, landscape, pulse splitting and the first-entry
+  prompt all honour it).
+- **Mixed English/Persian UI**: ~140 user-visible strings were hardcoded in Kotlin and never
+  picked up the Persian translations. They are all moved to `values/strings.xml` +
+  `values-fa/strings.xml` now (positions sections, Face ID/Face unlock, about/update/GitHub
+  cards, status-bar hiding, history dialogs, in-island texts like "Contents hidden"/"Flashlight
+  ON"/battery and VPN events, gesture guide structure, and more).
+
 ### Shizuku one-tap setup on Samsung One UI / Android 11 (fixed in 1.0.2)
 
 Real-world test on the Galaxy A80 confirmed the app no longer crashes, but the Shizuku one-tap

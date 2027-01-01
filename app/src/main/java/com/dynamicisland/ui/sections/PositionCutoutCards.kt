@@ -180,14 +180,15 @@ internal fun CameraCutoutCard(
     SettingsCard {
         Column(modifier = Modifier.fillMaxWidth().padding(16.dp)) {
             if (!detected.hasHardwareCutout && auto) {
+                // Not an error: phones without any camera hole (e.g. a rotating camera) legitimately detect nothing
                 Text(
                     text = stringResource(R.string.cutout_no_detect_banner),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onErrorContainer,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(10.dp))
-                        .background(MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.6f))
+                        .background(MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f))
                         .padding(10.dp)
                 )
                 Spacer(Modifier.height(10.dp))
@@ -216,6 +217,7 @@ internal fun CameraCutoutCard(
                             if (detected.hasHardwareCutout) R.string.cutout_style_auto
                             else R.string.cutout_style_auto_not_detected
                         ),
+                        SmartIslandSettings.CUTOUT_STYLE_NONE to stringResource(R.string.cutout_style_none),
                         SmartIslandSettings.CUTOUT_STYLE_LEFT to stringResource(R.string.cutout_style_left),
                         SmartIslandSettings.CUTOUT_STYLE_CENTER to stringResource(R.string.cutout_style_center),
                         SmartIslandSettings.CUTOUT_STYLE_RIGHT to stringResource(R.string.cutout_style_right),
@@ -367,9 +369,9 @@ internal fun CameraCutoutCard(
                 }
             }
 
-            if (!auto) {
+            if (!auto && style != SmartIslandSettings.CUTOUT_STYLE_NONE) {
                 // a style: X from its anchor; a teardrop hangs from the top edge and has a width and a depth,
-                // the others a Y and 1 radius (the hole is round)
+                // the others a Y and 1 radius (the hole is round); "none" has no hole to tune
                 HorizontalDivider(
                     color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.2f),
                     modifier = Modifier.padding(vertical = 10.dp)

@@ -234,7 +234,7 @@ private fun EventGroupCard(
     CollapsibleCard(
         title = group,
         stateKey = "events_${if (landscape) "land" else "port"}_$group",
-        summary = "$onCount of ${events.size} on",
+        summary = stringResource(R.string.events_on_summary, onCount, events.size),
         icon = iconFor(events.first()),
         initiallyExpanded = groupIndex == 0,
         searchKeyPrefix = "event.$group.",

@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -359,7 +363,7 @@ internal fun CollapsedValueContent(
         }
         IslandMode.Flashlight -> {
             Text(
-                text = "ON",
+                text = stringResource(R.string.flashlight_on_badge),
                 color = Color(settings.flashlightColor),
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold

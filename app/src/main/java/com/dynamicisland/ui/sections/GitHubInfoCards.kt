@@ -138,7 +138,7 @@ internal fun ColumnScope.ChangelogsList(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "Tap 'Check for updates' to fetch the latest release notes & changelogs.",
+                        text = stringResource(R.string.github_updates_hint),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(12.dp)
@@ -241,7 +241,7 @@ internal fun TopContributorsCard(
                     shape = RoundedCornerShape(10.dp),
                     contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp)
                 ) {
-                    Text("Contribute", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.github_contribute), style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -403,7 +403,7 @@ private fun CommitRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                HintText("by ${commit.authorName}")
+                HintText(stringResource(R.string.github_commit_by, commit.authorName))
             }
             Spacer(Modifier.width(8.dp))
             Surface(

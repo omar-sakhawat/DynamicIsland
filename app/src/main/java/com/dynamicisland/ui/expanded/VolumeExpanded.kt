@@ -7,6 +7,10 @@
 
 package com.dynamicisland.ui.expanded
 
+import androidx.compose.ui.res.stringResource
+
+import com.dynamicisland.R
+
 import android.content.Context
 import android.content.res.Configuration
 import android.media.AudioManager
@@ -224,7 +228,7 @@ internal fun VolumeExpanded(
         ) {
             VolumeStepButton(
                 icon = Icons.Rounded.Remove,
-                description = "Volume down",
+                description = stringResource(R.string.volume_down_desc),
                 palette = palette
             ) {
                 val lowerBound = minLevel.coerceIn(0, currentMax)
@@ -265,7 +269,7 @@ internal fun VolumeExpanded(
 
             VolumeStepButton(
                 icon = Icons.Rounded.Add,
-                description = "Volume up",
+                description = stringResource(R.string.volume_up_desc),
                 palette = palette
             ) {
                 val target = (currentLevel + 1).coerceAtMost(currentMax)

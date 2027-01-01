@@ -224,7 +224,7 @@ private fun ShizukuNeededBlock(readiness: ShizukuReadiness) {
     )
     if (readiness == ShizukuReadiness.NoPermission) {
         OutlinedButton(onClick = { ShizukuManager.requestPermission() }, modifier = Modifier.fillMaxWidth()) {
-            Text("Grant Shizuku permission")
+            Text(stringResource(R.string.btn_grant_shizuku))
         }
     }
 }
@@ -245,7 +245,7 @@ private fun HideSwitchBlock(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = "Hide status bar",
+            text = stringResource(R.string.status_bar_hide_title),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.SemiBold
         )
@@ -262,7 +262,7 @@ private fun HideSwitchBlock(
     }
     if (settings.statusBarHidden && status == StatusBarReapplier.Status.Failed) {
         Text(
-            text = "The last attempt failed. It is retried on the next screen on and every 30 seconds.",
+            text = stringResource(R.string.status_bar_retry_note),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.error
         )
@@ -334,22 +334,22 @@ private fun WhatToHideBlock(
     scope: CoroutineScope
 ) {
     Text(
-        text = "What to hide",
+        text = stringResource(R.string.status_bar_what_to_hide),
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.SemiBold
     )
     StatusBarSwitchRow(
-        label = "Notification icons",
+        label = stringResource(R.string.status_bar_notification_icons),
         checked = settings.statusBarHideNotificationIcons,
         onChange = { value -> scope.launch { repository.setStatusBarHideNotificationIcons(value) } }
     )
     StatusBarSwitchRow(
-        label = "Clock",
+        label = stringResource(R.string.status_bar_clock),
         checked = settings.statusBarHideClock,
         onChange = { value -> scope.launch { repository.setStatusBarHideClock(value) } }
     )
     StatusBarSwitchRow(
-        label = "System icons",
+        label = stringResource(R.string.status_bar_system_icons),
         checked = settings.statusBarHideAllSystemIcons,
         infoDescription = stringResource(R.string.status_bar_all_system_icons_note),
         onChange = { value ->
@@ -384,7 +384,7 @@ private fun WhatToHideBlock(
     }
     if (settings.statusBarHidden && settings.statusBarPlan().isEmpty) {
         Text(
-            text = "Nothing is selected, so the status bar is left as it is.",
+            text = stringResource(R.string.status_bar_nothing_selected),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.error
         )

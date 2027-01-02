@@ -50,7 +50,7 @@ class SmartIslandSettingsTest {
         assertEquals(0xFFF59E0BL, settings.timerColor)
         assertEquals(0xFF06B6D4L, settings.stopwatchColor)
         assertEquals(true, settings.enableAppShortcuts)
-        assertEquals(false, settings.allowNetworkChecks)
+        assertEquals(true, settings.allowNetworkChecks)
         assertEquals(true, settings.showBluetoothBattery)
         assertEquals(true, settings.showMusicLyrics)
         assertEquals(true, settings.enableBatteryMode)

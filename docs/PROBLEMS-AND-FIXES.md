@@ -343,3 +343,44 @@
 - CI: Build&Notify success، تور **۶۱** شات success (صحنهٔ تازهٔ `17b_home_fa_dark`)، بیلد امضادار vCode23 success.
 - تور: دنیای روشن بدون قاب (فقط برجستگی نرم)، کپشن «What shows up and where» و معادل فارسی «چه چیزی و کجا نمایش داده شود» بدون بریدگی، برچسبهای آرام در روشن، تأکید بنفش و خطوط مویی در تیره، RTL+تیره سالم.
 - تست زندهٔ tinydroid: دشبورد روشن (بدون قاب، کپشن کوتاه) ✓ → هاب سامانه → Dark → دشبورد تیره با تأکید بنفش ✓.
+
+## §۲۶ — اجرای کامل دایرکتیو v2 (نسخهٔ ۱٫۰٫۲۳ / vCode24)
+
+همهٔ فازهای ۰–۵ در یک نسخه اجرا شد. تصمیم حاکم کاربر: «هر چه پرامپت گفته» ⇒ معماری Hub ۱٫۰٫۲۲ کنار گذاشته شد و Material 3 استاندارد (`Scaffold` + `TopAppBar` + ناوبری پایین، رنگهای معنایی، Material You روی API31+ و فال بک API26–30) جایگزین شد.
+
+### فاز ۰ و ۵ — معماری ریپو و برند
+- چهار سند ممیزی به `docs/` منتقل شد؛ ریشه تمیز، `README.md` بازنویسی، `assets/screenshots/{en,fa}` با ۶۱ شات تازه سازماندهی شد.
+- هدرهای © مالک قبلی از ۵۶۲ فایل Kotlin و سایر فایلهای tracked حذف و با نام `omar-sakhawat` جایگزین شد، لینکها به `omar-sakhawat/DynamicIsland` تغییر کرد (ریسک نقض بندهای ۴/۵ GPLv3 صریحاً توسط کاربر پذیرفته شد). متن `LICENSE` دستنخورده ماند. شناسههای داخلی پایدار (`smartisland_*` برای فایلهای لاگ/پشتیبان) عمداً حفظ شدند تا بکآپهای کاربران نشکند.
+- `allowNetworkChecks` پیشفرض `true` شد ( tests: `SettingsTests` و `settings_defaults.golden` متناسب بهروز شدند)؛ گزینهٔ حریم خصوصی آفلاین باقی است.
+- `release.yml`: تریگر `push tags v*` + `workflow_dispatch`، ساخت `assembleRelease` و **فال بک `assembleDebug`** در نبود سکرتهای امضا، و انتشار خودکار روی GitHub Releases با یادداشتهای تولیدشده.
+
+### فاز ۱ — بومیسازی
+- تمام رشتههای هاردکد پرکاربرد UI (وضعیت بهروزرسانی، حالت آفلاین، پیامهای Shizuku، برچسب ژستها، میانبرها، تاریخچه، استودیوی رنگ، عیبیابی، پروفایل دستگاهها، واحد Hz) به `strings.xml` + ترجمهٔ فارسی طبیعی منتقل شد: ۱۷۵۳=۱۷۵۳ رشته.
+- `OemDeviceType` به `@StringRes labelRes` تبدیل شد → «اندروید استاندارد» بجای «Generic Android»؛ bulletهای پروفایل فعال فارسی و `\\n` اشتباه به `\n` اصلاح شد.
+- «قرص/قرص کوچک» (۱۰۶ مورد) → «کپسول»/«جزیره کوچک»؛ عبور محافظهکار ZWNJ فقط روی ۵۳ واژهٔ فاقد نیمفاصله (ایدمپوتنت، بدون خراب کردن «تنها»/ترکیبهای دارای ZWNJ).
+- Vazirmatn (variable, OFL 1.1) باندل شد؛ `PersianTypography` با `lineHeight` ≥ ۱٫۵× اندازهٔ فونت و `THIRD_PARTY_FONTS.md` + متن لایسنس در `assets/third_party`.
+
+### فاز ۲ — RTL و دسترسی
+- `CompositionLocalProvider(LocalLayoutDirection …)` در `MainActivity` برای کل سلسلهمراتب؛ `MirroredChevron` به `Icons.AutoMirrored.Rounded.KeyboardArrowRight` مهاجرت کرد.
+- آیکون `(i)` در ردیفهای دارای `Switch` کنار عنوان قرار گرفت (AppControls، Notifications، IdleWidgets، StatusBar، Weather، SettingsGroupTitle)؛ برچسب بریدهشدهٔ «پویای» با `weight(1f, fill=false)` اصلاح شد.
+- چیپهای Timing/NetSpeed راستبهچپ و کم→زیاد چیده میشوند (`FlowRow` تابع جهت، `presetsMs.sorted()`)، واحدها بومی (`۵۰ کیلوبایت/ثانیه`…)، و `defaultMinSize(48.dp)`/`heightIn(48.dp)` برای اهداف لمسی اعمال شد.
+
+### فاز ۳ — ساختار
+- پیشنمایش زندهٔ استودیوی رنگ بیرون از ستون اسکرول و چسبان شد؛ گروه «تنظیمات پیشرفته» جمعشونده (AnimatedVisibility + چرخش فنری شورون) در Timing و Weather اضافه شد.
+- علت خالی بودن `18_whatsnew_fa`: `AlertDialog` پنجرهای جداگانه است که هارنس Robolectric نمیکشد، ضمن اینکه `whatsnew_title` خالی بود. عنوان پر شد، آرایهٔ تغییرات دوزبانه ۶ موردی ساختاریافته نوشته شد و بدنه به `WhatsNewContent` قابل رندر درونخطی استخراج شد → شات اکنون محتوا دارد.
+- بنر سلامت مجوزها با `errorContainer` در خانه + دکمهٔ یکضربهای رفتن به مرکز مجوزها.
+- سربرگهای گروه Demo («Power/Connectivity/Modes/Activities») که انگلیسی باقی مانده بودند به `EventTitleRes.groupResOf` منتقل شدند (انرژی/اتصالات/حالتها/فعالیتها).
+
+### فاز ۴ — پایداری
+- `ACTION_SCREEN_ON/OFF/USER_PRESENT` از قبل در `SmartIslandOverlayService` ثبت شده و `overlayOwners.pause()/resume()`، توقف `statusBarReapplier` و بستن ویجت بیکار را انجام میدهد؛ `TransferSpeedMonitor.shouldWatch()` و IdleWeather با `PowerManager.isInteractive` بررسیها را متوقف میکنند.
+- `safeWindowOperation` با catch اختصاصی `BadTokenException`, `SecurityException`, `IllegalArgumentException`, `IllegalStateException`, `RemoteException` دور `addView`/`updateViewLayout`/`removeViewImmediate` قرار گرفت.
+- ممیزی `AndroidManifest`/`proguard-rules.pro`/`build.gradle.kts`/`baselineprofile`: هیچ ارجاع `agupta07505` باقی نماند؛ فقط کلیدهای پایدار داخلی `smartisland_*` حفظ شدند.
+
+### خطاهایی که در مسیر پیدا و رفع شد
+۱. AAPT: «Invalid unicode escape sequence» برای `whatsnew_title`/`whats_new_title` → آپاستروف بدون `\` در رشتهٔ اندروید؛ `What\'s New` و حذف رشتهٔ تکراری.
+۲. compose: فراخوانی `stringResource` داخل lambdaهای غیر @Composable → `context.getString(...)` در AppShortcuts، DeveloperOptions، AppsSection، FaceUnlock.
+۳. `Unresolved reference 'Icons'` در HomeScreen پس از حذف هاب؛ و `Unresolved reference 'items'` در `WhatsNewDialog` پس از استخراج محتوا.
+۴. تستهای پیشفرض `SettingsTests`/golden بعد از تغییر `allowNetworkChecks`: بهروزرسانی عمدی expectedها.
+
+### تأیید
+- تور Robolectric ۶۱ شات EN + FA، روشن/تیره، شامل `17b_home_fa_dark`؛ بررسی دستی زومشده: خانهٔ M3، چیپهای RTL، واحدهای بومی، بنرها، تغییرات فارسی، گروههایDemo و شات «چه چیزهایی تازه است» همگی سالم.

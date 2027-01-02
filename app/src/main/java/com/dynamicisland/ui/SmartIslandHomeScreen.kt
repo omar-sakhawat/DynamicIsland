@@ -534,13 +534,6 @@ private fun StudioMainTab(
     }
 
     Box(Modifier.springEntrance(3)) {
-        LayoutModeTabs(
-            selected = editing.mode,
-            foldableMode = editing.foldableMode,
-            onSelected = onLayoutModeChange
-        )
-    }
-    Box(Modifier.springEntrance(4)) {
         EventTogglesSection(
             settings = editing.settings,
             repository = editing.repository,

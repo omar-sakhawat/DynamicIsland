@@ -347,6 +347,26 @@ class IslandVisualTour {
         notif = notification(title = "کد تأیید", text = "بانک ملت: کد شما ۵۹۲۴۱۳", mode = IslandMode.Notification),
         mode = IslandMode.Notification
     )
+
+    /** 1.0.16: every settings screen in English, one capture each. */
+    @Test
+    fun allScreens() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = tourRepository(context)
+        val settings = SmartIslandSettings()
+        tourScreenScenes(settings, repository).forEachIndexed { index, (name, content) ->
+            rule.setContent {
+                hostView = LocalView.current
+                SmartIslandTheme(darkTheme = false, themeMode = "light") {
+                    Surface(Modifier.fillMaxSize()) {
+                        Box(Modifier.fillMaxSize().padding(top = 24.dp)) { content() }
+                    }
+                }
+            }
+            rule.waitForIdle()
+            snap("${19 + index}_${name}_light")
+        }
+    }
 }
 
 /** The same tour in Persian and RTL: strings, digits and mirrored layouts. */
@@ -423,5 +443,25 @@ class IslandVisualTourFa {
         }
         rule.waitForIdle()
         snap("18_whatsnew_fa")
+    }
+
+    /** 1.0.16: the same tour in Persian — every settings screen under fa qualifiers. */
+    @Test
+    fun allScreensFa() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = tourRepository(context)
+        val settings = SmartIslandSettings()
+        tourScreenScenes(settings, repository).forEachIndexed { index, (name, content) ->
+            rule.setContent {
+                hostView = LocalView.current
+                SmartIslandTheme(darkTheme = false, themeMode = "light") {
+                    Surface(Modifier.fillMaxSize()) {
+                        Box(Modifier.fillMaxSize().padding(top = 24.dp)) { content() }
+                    }
+                }
+            }
+            rule.waitForIdle()
+            snap("${19 + index}_${name}_fa")
+        }
     }
 }

@@ -203,9 +203,12 @@ fun CustomizationsSection(
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        SectionHeaderLabel(text = stringResource(R.string.color_group_presets))
         MoodsCard(settings = settings, repository = repository, scope = scope)
         IosOneUiStyleCard(settings = settings, repository = repository)
+        SectionHeaderLabel(text = stringResource(R.string.color_group_pill))
         PillLookCard(settings, repository, scope, localOpacity, openColorPicker)
+        SectionHeaderLabel(text = stringResource(R.string.color_group_expanded))
         ExpandedStyleCard(
             settings = settings,
             repository = repository,
@@ -217,6 +220,7 @@ fun CustomizationsSection(
             onPickColor = openColorPicker
         )
         PillIconSizeCard(settings = settings, repository = repository, scope = scope)
+        SectionHeaderLabel(text = stringResource(R.string.color_group_events))
         ColorStudioCard(
             featureConfigs = featureConfigs,
             scope = scope,

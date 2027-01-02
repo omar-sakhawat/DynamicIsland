@@ -11,6 +11,10 @@
     <string name="island_preview_hint">Tap the pill to cycle sample states</string>
     <string name="moods_title">Moods</string>
     <string name="moods_desc">One tap applies a full island palette</string>
+    <string name="color_group_presets">Preset looks</string>
+    <string name="color_group_pill">Pill</string>
+    <string name="color_group_expanded">Expanded island</string>
+    <string name="color_group_events">Event colors</string>
     <string name="app_subtitle">A floating island for notifications and live updates.</string>
     <string name="app_description">A floating overlay that shows notifications with interactive controls and animations.</string>
     <string name="info_button_content_description">More information about %1$s</string>
@@ -1632,10 +1636,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Live island preview on Home: tap the miniature pill to cycle music, charging, timer and call samples in your real colors</item>
-        <item>Moods in Colors &amp; Opacity: one tap applies a full palette \u2014 iOS Orange, Midnight, Ocean, Rose, Forest</item>
-        <item>Benchmarked against dynamicSpot 3.x: swipe-through cards, replies and pinned shortcuts were already here \u2014 the preview and moods close the app-side gap</item>
-        <item>Persian polish continues: units fixed, full fa \u2194 en audit, 1,674 = 1,674 strings</item>
+        <item>Colors &amp; Opacity reorganized into four labeled groups: Preset looks, Pill, Expanded island, Event colors</item>
+        <item>Home decluttered: the layout switcher now lives only in its Layout tab</item>
+        <item>New CI visual tour: every settings screen is now captured in both English and Persian</item>
+        <item>Full functional pass in the sandbox: navigation, toggles and demo cards exercised in both languages</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

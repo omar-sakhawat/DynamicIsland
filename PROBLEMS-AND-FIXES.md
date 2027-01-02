@@ -238,3 +238,11 @@
 ۲. **Moods** — کارت جدید در بالای Color Studio: ۵ پالت یک‌لمسی (iOS Orange/Midnight/Ocean/Rose/Forest) که accent+music+call+battery+dot را با هم ست می‌کنند؛ حلقهٔ انتخاب با border ضخیم.
 ۳. کشف در بنچمارک: swipe-through کارت‌ها (ادعای اصلی dSpot 3.0) در این اپ از قبل با HorizontalPager هست؛ پاسخ از جزیره، میان‌برهای پین‌شده و قفل‌صفحه هم موجودند — چندشان در dSpot پولی‌اند.
 ۴. رشته‌های جدید ۴+۴ (island_preview_title/hint، moods_title/desc) — ۱۶۷۴=۱۶۷۴ متوازن.
+
+## §۲۰ — مرتب‌سازی صفحه‌ها + تور دوزبانهٔ کامل (۱.۰.۱۶)
+
+۱. **تحقیق** (developer.android.com/settings + material.io/patterns/settings): تنظیمات باید گروه‌بندی‌شده با عنوان گروه، زیرصفحه برای لیست‌های +۱۵ آیتم، و قابل جست‌وجو باشد. اپ از قبل ۴ گروه در Settings و گروه‌بندی در Demo/EventToggles داشت؛ شلوغی اصلی در ColorStudio (۷ کارت پشت‌سرهم بدون گروه) و تکرار LayoutModeTabs در Home بود.
+۲. ColorStudio → چهار زیرعنوان: Preset looks / Pill / Expanded island / Event colors (+۴ رشته ×۲ زبان).
+۳. Home: کلید LayoutModeTabs حذف شد (در تب Layout موجود است) — Home = پاور + پیش‌نمایش + راهنما + کلیدهای رویداد.
+۴. تور بصری CI گسترش یافت: `IslandTourScenes.kt` با ۲۱ صحنهٔ صفحهٔ تنظیمات؛ کلاس EN همه را با پسوند _light و کلاس FA با _fa می‌گیرد → پوشش دوزبانهٔ کامل هر صفحه.
+۵. محدودیت: PermissionsDetail در DetailScreenHost خصوصی است — در تور نیست؛ تست زندهٔ tinydroid آن را پوشش می‌دهد.

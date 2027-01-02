@@ -60,6 +60,7 @@ import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.util.quietly
+import com.dynamicisland.util.BiDiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -313,12 +314,14 @@ private fun BackupOverviewCard(settings: SmartIslandSettings) {
                 modifier = Modifier.size(16.dp)
             )
             Text(
-                text = stringResource(
-                    R.string.backup_status_details,
-                    settings.width.toInt(),
-                    (settings.opacity * 100).toInt(),
-                    settings.shadowElevation.toInt(),
-                    settings.shortcutPackages.size
+                text = BiDiText.format(
+                    stringResource(
+                        R.string.backup_status_details,
+                        settings.width.toInt(),
+                        (settings.opacity * 100).toInt(),
+                        settings.shadowElevation.toInt(),
+                        settings.shortcutPackages.size
+                    )
                 ),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,

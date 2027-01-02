@@ -17,6 +17,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.isSystemInDarkTheme
 
+/** Shared section-header tint (#60A5FA dark / #2563EB light). */
+@Composable
+fun primarySectionColor(): Color = if (isSystemInDarkTheme()) Color(0xFF60A5FA) else Color(0xFF2563EB)
+
 /** 1.0.24: primary-tinted section header for flat grouped lists (#60A5FA dark / #2563EB light). */
 @Composable
 fun GroupHeader(title: String, modifier: Modifier = Modifier) {
@@ -24,7 +28,7 @@ fun GroupHeader(title: String, modifier: Modifier = Modifier) {
         text = title,
         style = MaterialTheme.typography.titleSmall,
         fontWeight = FontWeight.Bold,
-        color = if (isSystemInDarkTheme()) Color(0xFF60A5FA) else Color(0xFF2563EB),
+        color = primarySectionColor(),
         modifier = modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 2.dp)
     )
 }

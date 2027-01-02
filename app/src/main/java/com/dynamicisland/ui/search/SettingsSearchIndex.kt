@@ -101,6 +101,7 @@ internal fun buildSettingsSearchIndex(
     index.addLayoutEntries()
     index.addThemeEntry()
     index.addNotificationRuleEntries()
+    index.addNotificationsTabEntry()
     index.addIdleWidgetEntries()
     index.addAppsEntries()
     index.addTimingEntries()
@@ -210,6 +211,15 @@ private fun SearchIndexBuilder.addLayoutEntries() {
         "layout.landscape", str(R.string.tab_position), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, "",
         listOf("landscape", "camera", "circle", "corner bar", "inset", "rotate", "rotation", "horizontal", "width", "height", "size", "cutout with content")
+    )
+}
+
+/** 1.0.24: the Notifications root tab is a standard search destination. */
+private fun SearchIndexBuilder.addNotificationsTabEntry() {
+    add(
+        "notifications.tab", str(R.string.tab_notifications), SearchTarget.Tab(StudioTab.Notifications),
+        str(R.string.tab_notifications), Icons.Rounded.Notifications, str(R.string.section_notification_rules),
+        listOf("notifications", "rules", "per app", "history", "اعلان", "قوانین", "تاریخچه")
     )
 }
 

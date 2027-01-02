@@ -56,7 +56,8 @@ import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsDescription
 import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.components.AppSwitchRow
-import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 import com.dynamicisland.ui.components.AdvancedSettingsGroup
 import com.dynamicisland.ui.components.MultiSelectChipGrid
 import com.dynamicisland.ui.components.SegmentedOptionBar
@@ -527,16 +528,12 @@ private fun ChoiceTitle(title: String, infoDescription: String?) {
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            modifier = Modifier.weight(1f, fill = false),
+        TitleWithInfo(
+            title = title,
+            infoDescription = infoDescription,
+            modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.onSurface
+            color = primarySectionColor()
         )
-        if (!infoDescription.isNullOrBlank()) {
-            InfoDescriptionButton(title = title, description = infoDescription)
-        }
-        Spacer(Modifier.weight(1f))
     }
 }

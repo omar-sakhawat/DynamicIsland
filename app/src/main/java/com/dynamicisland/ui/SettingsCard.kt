@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.ui.components.InfoDescriptionButton
 import com.dynamicisland.ui.glass.Card
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 fun SettingsCard(
@@ -64,8 +65,8 @@ internal fun SettingsGroupTitle(text: String, description: String? = null) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            fontWeight = FontWeight.Medium
+            color = primarySectionColor(),
+            fontWeight = FontWeight.Bold
         )
     } else {
         Row(
@@ -75,8 +76,8 @@ internal fun SettingsGroupTitle(text: String, description: String? = null) {
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Medium,
+                color = primarySectionColor(),
+                fontWeight = FontWeight.Bold,
                 modifier = Modifier.weight(1f, fill = false)
             )
             InfoDescriptionButton(title = text, description = description)

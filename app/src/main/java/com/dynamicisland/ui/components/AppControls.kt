@@ -74,8 +74,9 @@ import kotlinx.coroutines.withContext
 internal fun TonalIconBadge(
     icon: ImageVector,
     modifier: Modifier = Modifier,
-    tint: Color = MaterialTheme.colorScheme.primary,
-    containerColor: Color = tint.copy(alpha = 0.14f),
+    // 1.0.19: grey by default so coloured icons mean something (state, not decoration)
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     size: Dp = 38.dp,
     iconSize: Dp = 20.dp,
     shape: Shape = RoundedCornerShape(11.dp)
@@ -243,7 +244,7 @@ internal fun AppSwitchRow(
     subtitle: String? = null,
     infoDescription: String? = subtitle,
     icon: ImageVector? = null,
-    iconTint: Color = MaterialTheme.colorScheme.primary,
+    iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     enabled: Boolean = true,
     searchKey: String? = null,
     contentPadding: PaddingValues = PaddingValues(vertical = 6.dp)

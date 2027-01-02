@@ -7,7 +7,6 @@
 
 package com.dynamicisland.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -37,7 +36,9 @@ fun SettingsCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(cornerRadius),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        border = BorderStroke(0.5.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        // 1.0.19: a hairline around every card turned the page into a grid of boxes.
+        // Tonal elevation alone separates groups; the glass theme draws its own edge.
+        border = null,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         content = content
     )
@@ -65,8 +66,8 @@ internal fun SettingsGroupTitle(text: String, description: String? = null) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.primary,
-            fontWeight = FontWeight.SemiBold
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontWeight = FontWeight.Medium
         )
     } else {
         Row(
@@ -76,8 +77,8 @@ internal fun SettingsGroupTitle(text: String, description: String? = null) {
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
-                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f)
             )
             InfoDescriptionButton(title = text, description = description)

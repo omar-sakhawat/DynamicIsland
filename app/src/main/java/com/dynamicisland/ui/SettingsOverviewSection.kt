@@ -9,7 +9,9 @@ package com.dynamicisland.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
@@ -41,6 +43,7 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.ui.components.ClickableRowItem
 import com.dynamicisland.ui.components.CollapsibleCard
+import com.dynamicisland.ui.AppDesignTokens
 import com.dynamicisland.ui.components.SectionHeaderLabel
 import com.dynamicisland.ui.search.SettingsSearchEntry
 import com.dynamicisland.ui.search.SettingsSearchField
@@ -74,7 +77,7 @@ internal fun SettingsOverviewSection(
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
+        verticalArrangement = Arrangement.spacedBy(AppDesignTokens.SectionSpacing)
     ) {
         SettingsSearchField(
             query = searchQuery,
@@ -161,7 +164,7 @@ private fun AppearanceGroup(
             label = stringResource(R.string.card_color_studio_title),
             infoDescription = stringResource(R.string.card_color_studio_desc),
             icon = Icons.Rounded.Palette,
-            iconTint = MaterialTheme.colorScheme.secondary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = stringResource(R.string.card_color_studio_status, (settings.opacity * 100).toInt()),
             onClick = { onNavigateTo(FeatureDetailSection.ColorStudio) }
         )
@@ -194,7 +197,7 @@ private fun NotificationsAndAppsGroup(
             label = stringResource(R.string.card_notifications_privacy_title),
             infoDescription = stringResource(R.string.card_notifications_privacy_desc),
             icon = Icons.Rounded.Notifications,
-            iconTint = MaterialTheme.colorScheme.primary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = if (settings.showOnLockScreen) stringResource(R.string.card_notifications_privacy_status_lock) else null,
             onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
         )
@@ -205,7 +208,7 @@ private fun NotificationsAndAppsGroup(
             label = stringResource(R.string.card_apps_title),
             infoDescription = stringResource(R.string.card_apps_subtitle),
             icon = Icons.Rounded.Apps,
-            iconTint = MaterialTheme.colorScheme.secondary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.Apps) }
         )
 
@@ -215,7 +218,7 @@ private fun NotificationsAndAppsGroup(
             label = stringResource(R.string.card_notification_history_title),
             infoDescription = stringResource(R.string.card_notification_history_desc),
             icon = Icons.Rounded.History,
-            iconTint = MaterialTheme.colorScheme.tertiary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = if (settings.enableNotificationHistory) stringResource(R.string.card_notification_history_status_active) else null,
             onClick = { onNavigateTo(FeatureDetailSection.NotificationHistory) }
         )
@@ -232,7 +235,7 @@ private fun BehaviorGroup(
             label = stringResource(R.string.card_timing_title),
             infoDescription = stringResource(R.string.card_timing_subtitle),
             icon = Icons.Rounded.Timer,
-            iconTint = MaterialTheme.colorScheme.secondary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.Timing) }
         )
 
@@ -242,7 +245,7 @@ private fun BehaviorGroup(
             label = stringResource(R.string.card_gestures_guide_title),
             infoDescription = stringResource(R.string.card_gestures_guide_desc),
             icon = Icons.Rounded.Gesture,
-            iconTint = MaterialTheme.colorScheme.primary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
         )
 
@@ -252,7 +255,7 @@ private fun BehaviorGroup(
             label = stringResource(R.string.idle_widgets_title),
             infoDescription = stringResource(R.string.card_idle_widgets_subtitle),
             icon = Icons.Rounded.Widgets,
-            iconTint = MaterialTheme.colorScheme.tertiary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = if (settings.idleWidgetsEnabled) stringResource(R.string.status_active) else null,
             onClick = { onNavigateTo(FeatureDetailSection.IdleWidgets) }
         )
@@ -263,7 +266,7 @@ private fun BehaviorGroup(
             label = stringResource(R.string.card_app_shortcuts_title),
             infoDescription = stringResource(R.string.card_app_shortcuts_desc),
             icon = Icons.Rounded.Tune,
-            iconTint = MaterialTheme.colorScheme.primary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = if (settings.enableAppShortcuts) {
                 stringResource(R.string.card_app_shortcuts_status, settings.shortcutPackages.size)
             } else null,
@@ -322,7 +325,7 @@ private fun SystemGroup(
             label = stringResource(R.string.card_status_bar_title),
             infoDescription = stringResource(R.string.card_status_bar_subtitle),
             icon = Icons.Rounded.VisibilityOff,
-            iconTint = MaterialTheme.colorScheme.secondary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             value = if (settings.statusBarHidden) {
                 statusBarStateLabel(
                     hidden = true,
@@ -340,7 +343,7 @@ private fun SystemGroup(
             label = stringResource(R.string.card_backup_restore_title),
             infoDescription = stringResource(R.string.backup_overview_desc),
             icon = Icons.Rounded.SettingsBackupRestore,
-            iconTint = MaterialTheme.colorScheme.primary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.BackupRestore) }
         )
 
@@ -350,7 +353,7 @@ private fun SystemGroup(
             label = stringResource(R.string.card_updates_downloads_title),
             infoDescription = stringResource(R.string.card_updates_downloads_desc),
             icon = Icons.Rounded.Download,
-            iconTint = MaterialTheme.colorScheme.tertiary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.UpdatesAndDownloads) }
         )
 
@@ -370,7 +373,7 @@ private fun SystemGroup(
             label = stringResource(R.string.card_support_requests_title),
             infoDescription = stringResource(R.string.card_support_requests_desc),
             icon = Icons.Rounded.People,
-            iconTint = MaterialTheme.colorScheme.secondary,
+            iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
             onClick = { onNavigateTo(FeatureDetailSection.SupportCommunity) }
         )
 
@@ -404,11 +407,10 @@ private fun SettingsCategoryGroup(
 
 @Composable
 private fun GroupRowDivider() {
-    HorizontalDivider(
-        modifier = Modifier.padding(horizontal = 16.dp),
-        thickness = 0.5.dp,
-        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
-    )
+    // 1.0.19: M3 settings use dividers BETWEEN groups, not between every single row.
+    // Twelve hairlines per page were the main source of the "busy" look; rows are
+    // already separated by their own 60dp touch targets.
+    Spacer(modifier = Modifier.height(2.dp))
 }
 
 private data class QuadPerm(

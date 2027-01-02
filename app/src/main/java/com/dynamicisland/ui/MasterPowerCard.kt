@@ -30,6 +30,7 @@ import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.WarningAmber
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import com.dynamicisland.ui.components.MirroredChevron
 import androidx.compose.material3.LocalContentColor
 import com.dynamicisland.R
+import com.dynamicisland.ui.AppDesignTokens
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.ui.components.TonalIconBadge
 import com.dynamicisland.ui.glass.Card
@@ -79,7 +81,7 @@ internal fun MasterPowerCard(
         modifier = Modifier
             .fillMaxWidth()
             .animateContentSize(),
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp, bottomEnd = 8.dp, bottomStart = 28.dp),
+        shape = RoundedCornerShape(AppDesignTokens.CardCornerRadius),
         colors = CardDefaults.cardColors(containerColor = containerColor),
         border = BorderStroke(1.dp, borderColor),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
@@ -87,8 +89,8 @@ internal fun MasterPowerCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -137,61 +139,52 @@ internal fun MasterPowerCard(
                 )
             }
 
+            // 1.0.19: one flat card, one clear action. The old nested tinted panel
+            // wrapped chips + a button inside a surface inside a card — three visual levels
+            // for what is really a single "finish setup" action.
             if (!canEnable || !batteryIgnored) {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = semantic.warningContainer.copy(alpha = if (isGlass) 0.55f else 0.65f)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            SetupChip(
-                                label = stringResource(R.string.setup_chip_accessibility),
-                                granted = overlayGranted,
-                                onClick = onSetupPermissionsClick
-                            )
-                            SetupChip(
-                                label = stringResource(R.string.setup_chip_notifications),
-                                granted = notificationGranted,
-                                onClick = onSetupPermissionsClick
-                            )
-                            if (!batteryIgnored) {
-                                SetupChip(
-                                    label = stringResource(R.string.setup_chip_battery),
-                                    granted = false,
-                                    onClick = onSetupPermissionsClick
-                                )
-                            }
-                        }
-
-                        if (!canEnable) {
-                            FilledTonalButton(
-                                onClick = onSetupPermissionsClick,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(18.dp),
-                                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.btn_grant_required_permissions),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.SemiBold
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                MirroredChevron(
-                                    tint = LocalContentColor.current,
-                                    size = 18.dp
-                                )
-                            }
-                        }
+                    SetupChip(
+                        label = stringResource(R.string.setup_chip_accessibility),
+                        granted = overlayGranted,
+                        onClick = onSetupPermissionsClick
+                    )
+                    SetupChip(
+                        label = stringResource(R.string.setup_chip_notifications),
+                        granted = notificationGranted,
+                        onClick = onSetupPermissionsClick
+                    )
+                    if (!batteryIgnored) {
+                        SetupChip(
+                            label = stringResource(R.string.setup_chip_battery),
+                            granted = false,
+                            onClick = onSetupPermissionsClick
+                        )
                     }
+                }
+            }
+            if (!canEnable) {
+                FilledTonalButton(
+                    onClick = onSetupPermissionsClick,
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 10.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.btn_grant_required_permissions),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    MirroredChevron(
+                        tint = LocalContentColor.current,
+                        size = 18.dp
+                    )
                 }
             }
         }

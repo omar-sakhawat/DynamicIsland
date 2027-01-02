@@ -1638,10 +1638,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>UI audit applied: no screen shows the island preview twice — the sticky mini bar now appears only where the full preview card is absent</item>
-        <item>Group titles are quiet neutral labels instead of bold blue, so section content leads the eye</item>
-        <item>Settings row labels wrap naturally again instead of cutting mid-word</item>
-        <item>Empty app filters (Customized 0, Muted 0, ...) hide themselves until they have content</item>
+        <item>Calm UI: one accent colour instead of three — icon badges are neutral, so colour now means state</item>
+        <item>Card outlines and per-row hairlines removed; groups are separated by space, not boxes</item>
+        <item>The power card is now one flat card with one clear action instead of a panel inside a panel</item>
+        <item>Consistent corner language, larger 60dp touch rows, 16sp body text, and a compact header on every tab</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

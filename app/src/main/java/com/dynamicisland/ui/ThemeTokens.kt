@@ -21,13 +21,14 @@ import androidx.compose.ui.unit.sp
 
 internal object AppDesignTokens {
     // 1.0.9: M3 Expressive — larger, softer corners and airier grouping
-    val CardCornerRadius = 24.dp
-    val InnerCornerRadius = 16.dp
-    val PillCornerRadius = 16.dp
-    val SearchCornerRadius = 32.dp
-    val CardPadding = 18.dp
-    val GroupSpacing = 14.dp
-    val SectionSpacing = 18.dp
+    // 1.0.19 "Calm UI": one corner language, more air BETWEEN groups, less noise INSIDE them
+    val CardCornerRadius = 20.dp
+    val InnerCornerRadius = 14.dp
+    val PillCornerRadius = 14.dp
+    val SearchCornerRadius = 28.dp
+    val CardPadding = 16.dp
+    val GroupSpacing = 12.dp
+    val SectionSpacing = 20.dp
 }
 
 internal val SmartIslandTypography = Typography(
@@ -62,8 +63,8 @@ internal val SmartIslandTypography = Typography(
         letterSpacing = 0.1.sp
     ),
     bodyLarge = TextStyle(
-        fontSize = 15.sp,
-        lineHeight = 22.sp,
+        fontSize = 16.sp,
+        lineHeight = 24.sp,
         fontWeight = FontWeight.Normal,
         letterSpacing = 0.1.sp
     ),
@@ -74,7 +75,7 @@ internal val SmartIslandTypography = Typography(
         letterSpacing = 0.12.sp
     ),
     bodySmall = TextStyle(
-        fontSize = 12.5.sp,
+        fontSize = 13.sp,
         lineHeight = 18.sp,
         fontWeight = FontWeight.Normal,
         letterSpacing = 0.18.sp

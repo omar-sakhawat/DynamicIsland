@@ -452,7 +452,7 @@ private fun StudioPage(
                 top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 12.dp,
                 bottom = 32.dp
             ),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(AppDesignTokens.SectionSpacing)
     ) {
         // 1.0.10: each page enters as a springy cascade — header first, then the cards
         Box(Modifier.springEntrance(0)) {

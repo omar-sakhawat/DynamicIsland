@@ -39,16 +39,16 @@ fun ClickableRowItem(
     subtitle: String? = null,
     infoDescription: String? = subtitle,
     value: String? = null,
-    iconTint: Color = MaterialTheme.colorScheme.primary,
-    iconBg: Color = iconTint.copy(alpha = 0.14f),
-    valueContainerColor: Color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.7f),
-    valueTextColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
+    iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    iconBg: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    valueContainerColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest,
+    valueTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     onClick: () -> Unit
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 56.dp)
+            .heightIn(min = 60.dp)
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -104,7 +104,7 @@ fun ClickableRowItem(
             InfoDescriptionButton(title = label, description = infoDescription)
         }
         MirroredChevron(
-            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
             size = 20.dp
         )
     }

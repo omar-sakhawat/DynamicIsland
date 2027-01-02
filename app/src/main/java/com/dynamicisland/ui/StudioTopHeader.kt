@@ -85,7 +85,7 @@ internal fun StudioTopHeader(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = horizontalPad, vertical = 14.dp),
+            .padding(horizontal = horizontalPad, vertical = 10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -97,8 +97,8 @@ internal fun StudioTopHeader(
             // 1.0.10: expressive hero monogram — app icon on a primary to tertiary gradient
             Box(
                 modifier = Modifier
-                    .size(50.dp)
-                    .clip(RoundedCornerShape(18.dp))
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(14.dp))
                     .background(
                         Brush.linearGradient(
                             listOf(
@@ -114,8 +114,8 @@ internal fun StudioTopHeader(
                         bitmap = appIcon,
                         contentDescription = stringResource(R.string.cd_app_logo),
                         modifier = Modifier
-                            .size(38.dp)
-                            .clip(RoundedCornerShape(13.dp))
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(11.dp))
                     )
                 } else {
                     Text(
@@ -129,7 +129,7 @@ internal fun StudioTopHeader(
             Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(
                     text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

@@ -1648,7 +1648,7 @@
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
     <string name="theme_share_export">Export</string>
     <string name="theme_share_import">Import</string>
-    <string name="whatsnew_title">What's New</string>
+    <string name="whatsnew_title">What\'s New</string>
     <string name="whatsnew_ok">Got it</string>
     <string name="quiet_presets_label">Presets</string>
     <string name="quiet_preset_evening">22:00–07:00</string>
@@ -1785,7 +1785,7 @@
     <!-- v1.0.23: advanced groups and structured bilingual changelog -->
     <string name="advanced_group_title">Advanced settings</string>
     <string name="advanced_group_summary">Secondary parameters, shown only when you need them</string>
-    <string name="whats_new_title">What's New</string>
+    
     <string name="changelog_entry_rtl">Full Persian (RTL) support with Vazirmatn typography</string>
     <string name="changelog_entry_ui">Material 3 UI/UX upgrades: sticky preview, collapsible sections, 48dp touch targets</string>
     <string name="changelog_entry_crash">Crash fixes for overlay windows during rotation and lock-screen transitions</string>

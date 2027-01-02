@@ -297,7 +297,7 @@ private fun ShortcutsToggleCard(
                             if (enabled && !usageAccess) {
                                 context.safeStartActivity(
                                     Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                    stringResource(R.string.usage_access_error)
+                                    context.getString(R.string.usage_access_error)
                                 )
                             }
                             scope.launch { repository.setShowRecentApps(enabled) }
@@ -310,7 +310,7 @@ private fun ShortcutsToggleCard(
                         onClick = {
                             context.safeStartActivity(
                                 Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                stringResource(R.string.usage_access_error)
+                                context.getString(R.string.usage_access_error)
                             )
                         },
                         shape = RoundedCornerShape(10.dp),

@@ -121,7 +121,7 @@ fun DeveloperOptionsSection(
                 } else {
                     context.showToast(
                         context.getString(R.string.toast_logs_export_failed,
-                            result.exceptionOrNull()?.localizedMessage ?: stringResource(R.string.diag_unknown_error)),
+                            result.exceptionOrNull()?.localizedMessage ?: context.getString(R.string.diag_unknown_error)),
                         long = true
                     )
                 }

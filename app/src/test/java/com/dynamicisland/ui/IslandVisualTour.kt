@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Event
@@ -38,6 +40,8 @@ import com.dynamicisland.model.IslandMode
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.model.TransferKind
 import com.dynamicisland.ui.components.CollapsibleCard
+import com.dynamicisland.ui.hub.HubDashboard
+import com.dynamicisland.ui.hub.HubTopNavigation
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import org.junit.Rule
 import org.junit.Test
@@ -159,85 +163,43 @@ class IslandVisualTour {
         Column(Modifier.fillMaxWidth().padding(16.dp)) { content() }
     }
 
-    @Test
-    fun homeLight() {
+    /** 1.0.21: the tour renders the REAL hub dashboard in both worlds. */
+    private fun hubScene(dark: Boolean, enabled: Boolean) {
         rule.setContent {
             hostView = LocalView.current
-            SmartIslandTheme(darkTheme = false, themeMode = "light") {
+            SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
                 Surface(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
-                        appScene() {
-                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
-                            MasterPowerCard(
-                                enabled = true, canEnable = true,
-                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
-                                onCheckedChange = {}, onSetupPermissionsClick = {}
-                            )
-                            CollapsibleCard(
-                                title = "رویدادها",
-                                stateKey = "tour-events",
-                                summary = "۱۲ از ۲۴ فعال",
-                                icon = Icons.Rounded.Bolt,
-                                initiallyExpanded = true
-                            ) {
-                                Column(Modifier.fillMaxWidth()) {
-                                    listOf("موسیقی", "تماس‌ها", "اعلان‌ها").forEach { row ->
-                                        Box(
-                                            Modifier.fillMaxWidth().padding(vertical = 10.dp)
-                                        ) { androidx.compose.material3.Text(row) }
-                                    }
-                                }
-                            }
-                            CollapsibleCard(
-                                title = "ساعات سکوت",
-                                stateKey = "tour-quiet",
-                                summary = "۲۲:۰۰ تا ۰۷:۰۰",
-                                icon = Icons.Rounded.Event,
-                                initiallyExpanded = false
-                            ) {}
-                        }
-                        Column(Modifier.align(Alignment.BottomCenter)) {
-                            StudioBottomNavigationBar(
-                                selectedTab = StudioTab.Studio,
-                                showDemoSection = true,
-                                onTabSelected = {}
-                            )
-                        }
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp, start = 16.dp, end = 16.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        HubTopNavigation(selectedTab = StudioTab.Studio, onTabSelected = {})
+                        HubDashboard(
+                            settings = SmartIslandSettings.Default.copy(enabled = enabled),
+                            canEnable = true,
+                            onTogglePower = {},
+                            onNavigateTo = {},
+                            onOpenSettingsHub = {},
+                            onOpenPermissions = {}
+                        )
                     }
                 }
             }
         }
         rule.waitForIdle()
+    }
+
+    @Test
+    fun homeLight() {
+        hubScene(dark = false, enabled = true)
         snap("01_home_light")
     }
 
     @Test
     fun homeDark() {
-        rule.setContent {
-            hostView = LocalView.current
-            SmartIslandTheme(darkTheme = true, themeMode = "dark") {
-                Surface(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
-                        appScene() {
-                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
-                            MasterPowerCard(
-                                enabled = true, canEnable = true,
-                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
-                                onCheckedChange = {}, onSetupPermissionsClick = {}
-                            )
-                        }
-                        Column(Modifier.align(Alignment.BottomCenter)) {
-                            StudioBottomNavigationBar(
-                                selectedTab = StudioTab.Demo,
-                                showDemoSection = true,
-                                onTabSelected = {}
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        rule.waitForIdle()
+        hubScene(dark = true, enabled = true)
         snap("02_home_dark")
     }
 
@@ -411,31 +373,7 @@ class IslandVisualTourFa {
 
     @Test
     fun homeFa() {
-        rule.setContent {
-            hostView = LocalView.current
-            SmartIslandTheme(darkTheme = false, themeMode = "light") {
-                Surface(Modifier.fillMaxSize()) {
-                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
-                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                            StudioTopHeader(isIslandEnabled = true, canEnable = true, onHealthClick = {})
-                            MasterPowerCard(
-                                enabled = false, canEnable = true,
-                                overlayGranted = true, notificationGranted = true, batteryIgnored = false,
-                                onCheckedChange = {}, onSetupPermissionsClick = {}
-                            )
-                        }
-                        Column(Modifier.align(Alignment.BottomCenter)) {
-                            StudioBottomNavigationBar(
-                                selectedTab = StudioTab.Position,
-                                showDemoSection = true,
-                                onTabSelected = {}
-                            )
-                        }
-                    }
-                }
-            }
-        }
-        rule.waitForIdle()
+        hubScene(dark = false, enabled = false)
         snap("17_home_fa")
     }
 

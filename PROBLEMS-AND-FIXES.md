@@ -312,3 +312,6 @@
 - تیره (الهام ۰۵/۰۸): بوم #0A0A0C، پنل #111115، خط مویی #292930، گوشهٔ ۱۶dp، تأکیدی بنفش ملایم، فاصلهٔ حروف برچسبها.
 - `LocalHubPalette` رنگ/گوشه/فاصلهٔ حروف را به کامپوننتها میدهد؛ `SettingsCard` فقط در دنیای تیره خط مویی میکشد (روشن با ارتفاع تونال جدا میشود).
 - `HubDashboard`، `HubNavigation`، `HubDesign` فایلهای تازهاند؛ رشتهها ۱۶۹۴=۱۶۹۴ (۱۴ رشتهٔ تازه × ۲ زبان).
+
+### §۲۴٫۱ — هماهنگسازی تور با معماری هاب
+`IslandVisualTour.kt` سه صحنهٔ خانه (light/dark/fa) را همچنان با `StudioBottomNavigationBar` و `MasterPowerCard` قدیمی رندر میکرد → اسکرینشاتها رابط واقعی را نشان نمیدادند. هارنس به `hubScene()` منتقل شد: همان `HubTopNavigation` + `HubDashboard` واقعی، با `SmartIslandTheme(light/dark)`؛ ۲۰ تست و نام فایلها حفظ شدند. (فریمهای overlay خالی، محدودیت شناختهشدهٔ draw-pass Robolectric است.)

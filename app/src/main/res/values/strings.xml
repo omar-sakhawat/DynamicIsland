@@ -1184,7 +1184,7 @@
     <string name="faceid_style_expanded">Expanded</string>
     <string name="faceid_style_mix">Mix</string>
     <string name="faceid_style_cutout">Cutout</string>
-    <string name="face_unlock_title">Face ID unlock</string>
+    <string name="face_unlock_title">Face unlock (Face ID)</string>
     <string name="face_unlock_desc">What plays the tick after the scan. \"Face unlock only\" reads the system log through Shizuku and needs the phone\'s face-unlock success line plus the unlock itself. Without Shizuku only \"Any unlock\" works.</string>
     <string name="face_unlock_last">Last unlock seen in the log: %1$s, %2$s</string>
     <string name="face_unlock_last_none">Last unlock seen in the log: none yet (needs Shizuku and the Face ID event on).</string>
@@ -1742,7 +1742,7 @@
     <string name="shizuku_not_running_tip">Shizuku is installed but not running. Start it to use this feature.</string>
     <string name="shizuku_no_permission_tip">Shizuku is running but has not been given permission to Dynamic Island.</string>
     <string name="gesture_hold_swipe_up">Hold &amp; Swipe Up</string>
-    <string name="shortcuts_select_add">Select / Add Pinned Apps +</string>
+    <string name="shortcuts_select_add">Select / Add Pinned Apps</string>
     <string name="shortcuts_manage">Manage Pinned Apps</string>
     <string name="oem_device_auto">Auto-Detect (Current Device)</string>
     <string name="oem_device_samsung">Samsung Galaxy (One UI)</string>
@@ -1775,7 +1775,7 @@
     <string name="download_manager">Download Manager</string>
     <string name="backup_unknown">Unknown</string>
     <string name="fold_capture_header">Dynamic Island face unlock capture</string>
-    <string name="face_id_unlock">Face ID unlock</string>
+    <string name="face_id_unlock">Face unlock (Face ID)</string>
     <string name="face_id_short">Face ID</string>
     <string name="dev_shizuku">Shizuku</string>
     <string name="dev_diagnostic_logs">Dynamic Island Diagnostic Logs</string>
@@ -1807,4 +1807,11 @@
     <string name="section_demo">Sample &amp; Demo</string>
     <string name="foreground_channel_name">Dynamic Island overlay</string>
     <string name="foreground_channel_desc">Keeps the Dynamic Island overlay running</string>
+    <string name="active_developer_count">%1$d Active Developer(s)</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_version_info">Installed build and version code of Dynamic Island.</string>
+    <string name="repo_badge_stars">Stars</string>
+    <string name="repo_badge_forks">Forks</string>
+    <string name="repo_badge_issues">Issues</string>
+    <string name="repo_badge_license">License</string>
 </resources>

@@ -250,7 +250,7 @@ private fun BatteryDigits(pct: Float, color: Color, percentFont: TextUnit, unitF
             softWrap = false
         )
         Text(
-            text = "%",
+            text = if (persian) "٪" else "%",
             color = color,
             fontSize = unitFont,
             lineHeight = unitFont,

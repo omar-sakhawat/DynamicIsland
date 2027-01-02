@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material.icons.rounded.Widgets
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -43,7 +42,8 @@ import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.ui.components.ClickableRowItem
 import com.dynamicisland.ui.components.CollapsibleCard
 import com.dynamicisland.ui.AppDesignTokens
-import com.dynamicisland.ui.components.SectionHeaderLabel
+import com.dynamicisland.ui.components.GroupDivider
+import com.dynamicisland.ui.components.GroupHeader
 import com.dynamicisland.ui.search.SettingsSearchEntry
 import com.dynamicisland.ui.search.SettingsSearchField
 import com.dynamicisland.ui.search.SettingsSearchResults
@@ -397,7 +397,7 @@ private fun SettingsCategoryGroup(
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        SectionHeaderLabel(text = title)
+        GroupHeader(title = title)
         SettingsCard {
             content()
         }
@@ -406,10 +406,8 @@ private fun SettingsCategoryGroup(
 
 @Composable
 private fun GroupRowDivider() {
-    // 1.0.19: M3 settings use dividers BETWEEN groups, not between every single row.
-    // Twelve hairlines per page were the main source of the "busy" look; rows are
-    // already separated by their own 60dp touch targets.
-    Spacer(modifier = Modifier.height(2.dp))
+    // 1.0.24: one flat 0.5dp outlineVariant hairline per row boundary.
+    GroupDivider(modifier = Modifier.padding(horizontal = 16.dp))
 }
 
 private data class QuadPerm(

@@ -129,7 +129,7 @@ private fun AboutRepoCard(
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
                 SettingsGroupTitle(stringResource(R.string.app_name))
-                SettingsDescription("Version $currentVersion")
+                SettingsDescription(stringResource(R.string.about_version, currentVersion))
             }
 
             FlowRow(
@@ -139,28 +139,28 @@ private fun AboutRepoCard(
             ) {
                 RepoBadge(
                     icon = Icons.Rounded.Star,
-                    label = "Stars",
+                    label = stringResource(R.string.repo_badge_stars),
                     value = repoStats?.stars?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.ForkRight,
-                    label = "Forks",
+                    label = stringResource(R.string.repo_badge_forks),
                     value = repoStats?.forks?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/fork")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.BugReport,
-                    label = "Issues",
+                    label = stringResource(R.string.repo_badge_issues),
                     value = repoStats?.openIssues?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/issues")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.Description,
-                    label = "License",
+                    label = stringResource(R.string.repo_badge_license),
                     value = repoStats?.licenseName ?: "GPL-3.0",
                     tint = MaterialTheme.colorScheme.primary,
                     onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/blob/main/LICENSE")) }
@@ -234,6 +234,7 @@ private fun AboutLinksCard(
             ClickableRowItem(
                 label = stringResource(R.string.version_title),
                 value = currentVersion,
+                infoDescription = stringResource(R.string.about_version_info),
                 icon = Icons.Rounded.Info,
                 onClick = {}
             )
@@ -242,6 +243,7 @@ private fun AboutLinksCard(
             ClickableRowItem(
                 label = stringResource(R.string.privacy_policy_title),
                 subtitle = stringResource(R.string.privacy_policy_desc),
+                infoDescription = stringResource(R.string.about_privacy_desc),
                 icon = Icons.Rounded.Lock,
                 onClick = { openLink(context, "https://github.com/omar-sakhawat/DynamicIsland/blob/main/PRIVACY.md", "Failed to open Privacy Policy") }
             )

@@ -357,7 +357,7 @@
     <string name="btn_restore_backup">انتخاب فایل پشتیبان</string>
     <string name="backup_reset_card_title">بازگشت به تنظیمات کارخانه</string>
     <string name="backup_reset_card_desc">اندازه‌ها، موقعیت‌ها، رنگ‌ها و قوانین را به حالت پیش‌فرض برمی‌گرداند.</string>
-    <string name="btn_reset_all_settings">بازنشانیهمه تنظیمات</string>
+    <string name="btn_reset_all_settings">بازنشانی همهٔ تنظیمات</string>
     <string name="dialog_restore_confirm_title">تنظیمات بازیابی شوند؟</string>
     <string name="dialog_restore_confirm_desc">تنظیمات فعلی شما با این پشتیبان جایگزین می‌شود (%1$s تنظیم یافت شد).\\n\\nتاریخ خروجی: %2$s\\nنسخه برنامه: %3$s\\n\\nادامه می‌دهید؟</string>
     <string name="dialog_reset_confirm_title">همه تنظیمات بازنشانی شود؟</string>
@@ -1162,7 +1162,7 @@
     <string name="faceid_style_expanded">بازشده</string>
     <string name="faceid_style_mix">ترکیبی</string>
     <string name="faceid_style_cutout">بریدگی</string>
-    <string name="face_unlock_title">بازکردن قفل با Face ID</string>
+    <string name="face_unlock_title">بازکردن قفل با تشخیص چهره (Face ID)</string>
     <string name="face_unlock_desc">اینکه بعد از اسکن چه چیزی تیک بخورد. «فقط بازکردن با چهره» گزارش سیستم را با Shizuku می‌خواند و خط موفقیتِ بازکردن با چهرهٔ گوشی به‌علاوهٔ خودِ بازشدن را می‌خواهد. بدون Shizuku فقط «هر بازکردنی» کار می‌کند.</string>
     <string name="face_unlock_last">آخرین بازشدن دیده‌شده در گزارش: %1$s، %2$s</string>
     <string name="face_unlock_last_none">آخرین بازشدن دیده‌شده در گزارش: هنوز هیچ (به Shizuku و روشن‌بودن رویداد Face ID نیاز دارد).</string>
@@ -1281,7 +1281,7 @@
     <string name="gesture_btn_skip">رد کردن</string>
     <string name="gesture_btn_back">قبلی</string>
     <string name="gesture_btn_next">بعدی</string>
-    <string name="gesture_new_title">تازه با Dynamic Island آشنا شده‌اید؟</string>
+    <string name="gesture_new_title">تازه با داینامیک آیلند آشنا شده‌اید؟</string>
     <string name="gesture_new_desc">یک تور یک‌دقیقه‌ای از ژست‌ها.</string>
     <string name="swipe_disabled_notice">کنش‌های کشیدن روی کپسول جمع‌شده غیرفعال‌اند. ضربه زدن همچنان کپسول را باز می‌کند.</string>
     <string name="expanded_battery_unplugged">از برق جدا شد</string>
@@ -1619,7 +1619,7 @@
         <item>سامانهٔ طراحی Material 3: رنگ‌های معنایی، برجستگی تُنال در تم تیره، شبکهٔ ۸dp و اهداف لمسی ۴۸dp</item>
         <item>ارتقای رابط: پیش‌نمایش زندهٔ چسبان در استودیوی رنگ و بخش‌های پیشرفتهٔ جمع‌شونده</item>
         <item>بومی‌سازی: واحدهای سرعت، عنوان ژست‌ها، پروفایل دستگاه و نیم‌فاصله‌ها</item>
-        <item>رفع کرش: محافظت از عملیات پنجرهٔ روکش هنگام چرخش صفحه و گذار به قفل‌صفحه</item>
+        <item>رفع کرش: محافظت از عملیات پنجرهٔ شناور (Overlay) هنگام چرخش صفحه و گذار به قفل‌صفحه</item>
         <item>بهینه‌سازی باتری: توقف بررسی شبکه، آب‌وهوا و ویجت‌های بیکار هنگام خاموشی صفحه</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
@@ -1720,7 +1720,7 @@
     <string name="shizuku_not_running_tip">سرویس Shizuku نصب است ولی اجرا نمی‌شود؛ برای استفاده آن را اجرا کنید.</string>
     <string name="shizuku_no_permission_tip">سرویس Shizuku اجرا می‌شود ولی مجوز داینامیک آیلند به آن داده نشده است.</string>
     <string name="gesture_hold_swipe_up">نگه‌داشتن و کشیدن به بالا</string>
-    <string name="shortcuts_select_add">انتخاب / افزودن برنامه‌های سنجاق‌شده +</string>
+    <string name="shortcuts_select_add">انتخاب / افزودن برنامه‌های سنجاق‌شده</string>
     <string name="shortcuts_manage">مدیریت برنامه‌های سنجاق‌شده</string>
     <string name="oem_device_auto">تشخیص خودکار (دستگاه فعلی)</string>
     <string name="oem_device_samsung">سامسونگ گلکسی (One UI)</string>
@@ -1753,7 +1753,7 @@
     <string name="download_manager">مدیریت دانلود</string>
     <string name="backup_unknown">ناشناخته</string>
     <string name="fold_capture_header">گزارش بازکردن قفل با چهرهٔ داینامیک آیلند</string>
-    <string name="face_id_unlock">بازکردن قفل با Face ID</string>
+    <string name="face_id_unlock">بازکردن قفل با تشخیص چهره (Face ID)</string>
     <string name="face_id_short">Face ID</string>
     <string name="dev_shizuku">Shizuku</string>
     <string name="dev_diagnostic_logs">گزارش‌های عیب‌یابی داینامیک آیلند</string>
@@ -1765,7 +1765,7 @@
     <string name="advanced_group_summary">گزینه‌های ثانویه، فقط زمانی که به آن‌ها نیاز دارید</string>
     <string name="changelog_entry_rtl">پشتیبانی کامل فارسی (راست‌به‌چپ) با فونت وزیرمتن</string>
     <string name="changelog_entry_ui">ارتقای رابط بر پایه Material 3: پیش‌نمایش چسبان، بخش‌های جمع‌شونده و اهداف لمسی ۴۸dp</string>
-    <string name="changelog_entry_crash">رفع کرش‌های پنجرهٔ روکش هنگام چرخش صفحه و رفتن به قفل‌صفحه</string>
+    <string name="changelog_entry_crash">رفع کرش‌های پنجرهٔ شناور (Overlay) هنگام چرخش صفحه و رفتن به قفل‌صفحه</string>
     <string name="changelog_entry_battery">بهینه‌سازی باتری: توقف کامل بررسی‌ها هنگام خاموش بودن صفحه</string>
     <string name="changelog_entry_localization">واحدهای سرعت، عنوان ژست‌ها و پروفایل دستگاه به هر دو زبان</string>
 
@@ -1784,4 +1784,11 @@
     <string name="section_demo">نمونه و دمو</string>
     <string name="foreground_channel_name">روکش داینامیک آیلند</string>
     <string name="foreground_channel_desc">جزیرهٔ داینامیک آیلند را در حال اجرا نگه می‌دارد</string>
+    <string name="active_developer_count">%1$d توسعهدهندهٔ فعال</string>
+    <string name="about_version">نسخهٔ %1$s</string>
+    <string name="about_version_info">نسخهٔ نصب‌شده و کد نسخهٔ داینامیک آیلند.</string>
+    <string name="repo_badge_stars">ستاره‌ها</string>
+    <string name="repo_badge_forks">انشعاب‌ها</string>
+    <string name="repo_badge_issues">مسئله‌ها</string>
+    <string name="repo_badge_license">پروانه</string>
 </resources>

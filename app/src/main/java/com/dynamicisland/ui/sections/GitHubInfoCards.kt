@@ -231,7 +231,7 @@ internal fun TopContributorsCard(
                     }
                     Column {
                         SettingsGroupTitle(stringResource(R.string.contributors_title))
-                        SettingsDescription("${contributors.size.coerceAtLeast(1)} Active Developer(s)")
+                        SettingsDescription(stringResource(R.string.active_developer_count, contributors.size.coerceAtLeast(1)))
                     }
                 }
 

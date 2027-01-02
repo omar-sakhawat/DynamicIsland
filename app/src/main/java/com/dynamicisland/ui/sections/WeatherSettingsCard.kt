@@ -497,7 +497,7 @@ private fun MultiChoices(
             options = options,
             selected = selected,
             onToggle = onToggle,
-            columns = 3
+            columns = 2
         )
     }
 }

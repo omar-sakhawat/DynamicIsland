@@ -61,7 +61,7 @@ internal fun hubPalette(dark: Boolean, accent: Color): HubPalette =
         accent = accent,
         onPanel = Color(0xFF121A2B),
         muted = Color(0xFF64718A),
-        labelSpacing = 0.4.sp,
+        labelSpacing = 0.15.sp,
         corner = 20.dp
     )
 
@@ -70,9 +70,13 @@ internal fun hubAccent(seed: Color, dark: Boolean): Color {
     val hsl = FloatArray(3)
     ColorUtils.colorToHSL(seed.toArgb(), hsl)
     // dark hubs read best with a soft violet-blue; light hubs with a deeper blue
+    // 1.0.22: the dark world tilts the user's hue toward violet (the Linear/Nothing
+    // signature) instead of merely lightening it; light keeps the exact chosen hue.
+    val delta = ((265f - hsl[0] + 540f) % 360f) - 180f
+    val hue = if (dark) (hsl[0] + delta * 0.55f + 360f) % 360f else hsl[0]
     return Color(
         ColorUtils.HSLToColor(
-            floatArrayOf(hsl[0], if (dark) 0.72f else 0.62f, if (dark) 0.74f else 0.52f)
+            floatArrayOf(hue, if (dark) 0.72f else 0.62f, if (dark) 0.74f else 0.52f)
         )
     )
 }

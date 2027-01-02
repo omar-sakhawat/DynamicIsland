@@ -405,6 +405,13 @@ class IslandVisualTourFa {
         snap("17_home_fa")
     }
 
+    /** 1.0.22: RTL + dark world, previously untested. */
+    @Test
+    fun homeFaDark() {
+        hubScene(dark = true, enabled = true)
+        snap("17b_home_fa_dark")
+    }
+
     @Test
     fun whatsNewFa() {
         rule.setContent {

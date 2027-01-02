@@ -122,19 +122,19 @@ internal fun HubDashboard(
         HubPriorityCard(
             icon = Icons.Rounded.Palette,
             title = stringResource(R.string.hub_priority_appearance),
-            caption = stringResource(R.string.card_color_studio_desc),
+            caption = stringResource(R.string.hub_priority_appearance_caption),
             onClick = { onNavigateTo(FeatureDetailSection.ColorStudio) }
         )
         HubPriorityCard(
             icon = Icons.Rounded.Gesture,
             title = stringResource(R.string.hub_priority_behavior),
-            caption = stringResource(R.string.card_gestures_guide_desc),
+            caption = stringResource(R.string.hub_priority_behavior_caption),
             onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
         )
 
         HubSectionLabel(stringResource(R.string.hub_everything_else))
         HubPanel {
-            HubRow(Icons.Rounded.Timer, R.string.card_timing_title, FeatureDetailSection.Timing, onNavigateTo)
+            HubRow(Icons.Rounded.Timer, R.string.card_timing_title, FeatureDetailSection.Timing, onNavigateTo, showDivider = true)
             HubRow(Icons.Rounded.Widgets, R.string.idle_widgets_title, FeatureDetailSection.IdleWidgets, onNavigateTo)
             HubRow(Icons.Rounded.Tune, R.string.card_app_shortcuts_title, FeatureDetailSection.AppShortcuts, onNavigateTo)
             HubRow(Icons.Rounded.History, R.string.card_notification_history_title, FeatureDetailSection.NotificationHistory, onNavigateTo)
@@ -146,7 +146,7 @@ internal fun HubDashboard(
             HubRow(Icons.Rounded.Code, R.string.card_developer_options_title, FeatureDetailSection.DeveloperOptions, onNavigateTo)
             HubRow(Icons.Rounded.People, R.string.card_support_requests_title, FeatureDetailSection.SupportCommunity, onNavigateTo)
             HubRow(Icons.Rounded.HelpOutline, R.string.help_entry_title, FeatureDetailSection.Help, onNavigateTo)
-            HubRow(Icons.Rounded.Info, R.string.card_about_title, FeatureDetailSection.About, onNavigateTo)
+            HubRow(Icons.Rounded.Info, R.string.card_about_title, FeatureDetailSection.About, onNavigateTo, showDivider = false)
         }
         TextButton(
             onClick = onOpenSettingsHub,
@@ -225,7 +225,7 @@ private fun HubSectionLabel(text: String) {
         style = MaterialTheme.typography.labelMedium,
         color = palette.muted,
         fontWeight = FontWeight.SemiBold,
-        letterSpacing = palette.labelSpacing * 2f,
+        letterSpacing = palette.labelSpacing * 1.5f,
         modifier = Modifier.padding(start = 4.dp, top = 8.dp)
     )
 }
@@ -237,7 +237,8 @@ private fun HubPanel(content: @Composable ColumnScope.() -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(palette.corner),
         color = palette.panel,
-        border = BorderStroke(1.dp, palette.hairline)
+        border = if (palette.dark) BorderStroke(1.dp, palette.hairline) else null,
+        shadowElevation = if (palette.dark) 0.dp else 1.dp
     ) {
         Column(modifier = Modifier.fillMaxWidth(), content = content)
     }
@@ -255,7 +256,8 @@ private fun HubQuickPowerTile(
         modifier = modifier.heightIn(min = 104.dp),
         shape = RoundedCornerShape(palette.corner),
         color = palette.panel,
-        border = BorderStroke(1.dp, palette.hairline)
+        border = if (palette.dark) BorderStroke(1.dp, palette.hairline) else null,
+        shadowElevation = if (palette.dark) 0.dp else 1.dp
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             TonalIconBadge(
@@ -295,7 +297,8 @@ private fun HubQuickTile(
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(palette.corner),
         color = palette.panel,
-        border = BorderStroke(1.dp, palette.hairline)
+        border = if (palette.dark) BorderStroke(1.dp, palette.hairline) else null,
+        shadowElevation = if (palette.dark) 0.dp else 1.dp
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
             TonalIconBadge(
@@ -342,7 +345,8 @@ private fun HubPriorityCard(
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(palette.corner),
         color = palette.panel,
-        border = BorderStroke(1.dp, palette.hairline)
+        border = if (palette.dark) BorderStroke(1.dp, palette.hairline) else null,
+        shadowElevation = if (palette.dark) 0.dp else 1.dp
     ) {
         Row(
             modifier = Modifier
@@ -385,7 +389,8 @@ private fun ColumnScope.HubRow(
     icon: ImageVector,
     labelRes: Int,
     target: FeatureDetailSection,
-    onNavigateTo: (FeatureDetailSection) -> Unit
+    onNavigateTo: (FeatureDetailSection) -> Unit,
+    showDivider: Boolean = true
 ) {
     val palette = LocalHubPalette.current
     Row(
@@ -413,9 +418,11 @@ private fun ColumnScope.HubRow(
         )
         MirroredChevron(tint = palette.muted.copy(alpha = 0.7f), size = 18.dp)
     }
-    HorizontalDivider(
-        modifier = Modifier.padding(horizontal = 14.dp),
-        thickness = 1.dp,
-        color = palette.hairline
-    )
+    if (showDivider) {
+        HorizontalDivider(
+            modifier = Modifier.padding(horizontal = 14.dp),
+            thickness = 1.dp,
+            color = palette.hairline
+        )
+    }
 }

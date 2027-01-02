@@ -1615,10 +1615,11 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>معماری هاب: صفحهٔ اول یک دشبورد کوتاه — قهرمان، دو کاشی سریع، سه اولویت، بقیه پشت نمایش تدریجی</item>
-        <item>نوار تب پایین جایش را به سه هاب بالا داد (خانه / جزیره / سامانه)؛ یک ساختار در هر دو دنیا</item>
-        <item>دو دنیای قابل انتخاب: بوم روشن و نرم یا مشکی ممتاز با پنلهای خطنازک</item>
-        <item>رنگ تأکیدی تو هر دو دنیا را رنگآمیزی میکند؛ سیستم / روشن / تیره در ظاهر، جابهجایشان میکند</item>
+        <item>دنیای روشن دیگر دور هر پنل خط نمیکشد — فقط برجستگی نرم، طبق قانون رابط آرام</item>
+        <item>توضیح اولویتها کوتاه و اختصاصی شد تا متنی وسط کلمه نبرد</item>
+        <item>برچسب بخشها در روشن آرام و فقط در دنیای تیره فنی است</item>
+        <item>رنگ تأکیدی دنیای تیره به سمت بنفش متمایل شد ولی همچنان از رنگ انتخابی تو میآید</item>
+        <item>ترکیب فارسی + تیره هم به تور بصری اضافه شد</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
@@ -1707,4 +1708,7 @@
     <string name="hub_priority_behavior">رفتار</string>
     <string name="hub_everything_else">بقیهٔ تنظیمات</string>
     <string name="hub_more_settings">همهٔ تنظیمات</string>
+    <string name="hub_priority_notifications_caption">چه چیزی و کجا نمایش داده شود</string>
+    <string name="hub_priority_appearance_caption">سبک، رنگ و شفافیت</string>
+    <string name="hub_priority_behavior_caption">ژستها، زمانبندی و لرزش</string>
 </resources>

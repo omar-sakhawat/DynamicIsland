@@ -1638,10 +1638,11 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Hub architecture: one short dashboard first — hero, two quick tiles, three priorities, everything else behind progressive disclosure</item>
-        <item>Bottom tab bar replaced by three top hubs (Home / Island / System); the same structure in both worlds</item>
-        <item>Two selectable worlds: soft light One UI-like canvas, or near-black Linear-like premium dark with hairline panels</item>
-        <item>Your accent colour still tints both worlds; System / Light / Dark in Appearance switches between them</item>
+        <item>Light world no longer draws a border around every panel — soft elevation only, as the calm-UI rule says</item>
+        <item>Priority captions are short purpose-written lines, so no text is cut mid-word</item>
+        <item>Section labels are calm in light and technical only in the dark world</item>
+        <item>Dark world accent now tilts toward violet while still following your chosen colour</item>
+        <item>Persian + dark combination is now part of the visual tour</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1730,4 +1731,7 @@
     <string name="hub_priority_behavior">Behavior</string>
     <string name="hub_everything_else">EVERYTHING ELSE</string>
     <string name="hub_more_settings">More settings</string>
+    <string name="hub_priority_notifications_caption">What shows up and where</string>
+    <string name="hub_priority_appearance_caption">Style, color and opacity</string>
+    <string name="hub_priority_behavior_caption">Gestures, timing and haptics</string>
 </resources>

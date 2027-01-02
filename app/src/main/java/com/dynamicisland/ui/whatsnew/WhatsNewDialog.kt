@@ -38,7 +38,7 @@ fun WhatsNewDialog(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.titleLarge
             )
         },
-        text = { WhatsNewContent(items = items) },
+        text = { WhatsNewContent() },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.padding(4.dp)) {
                 Text(stringResource(R.string.whatsnew_ok))

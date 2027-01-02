@@ -88,6 +88,10 @@ internal fun SettingsOverviewSection(
                 onPick = onSearchPick
             )
         } else {
+            NotificationsAndAppsGroup(
+                settings = settings,
+                onNavigateTo = onNavigateTo
+            )
             AppearanceGroup(
                 settings = settings,
                 onThemeModeChange = onThemeModeChange,
@@ -96,10 +100,6 @@ internal fun SettingsOverviewSection(
                 onAccentChange = onAccentChange,
                 onIslandFontChange = onIslandFontChange,
                 onFontMixChange = onFontMixChange,
-                onNavigateTo = onNavigateTo
-            )
-            NotificationsAndAppsGroup(
-                settings = settings,
                 onNavigateTo = onNavigateTo
             )
             BehaviorGroup(
@@ -229,21 +229,21 @@ private fun BehaviorGroup(
 ) {
     SettingsCategoryGroup(title = stringResource(R.string.category_behavior_island)) {
         ClickableRowItem(
-            label = stringResource(R.string.card_gestures_guide_title),
-            infoDescription = stringResource(R.string.card_gestures_guide_desc),
-            icon = Icons.Rounded.Gesture,
-            iconTint = MaterialTheme.colorScheme.primary,
-            onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
-        )
-
-        GroupRowDivider()
-
-        ClickableRowItem(
             label = stringResource(R.string.card_timing_title),
             infoDescription = stringResource(R.string.card_timing_subtitle),
             icon = Icons.Rounded.Timer,
             iconTint = MaterialTheme.colorScheme.secondary,
             onClick = { onNavigateTo(FeatureDetailSection.Timing) }
+        )
+
+        GroupRowDivider()
+
+        ClickableRowItem(
+            label = stringResource(R.string.card_gestures_guide_title),
+            infoDescription = stringResource(R.string.card_gestures_guide_desc),
+            icon = Icons.Rounded.Gesture,
+            iconTint = MaterialTheme.colorScheme.primary,
+            onClick = { onNavigateTo(FeatureDetailSection.GesturesGuide) }
         )
 
         GroupRowDivider()

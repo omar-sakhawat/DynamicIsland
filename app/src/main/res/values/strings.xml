@@ -15,6 +15,9 @@
     <string name="color_group_pill">Pill</string>
     <string name="color_group_expanded">Expanded island</string>
     <string name="color_group_events">Event colors</string>
+    <string name="mini_bar_summary">Pill opacity %1$d%%</string>
+    <string name="idle_preview_title">Idle pill preview</string>
+    <string name="idle_preview_empty">No widgets selected</string>
     <string name="app_subtitle">A floating island for notifications and live updates.</string>
     <string name="app_description">A floating overlay that shows notifications with interactive controls and animations.</string>
     <string name="info_button_content_description">More information about %1$s</string>
@@ -1636,10 +1639,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Colors &amp; Opacity reorganized into four labeled groups: Preset looks, Pill, Expanded island, Event colors</item>
-        <item>Home decluttered: the layout switcher now lives only in its Layout tab</item>
-        <item>New CI visual tour: every settings screen is now captured in both English and Persian</item>
-        <item>Full functional pass in the sandbox: navigation, toggles and demo cards exercised in both languages</item>
+        <item>Sticky mini preview above every tab: the pill shows your real colors and opacity everywhere, updating live</item>
+        <item>Live previews in Colors &amp; Opacity, Layout and Idle widgets — every customizable section shows what it changes</item>
+        <item>Priority reordering: Notifications &amp; Apps lead the Settings tab, Timing leads Behavior, Help moved to the end of Home</item>
+        <item>Row labels no longer break mid-word; idle widgets tested in both languages end to end</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>

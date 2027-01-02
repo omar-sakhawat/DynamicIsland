@@ -71,7 +71,7 @@ fun ClickableRowItem(
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             if (infoDescription.isNullOrBlank() && !subtitle.isNullOrBlank()) {

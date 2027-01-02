@@ -97,6 +97,8 @@ fun IdleWidgetsSection(
         if (weatherOn && locationGranted) withContext(Dispatchers.IO) { IdleWeather.captureLocation(context) }
     }
 
+    IdleWidgetsPreviewStrip(settings = settings)
+
     SettingsCard(
         modifier = Modifier
             .fillMaxWidth()

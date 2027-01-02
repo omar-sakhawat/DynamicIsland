@@ -62,6 +62,7 @@ import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.SliderSettingItem
+import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.components.SectionHeaderLabel
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.ui.glass.Switch
@@ -204,6 +205,7 @@ fun CustomizationsSection(
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        IslandLivePreviewCard(settings = settings)
         SectionHeaderLabel(text = stringResource(R.string.color_group_presets))
         MoodsCard(settings = settings, repository = repository, scope = scope)
         IosOneUiStyleCard(settings = settings, repository = repository)

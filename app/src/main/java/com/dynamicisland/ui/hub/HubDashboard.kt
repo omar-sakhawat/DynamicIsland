@@ -116,7 +116,7 @@ internal fun HubDashboard(
         HubPriorityCard(
             icon = Icons.Rounded.Notifications,
             title = stringResource(R.string.hub_priority_notifications),
-            caption = stringResource(R.string.card_notifications_privacy_desc),
+            caption = stringResource(R.string.hub_priority_notifications_caption),
             onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
         )
         HubPriorityCard(

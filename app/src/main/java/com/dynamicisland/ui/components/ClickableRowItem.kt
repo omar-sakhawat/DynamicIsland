@@ -83,21 +83,25 @@ fun ClickableRowItem(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-        }
-        if (!value.isNullOrBlank()) {
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = valueContainerColor,
-                contentColor = valueTextColor
-            ) {
-                Text(
-                    text = value,
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Medium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                )
+            // 1.0.20: value chips sit UNDER the label as metadata instead of stealing
+            // horizontal room from it. On a 360dp phone the old inline chip squeezed
+            // "Colors & Opacity" into an ugly two-line ellipsis.
+            if (!value.isNullOrBlank()) {
+                Surface(
+                    modifier = Modifier.padding(top = 4.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = valueContainerColor,
+                    contentColor = valueTextColor
+                ) {
+                    Text(
+                        text = value,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
             }
         }
         if (!infoDescription.isNullOrBlank()) {

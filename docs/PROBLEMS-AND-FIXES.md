@@ -399,3 +399,13 @@
 **بومیسازی/BiDi:** `util/BiDiFormatter.kt` (جداکنندههای FSI/PDI و LRM در کنار `PersianDigits.convert`، آگاه به زبان) اضافه شد و متادیتای پشتیبان را ایزوله میکند. رشتههای باقیمانده (`OverlayForeground`، نسخه/نشانهای About، «گزارش تشخیصی»، شمار توسعهدهندگان فعال، سربرگ ژستها، «بازنشانی همهٔ تنظیمات»، «بازکردن قفل با تشخیص چهره (Face ID)»، «پنجرهٔ شناور (Overlay)») استخراج/اصلاح شدند؛ چیپهای آبوهوا ۲ ستونی هموزن، ردیف فیلتر برنامهها `contentPadding(horizontal = 16.dp)`، برچسب میانبرها تک `+`، و `%` فارسی به `٪` تبدیل شد. کلیدهای DataStore بدون مهاجرت دستنخورده ماندند.
 
 **کارایی/CI:** دو هشدار `AutoboxingStateCreation` با `mutableIntStateOf` رفع شد؛ `ScreenPollingGate` در `ACTION_SCREEN_OFF/ON` کنار `overlayOwners.pause()/resume()` و `statusBarReapplier.stopWatcher()/startWatcher()` قرار گرفت. هدف CI: `./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug` با ۰ خطا و ۰ هشدار، و بازتولید شاتهای fa/en روشن و تیره از تور Robolectric.
+
+### §۲۸ — پولیش نهایی ۱٪ (میکروفیکسها)
+
+- نشان `app_short_monogram` از `SI` به `DI` تغییر کرد (`StudioTopHeader` و `WelcomeDialog`)؛ شات خانه دیگر نشان قدیمی ندارد.
+- `IslandLivePreviewCard` چهار چیپ فشردهٔ آزمایش سریع گرفت (`موزیک`، `تماس`، `تایمر`، `باتری`) که مستقیماً `state` پیشنمایش کپسول را عوض میکنند؛ اهداف لمسی `44.dp` و برچسبها دوزبانه.
+- درصد فارسی چیپهای شفافیت (`۱۰۰٪`/`۸۵٪`/`۷۰٪`/`۵۰٪`) با LRM دوسویه (`\u200E…\u200E`) ایزوله شد تا `٪۱۰۰` جابهجا نشود؛ `BiDiText.percent()` هم برای مقادیر محاسباتی اضافه شد.
+- تمام ردیفهای باقیمانده که `(i)` کنار سوییچ/دکمه/لبه بودند به `TitleWithInfo` منتقل شدند: سرعت شبکه، نوار وضعیت (حفظ پس از راهاندازی دوباره، بازگرداندن پیشفرض، ردیف سوییچ)، `SliderSettingItem` (زمانبندی)، `AppSwitchRow` (توسعهدهنده و …)، `CollapsibleCard`، `CardTitleBlock`، Cooldown، Landscape، LockScreen، Permissions، FloatingWindow، IdleWidgets. سربرگها با `primarySectionColor` آبی شدند.
+- دکمهٔ میانبرها پیشتر به `Icon(Icons.Rounded.Add)` + برچسب بدون `+` تبدیل شده بود و در این مرحله تأیید شد.
+
+**تأیید:** `./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug` در CI `53342492772` موفق؛ `lint-results-debug.html`: «No errors or warnings» + «Congratulations». یک تور در اثر محدودیت موقت ۴۲۹ مخزن Maven Central شکست (`53342492695`) و پس از رفع محدودیت تور نهایی `53344089600` بازتولید شد.

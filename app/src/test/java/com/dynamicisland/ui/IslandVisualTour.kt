@@ -438,6 +438,27 @@ class IslandVisualTourFa {
         snap("18_whatsnew_fa")
     }
 
+    /** 1.0.23: release notes in the Persian RTL dark world. */
+    @Test
+    fun whatsNewFaDark() {
+        rule.setContent {
+            hostView = LocalView.current
+            SmartIslandTheme(darkTheme = true, themeMode = "dark") {
+                Surface(Modifier.fillMaxSize()) {
+                    Column(Modifier.fillMaxSize().padding(16.dp)) {
+                        Text(
+                            text = androidx.compose.ui.res.stringResource(com.dynamicisland.R.string.whatsnew_title),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                        WhatsNewContent()
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+        snap("18_whatsnew_fa_dark")
+    }
+
     /** 1.0.16: the same tour in Persian — every settings screen under fa qualifiers.
      *  setContent may only run once per test, so the scene is switched through state. */
     @Test
@@ -461,6 +482,31 @@ class IslandVisualTourFa {
             sceneIndex.intValue = index
             rule.waitForIdle()
             snap("${19 + index}_${name}_fa")
+        }
+    }
+
+    /** 1.0.23: the same Persian RTL screens in the dark world, for the M3 redesign review. */
+    @Test
+    fun allScreensFaDark() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val repository = tourRepository(context)
+        val settings = SmartIslandSettings()
+        val scenes = tourScreenScenes(settings, repository)
+        val sceneIndex = androidx.compose.runtime.mutableIntStateOf(0)
+        rule.setContent {
+            hostView = LocalView.current
+            SmartIslandTheme(darkTheme = true, themeMode = "dark") {
+                Surface(Modifier.fillMaxSize()) {
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        scenes[sceneIndex.intValue].second()
+                    }
+                }
+            }
+        }
+        scenes.forEachIndexed { index, (name, _) ->
+            sceneIndex.intValue = index
+            rule.waitForIdle()
+            snap("${19 + index}_${name}_fa_dark")
         }
     }
 }

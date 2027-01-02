@@ -49,6 +49,7 @@ import com.dynamicisland.R
 import com.dynamicisland.data.INotificationRepository
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.model.IslandEvent
+import com.dynamicisland.model.EventTitleRes
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsGroupTitle
@@ -215,7 +216,7 @@ private fun DemoGroupCard(
     ) { granted -> if (granted) DemoNotification.post(context) }
     val showingCount = events.count { isShowing(it) }
     CollapsibleCard(
-        title = group,
+        title = stringResource(EventTitleRes.groupResOf(group)),
         stateKey = "demo_group_$group",
         summary = if (showingCount > 0) stringResource(R.string.demo_summary_showing, showingCount)
         else stringResource(R.string.demo_summary_samples, events.size),

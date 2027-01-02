@@ -30,7 +30,6 @@ import com.dynamicisland.R
  */
 @Composable
 fun WhatsNewDialog(onDismiss: () -> Unit) {
-    val items = stringArrayResource(R.array.whats_new_items)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -39,29 +38,37 @@ fun WhatsNewDialog(onDismiss: () -> Unit) {
                 style = MaterialTheme.typography.titleLarge
             )
         },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 420.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                items.forEach { item ->
-                    Text(
-                        // 1.0.23: visible bullet makes the changelog structured in
-                        // both LTR and RTL; the array itself carries the translation.
-                        text = "• $item",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-            }
-        },
+        text = { WhatsNewContent(items = items) },
         confirmButton = {
             TextButton(onClick = onDismiss, modifier = Modifier.padding(4.dp)) {
                 Text(stringResource(R.string.whatsnew_ok))
             }
         }
     )
+}
+
+/**
+ * v1.0.23: the changelog body is a normal composable so it also renders in the
+ * Robolectric visual tour (an AlertDialog lives in a separate window that the
+ * harness cannot capture — the reason the old `18_whatsnew_fa` shot was blank).
+ */
+@Composable
+fun WhatsNewContent(items: Array<String> = stringArrayResource(R.array.whats_new_items)) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 420.dp)
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        items.forEach { item ->
+            Text(
+                // Visible bullet keeps the changelog structured in both LTR and RTL;
+                // the array itself carries the translation.
+                text = "• $item",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
 }

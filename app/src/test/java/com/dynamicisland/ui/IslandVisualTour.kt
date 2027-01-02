@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Event
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +39,9 @@ import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.model.TransferKind
 import com.dynamicisland.ui.components.CollapsibleCard
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
+import com.dynamicisland.ui.whatsnew.WhatsNewContent
+import com.dynamicisland.ui.components.IslandLivePreviewCard
+import com.dynamicisland.ui.sections.HelpEntryCard
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -172,6 +176,8 @@ class IslandVisualTour {
                                 overlayGranted = true, notificationGranted = true, batteryIgnored = true,
                                 onCheckedChange = {}, onSetupPermissionsClick = {}
                             )
+                            IslandLivePreviewCard(settings = SmartIslandSettings.Default)
+                            HelpEntryCard(onOpen = {})
                         }
                         Column(Modifier.align(Alignment.BottomCenter)) {
                             StudioBottomNavigationBar(
@@ -381,6 +387,8 @@ class IslandVisualTourFa {
                                 overlayGranted = true, notificationGranted = true, batteryIgnored = true,
                                 onCheckedChange = {}, onSetupPermissionsClick = {}
                             )
+                            IslandLivePreviewCard(settings = SmartIslandSettings.Default)
+                            HelpEntryCard(onOpen = {})
                         }
                         Column(Modifier.align(Alignment.BottomCenter)) {
                             StudioBottomNavigationBar(
@@ -414,7 +422,15 @@ class IslandVisualTourFa {
         rule.setContent {
             hostView = LocalView.current
             SmartIslandTheme(darkTheme = false, themeMode = "light") {
-                Surface(Modifier.fillMaxSize()) { WhatsNewDialog(onDismiss = {}) }
+                Surface(Modifier.fillMaxSize()) {
+                    Column(Modifier.fillMaxSize().padding(16.dp)) {
+                        Text(
+                            text = androidx.compose.ui.res.stringResource(com.dynamicisland.R.string.whatsnew_title),
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                        WhatsNewContent()
+                    }
+                }
             }
         }
         rule.waitForIdle()

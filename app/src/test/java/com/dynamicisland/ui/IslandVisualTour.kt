@@ -371,6 +371,34 @@ class IslandVisualTourFa {
         }
     }
 
+    /** Same hub scene for the RTL/FA tour class (separate Robolectric rule). */
+    private fun hubScene(dark: Boolean, enabled: Boolean) {
+        rule.setContent {
+            hostView = LocalView.current
+            SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
+                Surface(Modifier.fillMaxSize()) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(top = 24.dp, start = 16.dp, end = 16.dp)
+                            .verticalScroll(rememberScrollState())
+                    ) {
+                        HubTopNavigation(selectedTab = StudioTab.Studio, onTabSelected = {})
+                        HubDashboard(
+                            settings = SmartIslandSettings.Default.copy(enabled = enabled),
+                            canEnable = true,
+                            onTogglePower = {},
+                            onNavigateTo = {},
+                            onOpenSettingsHub = {},
+                            onOpenPermissions = {}
+                        )
+                    }
+                }
+            }
+        }
+        rule.waitForIdle()
+    }
+
     @Test
     fun homeFa() {
         hubScene(dark = false, enabled = false)

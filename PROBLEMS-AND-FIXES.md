@@ -315,3 +315,6 @@
 
 ### §۲۴٫۱ — هماهنگسازی تور با معماری هاب
 `IslandVisualTour.kt` سه صحنهٔ خانه (light/dark/fa) را همچنان با `StudioBottomNavigationBar` و `MasterPowerCard` قدیمی رندر میکرد → اسکرینشاتها رابط واقعی را نشان نمیدادند. هارنس به `hubScene()` منتقل شد: همان `HubTopNavigation` + `HubDashboard` واقعی، با `SmartIslandTheme(light/dark)`؛ ۲۰ تست و نام فایلها حفظ شدند. (فریمهای overlay خالی، محدودیت شناختهشدهٔ draw-pass Robolectric است.)
+
+### §۲۴٫۲ — خطای کامپایل تور: دو کلاس هارنس
+`IslandVisualTour.kt` دو کلاس Robolectric دارد (`IslandVisualTour` و `IslandVisualTourFa`)؛ `hubScene()` فقط در کلاس اول اضافه شده بود → `Unresolved reference 'hubScene'` در `homeFa()` (دو retry هم همان خطا را داد، پس گذرا نبود). هلپر در کلاس FA هم تکرار شد؛ ۲۰ تست حفظ شدند. درس: هارنس تور دو `rule` مستقل دارد، هر تغییر کمکی باید در هر دو کلاس اعمال شود.

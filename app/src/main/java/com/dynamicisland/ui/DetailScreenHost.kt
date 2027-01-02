@@ -65,6 +65,7 @@ import com.dynamicisland.ui.sections.BackupRestoreSection
 import com.dynamicisland.ui.sections.CalendarSettingsCard
 import com.dynamicisland.ui.sections.CustomizationsSection
 import com.dynamicisland.ui.components.IslandLivePreviewCard
+import com.dynamicisland.ui.sections.DemoSection
 import com.dynamicisland.ui.sections.DeveloperOptionsSection
 import com.dynamicisland.ui.sections.FaceIdSettingsSection
 import com.dynamicisland.ui.sections.GesturesSection
@@ -170,6 +171,7 @@ private fun DetailHeader(
         FeatureDetailSection.CalendarSettings -> stringResource(R.string.cal_cfg_title)
         FeatureDetailSection.StatusBarHide -> stringResource(R.string.detail_title_status_bar)
         FeatureDetailSection.Help -> stringResource(R.string.detail_title_help)
+        FeatureDetailSection.Demo -> stringResource(R.string.detail_title_demo)
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -327,6 +329,9 @@ private fun ColumnScope.DetailBody(
         }
         FeatureDetailSection.StatusBarHide -> {
             StatusBarHideSection(settings = settings, repository = repository)
+        }
+        FeatureDetailSection.Demo -> {
+            DemoSection(settings = settings, notificationRepository = null)
         }
         FeatureDetailSection.Help -> {
             val shareContext = LocalContext.current

@@ -30,26 +30,26 @@ class SettingsSearchIndexTest {
     fun tabSearchDestinations() {
         IslandEvent.entries.forEach { event ->
             val homeEntry = index.single { it.item.id == "event.${event.id}" }
-            assertEquals(SearchTarget.Tab(StudioTab.Studio), homeEntry.target)
+            assertEquals(SearchTarget.Tab(StudioTab.Home), homeEntry.target)
             assertEquals(eventSearchKey(event), homeEntry.rowKey)
             assertTrue(homeEntry.item.keywords.contains(event.shortLabel))
         }
 
         val animationPortrait = index.single { it.item.id == "layout.anim_portrait" }
         val animationLandscape = index.single { it.item.id == "layout.anim_landscape" }
-        assertEquals(SearchTarget.Tab(StudioTab.Position, false), animationPortrait.target)
-        assertEquals(SearchTarget.Tab(StudioTab.Position, true), animationLandscape.target)
+        assertEquals(SearchTarget.Tab(StudioTab.Appearance, false), animationPortrait.target)
+        assertEquals(SearchTarget.Tab(StudioTab.Appearance, true), animationLandscape.target)
 
         val mergePortrait = index.single { it.item.id == "layout.merge_portrait" }
         val mergeLandscape = index.single { it.item.id == "layout.merge_landscape" }
-        assertEquals(SearchTarget.Tab(StudioTab.Position, false), mergePortrait.target)
-        assertEquals(SearchTarget.Tab(StudioTab.Position, true), mergeLandscape.target)
+        assertEquals(SearchTarget.Tab(StudioTab.Appearance, false), mergePortrait.target)
+        assertEquals(SearchTarget.Tab(StudioTab.Appearance, true), mergeLandscape.target)
         assertEquals("layout.merge_style", mergePortrait.rowKey)
         assertEquals("layout.merge_style", mergeLandscape.rowKey)
 
         listOf("layout.show_landscape", "layout.edge_inset").forEach { id ->
             val landscapeEntry = index.single { it.item.id == id }
-            assertEquals(SearchTarget.Tab(StudioTab.Position, true), landscapeEntry.target)
+            assertEquals(SearchTarget.Tab(StudioTab.Appearance, true), landscapeEntry.target)
             assertEquals(id, landscapeEntry.rowKey)
         }
     }
@@ -70,7 +70,7 @@ class SettingsSearchIndexTest {
         assertEquals(FeatureDetailSection.entries.toSet(), reachable)
 
         val tabs = index.map { it.target }.filterIsInstance<SearchTarget.Tab>().map { it.tab }.toSet()
-        assertEquals(setOf(StudioTab.Studio, StudioTab.Position, StudioTab.Settings), tabs)
+        assertEquals(setOf(StudioTab.Home, StudioTab.Appearance, StudioTab.Settings, StudioTab.Notifications), tabs)
     }
 
     @Test

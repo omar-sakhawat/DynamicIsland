@@ -15,23 +15,26 @@ import org.junit.Test
 
 class DemoVisibilityTest {
     @Test
-    fun hiddenDemoTabFallsBackToStudio() {
-        assertEquals(StudioTab.Studio, StudioTab.Demo.visibleTab(showDemoSection = false))
-        assertEquals(StudioTab.Demo, StudioTab.Demo.visibleTab(showDemoSection = true))
-        assertEquals(StudioTab.Position, StudioTab.Position.visibleTab(showDemoSection = false))
+    fun noRootTabIsHidden() {
+        StudioTab.entries.forEach { tab ->
+            assertEquals(tab, tab.visibleTab(showDemoSection = false))
+            assertEquals(tab, tab.visibleTab(showDemoSection = true))
+        }
+        assertEquals(4, StudioTab.entries.size)
     }
 
     @Test
     fun demoIsOnlySearchableWhenEnabled() {
         val stringFor = { id: Int -> "string-$id" }
+        val demoTarget = SearchTarget.Detail(FeatureDetailSection.Demo)
 
         assertFalse(
             buildSettingsSearchIndex(showDemoSection = false, str = stringFor)
-                .any { it.target == SearchTarget.Tab(StudioTab.Demo) }
+                .any { it.target == demoTarget }
         )
         assertTrue(
             buildSettingsSearchIndex(showDemoSection = true, str = stringFor)
-                .any { it.target == SearchTarget.Tab(StudioTab.Demo) }
+                .any { it.target == demoTarget }
         )
     }
 }

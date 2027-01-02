@@ -76,6 +76,7 @@ import com.dynamicisland.util.UsageForegroundSource
 import com.dynamicisland.util.UtilityBridge
 import com.dynamicisland.util.runCatchingLogged
 import com.dynamicisland.util.runSuspendCatchingLogged
+import com.dynamicisland.util.ScreenPollingGate
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -149,7 +150,10 @@ class SmartIslandOverlayService : AccessibilityService() {
     private val statusBarReapplier by lazy {
         StatusBarReapplier(
             scope = serviceScope,
-            interactive = { (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false },
+            interactive = {
+                        ScreenPollingGate.isInteractive &&
+                            (getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isInteractive != false
+                    },
             hideDynamic = { StatusBarHider.hideDynamic(this@SmartIslandOverlayService, it) },
             restoreDynamic = { StatusBarHider.restoreDynamic(this@SmartIslandOverlayService) }
         )
@@ -161,6 +165,7 @@ class SmartIslandOverlayService : AccessibilityService() {
                 if (destroyed || !viewModelHolder.ready) return@runCatchingLogged
                 when (intent.action) {
                     Intent.ACTION_SCREEN_ON -> {
+                        ScreenPollingGate.resumeForScreenOn()
                         overlayOwners.resume()
                         isLockScreenActive = isKeyguardLocked()
                         faceUnlock.onScreenOn(isLockScreenActive)
@@ -169,6 +174,7 @@ class SmartIslandOverlayService : AccessibilityService() {
                         applyWindowLayout()
                     }
                     Intent.ACTION_SCREEN_OFF -> {
+                        ScreenPollingGate.pauseForScreenOff()
                         overlayOwners.pause()
                         viewModel.widgetIsland.close(snap = true)
                         statusBarReapplier.stopWatcher()

@@ -38,6 +38,9 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -66,6 +69,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dynamicisland.BuildConfig
 import com.dynamicisland.data.INotificationRepository
+import com.dynamicisland.ui.components.ClickableRowItem
+import com.dynamicisland.ui.components.GroupDivider
+import com.dynamicisland.ui.components.GroupHeader
 import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.components.IslandMiniPreviewBar
 import androidx.compose.material.icons.Icons
@@ -93,7 +99,7 @@ import com.dynamicisland.ui.search.SettingsSearch
 import com.dynamicisland.ui.search.SettingsSearchEntry
 import com.dynamicisland.ui.search.buildSettingsSearchIndex
 import com.dynamicisland.ui.sections.AnimationSpeedSection
-import com.dynamicisland.ui.sections.DemoSection
+import com.dynamicisland.ui.sections.CustomizationsSection
 import com.dynamicisland.ui.sections.EditingProfile
 import com.dynamicisland.ui.sections.EventTogglesSection
 import com.dynamicisland.ui.sections.HelpEntryCard
@@ -114,14 +120,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 internal enum class StudioTab {
-    Studio,
-    Position,
-    Demo,
+    Home,
+    Appearance,
+    Notifications,
     Settings
 }
 
-internal fun StudioTab.visibleTab(showDemoSection: Boolean): StudioTab =
-    if (this == StudioTab.Demo && !showDemoSection) StudioTab.Studio else this
+/** Demo is no longer a root tab; it stays reachable from the Settings tab, so no tab is hidden. */
+internal fun StudioTab.visibleTab(showDemoSection: Boolean): StudioTab = this
 
 internal enum class FeatureDetailSection {
     NotificationRules,
@@ -144,7 +150,8 @@ internal enum class FeatureDetailSection {
     NetSpeedSettings,
     CalendarSettings,
     StatusBarHide,
-    Help
+    Help,
+    Demo
 }
 
 private val IDLE_SETTINGS_PAGES = setOf(
@@ -243,13 +250,8 @@ fun SmartIslandHomeScreen(
     val batteryIgnored by permissions.battery
     val bluetoothGranted by permissions.bluetooth
 
-    var selectedTab by rememberSaveable { mutableStateOf(StudioTab.Studio) }
+    var selectedTab by rememberSaveable { mutableStateOf(StudioTab.Home) }
     val visibleSelectedTab = selectedTab.visibleTab(settings.showDemoSection)
-    LaunchedEffect(settings.showDemoSection) {
-        if (!settings.showDemoSection && selectedTab == StudioTab.Demo) {
-            selectedTab = StudioTab.Studio
-        }
-    }
     var layoutMode by rememberSaveable { mutableStateOf(LayoutMode.Portrait) }
     val editing = rememberEditingProfile(resolvedRepository, settings, layoutMode)
     var activeDetailSection by rememberSaveable { mutableStateOf<FeatureDetailSection?>(null) }
@@ -282,15 +284,13 @@ fun SmartIslandHomeScreen(
     val onSearchPick: (SettingsSearchEntry) -> Unit = { entry ->
         when (val target = entry.target) {
             is SearchTarget.Tab -> {
-                if (target.tab != StudioTab.Demo || settings.showDemoSection) {
-                    transitionDirection = if (target.tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
-                    selectedTab = target.tab
-                    target.landscape?.let {
-                        layoutMode = if (it) LayoutMode.Landscape else LayoutMode.Portrait
-                    }
-                    // Already on the Settings tab: show the normal overview, where the item is
-                    if (target.tab == StudioTab.Settings) searchQuery = ""
+                transitionDirection = if (target.tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
+                selectedTab = target.tab
+                target.landscape?.let {
+                    layoutMode = if (it) LayoutMode.Landscape else LayoutMode.Portrait
                 }
+                // Already on the Settings tab: show the normal overview, where the item is
+                if (target.tab == StudioTab.Settings) searchQuery = ""
             }
             is SearchTarget.Detail -> {
                 transitionDirection = 1
@@ -324,10 +324,10 @@ fun SmartIslandHomeScreen(
             onOpenCard = {
                 answered()
                 transitionDirection =
-                    if (activeDetailSection == null && StudioTab.Position.ordinal > selectedTab.ordinal) 1 else -1
+                    if (activeDetailSection == null && StudioTab.Appearance.ordinal > selectedTab.ordinal) 1 else -1
                 searchQuery = ""
                 layoutMode = LayoutMode.Portrait
-                selectedTab = StudioTab.Position
+                selectedTab = StudioTab.Appearance
                 activeDetailSection = null
                 searchFocus.jumpTo(NoCutoutPrompt.ROW_KEY)
             },
@@ -477,32 +477,26 @@ private fun StudioPage(
         verticalArrangement = Arrangement.spacedBy(AppDesignTokens.SectionSpacing)
     ) {
         // sticky mini preview only on tabs WITHOUT a full preview card
-        if (selectedTab == StudioTab.Settings || selectedTab == StudioTab.Demo) {
+        if (selectedTab == StudioTab.Settings || selectedTab == StudioTab.Notifications) {
             IslandMiniPreviewBar(settings = settings, enabled = settings.enabled)
         }
 
         when (selectedTab) {
-            StudioTab.Studio -> StudioMainTab(
+            StudioTab.Home -> StudioMainTab(
                 settings, editing, canEnable, overlayGranted, notificationGranted, batteryIgnored,
                 resolvedRepository, onLayoutModeChange, onNavigateTo, scope, context
             )
 
-            StudioTab.Position -> PositionTab(
-                settings, editing, resolvedRepository, onLayoutModeChange, onNavigateTo
+            StudioTab.Appearance -> AppearanceTab(
+                settings, editing, resolvedRepository, onNavigateTo
             )
 
-            StudioTab.Demo -> {
-                if (settings.showDemoSection) {
-                    DemoSection(
-                        settings = settings,
-                        notificationRepository = resolvedNotificationRepository
-                    )
-                }
-            }
+            StudioTab.Notifications -> NotificationsTab(onNavigateTo)
 
             StudioTab.Settings -> SettingsTab(
                 settings, searchQuery, onSearchQueryChange, searchResults, onSearchPick,
-                overlayGranted, notificationGranted, batteryIgnored, resolvedRepository, onNavigateTo, scope
+                overlayGranted, notificationGranted, batteryIgnored, resolvedRepository, onNavigateTo, scope,
+                showDemoSection = settings.showDemoSection
             )
         }
     }
@@ -635,6 +629,67 @@ private fun PositionTab(
     }
 }
 
+/** 1.0.24: Appearance & Color root — sticky island preview + color studio + calibration links. */
+@Composable
+private fun AppearanceTab(
+    settings: SmartIslandSettings,
+    editing: EditingProfile,
+    repository: SmartIslandSettingsRepository,
+    onNavigateTo: (FeatureDetailSection) -> Unit
+) {
+    Box(Modifier.springEntrance(0)) {
+        IslandLivePreviewCard(settings = editing.settings)
+    }
+    GroupHeader(stringResource(R.string.section_color_studio))
+    Box(Modifier.springEntrance(1)) {
+        CustomizationsSection(
+            settings = editing.settings,
+            repository = editing.repository,
+            includePreview = false
+        )
+    }
+    GroupDivider()
+    GroupHeader(stringResource(R.string.section_position_size))
+    GroupNavigationRow(
+        label = stringResource(R.string.precision_tuning_title),
+        icon = Icons.Rounded.Tune,
+        onClick = { onNavigateTo(FeatureDetailSection.ColorStudio) }
+    )
+    GroupNavigationRow(
+        label = stringResource(R.string.idle_widgets_title),
+        icon = Icons.Rounded.Apps,
+        onClick = { onNavigateTo(FeatureDetailSection.IdleWidgets) }
+    )
+}
+
+/** 1.0.24: Notifications root — flat grouped list of the three notification surfaces. */
+@Composable
+private fun NotificationsTab(onNavigateTo: (FeatureDetailSection) -> Unit) {
+    GroupHeader(stringResource(R.string.section_notification_rules))
+    GroupNavigationRow(
+        label = stringResource(R.string.detail_title_notifications_privacy),
+        icon = Icons.Rounded.Notifications,
+        onClick = { onNavigateTo(FeatureDetailSection.NotificationRules) }
+    )
+    GroupNavigationRow(
+        label = stringResource(R.string.detail_title_apps),
+        icon = Icons.Rounded.Apps,
+        onClick = { onNavigateTo(FeatureDetailSection.Apps) }
+    )
+    GroupDivider()
+    GroupHeader(stringResource(R.string.section_notification_history))
+    GroupNavigationRow(
+        label = stringResource(R.string.detail_title_notification_history),
+        icon = Icons.Rounded.History,
+        onClick = { onNavigateTo(FeatureDetailSection.NotificationHistory) }
+    )
+}
+
+@Composable
+private fun GroupNavigationRow(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit) {
+    ClickableRowItem(label = label, icon = icon, onClick = onClick)
+}
+
 @NonRestartableComposable
 @Composable
 private fun SettingsTab(
@@ -648,7 +703,8 @@ private fun SettingsTab(
     batteryIgnored: Boolean,
     resolvedRepository: SmartIslandSettingsRepository,
     onNavigateTo: (FeatureDetailSection) -> Unit,
-    scope: CoroutineScope
+    scope: CoroutineScope,
+    showDemoSection: Boolean
 ) {
     Box(Modifier.springEntrance(0)) {
         SettingsOverviewSection(
@@ -673,6 +729,16 @@ private fun SettingsTab(
                 scope.launch { resolvedRepository.setFontMix(enabled, light, regular, medium) }
             },
             onNavigateTo = onNavigateTo
+        )
+    }
+    // Demo lives inside Settings now, and only when the user has not hidden it.
+    if (showDemoSection) {
+        GroupDivider()
+        GroupHeader(stringResource(R.string.section_demo))
+        GroupNavigationRow(
+            label = stringResource(R.string.tab_demo),
+            icon = Icons.Rounded.Science,
+            onClick = { onNavigateTo(FeatureDetailSection.Demo) }
         )
     }
 }

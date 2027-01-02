@@ -182,7 +182,7 @@ class IslandVisualTour {
                         }
                         Column(Modifier.align(Alignment.BottomCenter)) {
                             StudioBottomNavigationBar(
-                                selectedTab = StudioTab.Studio,
+                                selectedTab = StudioTab.Home,
                                 showDemoSection = true,
                                 onTabSelected = {}
                             )
@@ -393,7 +393,7 @@ class IslandVisualTourFa {
                         }
                         Column(Modifier.align(Alignment.BottomCenter)) {
                             StudioBottomNavigationBar(
-                                selectedTab = StudioTab.Studio,
+                                selectedTab = StudioTab.Home,
                                 showDemoSection = true,
                                 onTabSelected = {}
                             )

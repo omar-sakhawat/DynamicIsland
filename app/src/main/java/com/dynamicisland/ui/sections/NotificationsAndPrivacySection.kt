@@ -55,6 +55,7 @@ import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.bounceClick
 import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.ToggleRowItem
 import com.dynamicisland.ui.glass.Card
 import com.dynamicisland.ui.glass.Switch
 import com.dynamicisland.ui.search.searchAnchor
@@ -235,81 +236,6 @@ private fun AppsLinkCard(onOpenApps: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-        }
-    }
-}
-
-@Composable
-internal fun ToggleRowItem(
-    searchKey: String? = null,
-    title: String,
-    subtitle: String,
-    infoDescription: String? = subtitle,
-    icon: ImageVector,
-    checked: Boolean,
-    iconColor: Color = MaterialTheme.colorScheme.primary,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .searchAnchor(searchKey)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable { onCheckedChange(!checked) }
-            .padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(
-                        if (checked) iconColor.copy(alpha = 0.14f)
-                        else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = if (checked) iconColor else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                    modifier = Modifier.size(18.dp)
-                )
-            }
-            Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (!infoDescription.isNullOrBlank()) {
-                        InfoDescriptionButton(title = title, description = infoDescription)
-                    }
-                }
-                if (infoDescription.isNullOrBlank()) {
-                    Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        lineHeight = 14.sp
-                    )
-                }
-            }
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Switch(
-                checked = checked,
-                onCheckedChange = onCheckedChange
-            )
         }
     }
 }

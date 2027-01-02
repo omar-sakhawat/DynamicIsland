@@ -53,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import com.dynamicisland.ui.components.AppSearchField
 import com.dynamicisland.ui.components.SegmentedOptionBar
+import com.dynamicisland.ui.components.ToggleRowItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State

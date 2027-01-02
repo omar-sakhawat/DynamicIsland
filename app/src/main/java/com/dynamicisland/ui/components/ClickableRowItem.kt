@@ -65,14 +65,7 @@ fun ClickableRowItem(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
+            TitleWithInfo(title = label, infoDescription = infoDescription)
             if (infoDescription.isNullOrBlank() && !subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
@@ -102,9 +95,6 @@ fun ClickableRowItem(
                     )
                 }
             }
-        }
-        if (!infoDescription.isNullOrBlank()) {
-            InfoDescriptionButton(title = label, description = infoDescription)
         }
         MirroredChevron(
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),

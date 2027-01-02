@@ -57,6 +57,7 @@ import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.model.IslandEvent
 import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.ToggleRowItem
 import com.dynamicisland.ui.glass.Switch
 import com.dynamicisland.ui.search.searchAnchor
 import kotlinx.coroutines.CoroutineScope

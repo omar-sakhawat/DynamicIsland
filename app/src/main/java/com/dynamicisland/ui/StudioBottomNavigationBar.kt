@@ -16,10 +16,10 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FlashOn
-import androidx.compose.material.icons.rounded.Science
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Notifications
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -41,6 +41,7 @@ import com.dynamicisland.ui.glass.LocalLiquidGlass
 
 /** 1.0.10: M3 Expressive navigation — a floating pill detached from the screen edges,
  *  primary indicator, icons that bounce with a spring when a tab is picked. */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 internal fun StudioBottomNavigationBar(
     selectedTab: StudioTab,
@@ -48,12 +49,13 @@ internal fun StudioBottomNavigationBar(
     onTabSelected: (StudioTab) -> Unit
 ) {
     val isGlass = LocalLiquidGlass.current
-    val navItems = buildList {
-        add(Triple(StudioTab.Studio, Icons.Rounded.FlashOn, R.string.tab_studio))
-        add(Triple(StudioTab.Position, Icons.Rounded.Tune, R.string.tab_position))
-        if (showDemoSection) add(Triple(StudioTab.Demo, Icons.Rounded.Science, R.string.tab_demo))
-        add(Triple(StudioTab.Settings, Icons.Rounded.Settings, R.string.tab_settings))
-    }
+    // 1.0.24: four standard, persistent root destinations; Demo lives inside Settings.
+    val navItems = listOf(
+        Triple(StudioTab.Home, Icons.Rounded.Home, R.string.tab_studio),
+        Triple(StudioTab.Appearance, Icons.Rounded.Palette, R.string.tab_appearance),
+        Triple(StudioTab.Notifications, Icons.Rounded.Notifications, R.string.tab_notifications),
+        Triple(StudioTab.Settings, Icons.Rounded.Settings, R.string.tab_settings)
+    )
     val bottomInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Box(

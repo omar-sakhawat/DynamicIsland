@@ -38,6 +38,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -232,7 +233,7 @@ private fun ReplyInputRow(
     LaunchedEffect(selecting) { setSelecting.value?.invoke(selecting) }
     DisposableEffect(Unit) { onDispose { setSelecting.value?.invoke(false) } }
     val clearTick = selection?.clearTick ?: 0
-    var seenClearTick by remember { mutableStateOf(clearTick) }
+    var seenClearTick by remember { mutableIntStateOf(clearTick) }
     LaunchedEffect(clearTick) {
         if (clearTick == seenClearTick) return@LaunchedEffect
         seenClearTick = clearTick

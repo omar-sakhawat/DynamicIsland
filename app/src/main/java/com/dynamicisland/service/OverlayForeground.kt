@@ -28,10 +28,10 @@ internal class OverlayForeground(
     fun createChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            CHANNEL_NAME,
+            service.getString(R.string.foreground_channel_name),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Keeps the Dynamic Island overlay running"
+            description = service.getString(R.string.foreground_channel_desc)
             setShowBadge(false)
         }
         val nm = service.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
@@ -77,6 +77,5 @@ internal class OverlayForeground(
         const val TAG = "SmartIslandOverlayService"
         const val NOTIFICATION_ID = 8105
         const val CHANNEL_ID = "smart_island_overlay"
-        const val CHANNEL_NAME = "Dynamic Island overlay"
     }
 }

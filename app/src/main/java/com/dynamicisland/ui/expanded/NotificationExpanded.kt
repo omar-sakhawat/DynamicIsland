@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -162,7 +163,7 @@ fun NotificationExpanded(
 
     // Back closes the reply box alone, the draft stays and the island keeps its card
     val closeTick by replyDrafts.closeTick.collectAsState()
-    var seenCloseTick by remember { mutableStateOf(closeTick) }
+    var seenCloseTick by remember { mutableIntStateOf(closeTick) }
     LaunchedEffect(closeTick) {
         if (closeTick == seenCloseTick) return@LaunchedEffect
         seenCloseTick = closeTick

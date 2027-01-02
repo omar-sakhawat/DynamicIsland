@@ -1773,4 +1773,15 @@
     <string name="permission_banner_title">یک مجوز ضروری لغو شده است</string>
     <string name="permission_banner_desc">مجوز نمایش روی سایر اپ‌ها، دسترسی به اعلان‌ها یا دسترسی‌پذیری دیگر اعطا نشده است؛ جزیره نمی‌تواند بالای صفحه بماند.</string>
     <string name="permission_banner_action">بررسی مجوزها</string>
+    <string name="tab_appearance">ظاهر و رنگ</string>
+    <string name="tab_notifications">اعلان‌ها</string>
+    <string name="info_got_it">فهمیدم</string>
+    <string name="detail_title_demo">نمایشی</string>
+    <string name="section_color_studio">استودیوی رنگ</string>
+    <string name="section_position_size">موقعیت و اندازه</string>
+    <string name="section_notification_rules">قوانین اعلان‌ها</string>
+    <string name="section_notification_history">تاریخچهٔ اعلان‌ها</string>
+    <string name="section_demo">نمونه و دمو</string>
+    <string name="foreground_channel_name">روکش داینامیک آیلند</string>
+    <string name="foreground_channel_desc">جزیرهٔ داینامیک آیلند را در حال اجرا نگه می‌دارد</string>
 </resources>

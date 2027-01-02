@@ -1796,4 +1796,15 @@
     <string name="permission_banner_title">A required permission was revoked</string>
     <string name="permission_banner_desc">Overlay, notification access or accessibility is no longer granted, so the island cannot stay on top.</string>
     <string name="permission_banner_action">Review permissions</string>
+    <string name="tab_appearance">Appearance &amp; Color</string>
+    <string name="tab_notifications">Notifications</string>
+    <string name="info_got_it">Got it</string>
+    <string name="detail_title_demo">Demo</string>
+    <string name="section_color_studio">Color Studio</string>
+    <string name="section_position_size">Position &amp; Size</string>
+    <string name="section_notification_rules">Notification Rules</string>
+    <string name="section_notification_history">Notification History</string>
+    <string name="section_demo">Sample &amp; Demo</string>
+    <string name="foreground_channel_name">Dynamic Island overlay</string>
+    <string name="foreground_channel_desc">Keeps the Dynamic Island overlay running</string>
 </resources>

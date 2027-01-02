@@ -46,6 +46,7 @@ import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.SliderSettingItem
 import com.dynamicisland.ui.components.AppSearchField
 import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.ToggleRowItem
 import com.dynamicisland.util.NotificationCooldownManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch

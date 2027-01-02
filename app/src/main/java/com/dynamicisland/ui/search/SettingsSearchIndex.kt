@@ -120,7 +120,7 @@ private fun SearchIndexBuilder.addEventEntries() {
         add(
             id = "event.${event.id}",
             title = str(EventTitleRes.labelResOf(event)),
-            target = SearchTarget.Tab(StudioTab.Studio),
+            target = SearchTarget.Tab(StudioTab.Home),
             screen = home,
             icon = iconFor(event),
             keywords = listOf(
@@ -135,33 +135,33 @@ private fun SearchIndexBuilder.addEventEntries() {
 
 private fun SearchIndexBuilder.addLayoutEntries() {
     add(
-        "layout.anim_portrait", str(R.string.anim_speed_title_portrait), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.anim_portrait", str(R.string.anim_speed_title_portrait), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.anim_speed_desc),
         listOf("animation", "speed", "relaxed", "snappy", "spring", "smooth", "fast", "slow"), "layout.anim_speed"
     )
     add(
-        "layout.anim_landscape", str(R.string.anim_speed_title_landscape), SearchTarget.Tab(StudioTab.Position, true),
+        "layout.anim_landscape", str(R.string.anim_speed_title_landscape), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, str(R.string.anim_speed_desc),
         listOf("animation", "speed", "relaxed", "snappy", "spring", "smooth", "fast", "slow"), "layout.anim_speed"
     )
     add(
-        "layout.merge_portrait", str(R.string.merge_style_title_portrait), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.merge_portrait", str(R.string.merge_style_title_portrait), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.merge_style_desc),
         listOf("merge", "bubble", "slide", "secondary", "round cutout", "animation", "liquid"), "layout.merge_style"
     )
     add(
-        "layout.merge_landscape", str(R.string.merge_style_title_landscape), SearchTarget.Tab(StudioTab.Position, true),
+        "layout.merge_landscape", str(R.string.merge_style_title_landscape), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, str(R.string.merge_style_desc),
         listOf("merge", "bubble", "slide", "secondary", "round cutout", "animation", "liquid"), "layout.merge_style"
     )
     add(
-        "layout.idle_widgets", str(R.string.idle_widgets_title), SearchTarget.Tab(StudioTab.Position),
+        "layout.idle_widgets", str(R.string.idle_widgets_title), SearchTarget.Tab(StudioTab.Appearance),
         layout, Icons.Rounded.Tune, str(R.string.idle_widgets_desc),
         listOf("widget", "weather", "clock", "time", "date", "temperature", "alarm", "battery", "speed", "idle", "empty", "cutout"),
         "layout.idle_widgets"
     )
     add(
-        NoCutoutPrompt.ROW_KEY, str(R.string.cutout_style_title), SearchTarget.Tab(StudioTab.Position, false),
+        NoCutoutPrompt.ROW_KEY, str(R.string.cutout_style_title), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.camera_cutout_summary),
         listOf(
             "camera", "cutout", "hole", "punch hole", "detect", "left", "center", "right", "teardrop", "waterdrop",
@@ -170,44 +170,44 @@ private fun SearchIndexBuilder.addLayoutEntries() {
         NoCutoutPrompt.ROW_KEY
     )
     add(
-        "layout.notch_mode", str(R.string.notch_mode_card_title), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.notch_mode", str(R.string.notch_mode_card_title), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.notch_mode_card_desc), listOf("notch", "iphone", "cutout", "pill")
     )
     add(
-        "layout.circle_position", str(R.string.circle_position_card_title), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.circle_position", str(R.string.circle_position_card_title), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.circle_position_card_desc),
         listOf("secondary", "companion", "left", "right", "cutout")
     )
     add(
-        "layout.exclude_portrait", str(R.string.land_exempt_dialog_portrait), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.exclude_portrait", str(R.string.land_exempt_dialog_portrait), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, str(R.string.pos_exclude_apps_summary),
         listOf("exclude", "exempt", "hide", "disable", "ignore", "app", "block", "inactive", "portrait"),
         "layout.exclude_portrait"
     )
     add(
-        "layout.exclude_landscape", str(R.string.land_exempt_dialog_landscape), SearchTarget.Tab(StudioTab.Position, true),
+        "layout.exclude_landscape", str(R.string.land_exempt_dialog_landscape), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, "",
         listOf("exclude", "exempt", "hide", "disable", "ignore", "app", "block", "landscape"),
         "layout.exclude_landscape"
     )
     add(
-        "layout.size_position", str(R.string.precision_tuning_title), SearchTarget.Tab(StudioTab.Position, false),
+        "layout.size_position", str(R.string.precision_tuning_title), SearchTarget.Tab(StudioTab.Appearance, false),
         layout, Icons.Rounded.Tune, "",
         listOf("width", "height", "offset", "corner", "radius", "size", "position", "move", "pill", "portrait")
     )
     add(
         "layout.show_landscape", str(R.string.toggle_show_in_landscape_title),
-            SearchTarget.Tab(StudioTab.Position, true),
+            SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, str(R.string.toggle_show_in_landscape_desc),
         listOf("landscape", "rotate", "horizontal", "rotation", "hide"), "layout.show_landscape"
     )
     add(
-        "layout.edge_inset", str(R.string.landscape_edge_inset_title), SearchTarget.Tab(StudioTab.Position, true),
+        "layout.edge_inset", str(R.string.landscape_edge_inset_title), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, str(R.string.landscape_edge_inset_desc),
         listOf("edge", "inset", "margin", "corner", "side", "distance", "landscape", "circle", "bar"), "layout.edge_inset"
     )
     add(
-        "layout.landscape", str(R.string.tab_position), SearchTarget.Tab(StudioTab.Position, true),
+        "layout.landscape", str(R.string.tab_position), SearchTarget.Tab(StudioTab.Appearance, true),
         layout, Icons.Rounded.Tune, "",
         listOf("landscape", "camera", "circle", "corner bar", "inset", "rotate", "rotation", "horizontal", "width", "height", "size", "cutout with content")
     )
@@ -215,7 +215,7 @@ private fun SearchIndexBuilder.addLayoutEntries() {
 
 private fun SearchIndexBuilder.addDemoEntry() {
     add(
-        "demo", str(R.string.tab_demo), SearchTarget.Tab(StudioTab.Demo), str(R.string.tab_demo),
+        "demo", str(R.string.tab_demo), detail(FeatureDetailSection.Demo), str(R.string.tab_demo),
         Icons.Rounded.FlashOn, "", listOf("sample", "test", "preview", "show card", "try")
     )
 }

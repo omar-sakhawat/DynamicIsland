@@ -318,3 +318,9 @@
 
 ### §۲۴٫۲ — خطای کامپایل تور: دو کلاس هارنس
 `IslandVisualTour.kt` دو کلاس Robolectric دارد (`IslandVisualTour` و `IslandVisualTourFa`)؛ `hubScene()` فقط در کلاس اول اضافه شده بود → `Unresolved reference 'hubScene'` در `homeFa()` (دو retry هم همان خطا را داد، پس گذرا نبود). هلپر در کلاس FA هم تکرار شد؛ ۲۰ تست حفظ شدند. درس: هارنس تور دو `rule` مستقل دارد، هر تغییر کمکی باید در هر دو کلاس اعمال شود.
+
+### §۲۴٫۳ — تست زندهٔ ۱.۰.۲۱ (tinydroid)
+- APK release (vCode22) نصب شد؛ پشت دیالوگ خوشآمدگویی، معماری جدید روی دستگاه دیده شد (هابهای Home/Island/System + کارت PRIORITIES) — غیر debuggable بودن release فقط جلوی تپها را گرفت (محدودیت شناختهشدهٔ tinydroid)، screencap سالم بود.
+- debug ۱.۰.۲۱ نصب و تعامل کامل انجام شد: دشبورد روشن (قهرمان، پیشنمایش زنده، کاشیهای Power/Colors، PRIORITIES، EVERYTHING ELSE) ✓
+- هاب System → Appearance → «Dark» → دنیای تیره همان لحظه اعمال شد: صفحهٔ جزئیات «Notifications & Privacy» با پنلهای خطمویی، هاب System تیره، و دشبورد خانهٔ تیره — **همان معماری،دو پالت** ✓
+- نتیجه: تغییر ناوبری/چیدمان/پالت در هر دو زبان و هر دو دنیا سالم؛ رگرسیونی دیده نشد.

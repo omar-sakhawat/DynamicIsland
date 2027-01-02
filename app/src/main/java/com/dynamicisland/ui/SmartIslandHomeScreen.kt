@@ -465,8 +465,11 @@ private fun StudioPage(
             )
         }
 
-        // 1.0.17: sticky mini preview above every tab — real colors, always visible
-        IslandMiniPreviewBar(settings = settings, enabled = settings.enabled)
+        // 1.0.18 audit: sticky mini preview only on tabs WITHOUT a full preview card,
+        // so no screen shows the island preview twice
+        if (selectedTab == StudioTab.Settings || selectedTab == StudioTab.Demo) {
+            IslandMiniPreviewBar(settings = settings, enabled = settings.enabled)
+        }
 
         when (selectedTab) {
             StudioTab.Studio -> StudioMainTab(

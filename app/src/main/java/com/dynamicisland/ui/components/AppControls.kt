@@ -104,8 +104,8 @@ internal fun SectionHeaderLabel(
     Text(
         text = text,
         style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontWeight = FontWeight.Medium,
         modifier = modifier.padding(start = 6.dp, bottom = 2.dp)
     )
 }

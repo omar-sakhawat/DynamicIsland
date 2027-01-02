@@ -62,6 +62,7 @@ import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.SliderSettingItem
+import com.dynamicisland.ui.components.SectionHeaderLabel
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.ui.glass.Switch
 import kotlinx.coroutines.CoroutineScope

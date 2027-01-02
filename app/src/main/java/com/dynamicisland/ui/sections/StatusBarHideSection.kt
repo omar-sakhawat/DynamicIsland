@@ -37,6 +37,7 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsGroupTitle
+import com.dynamicisland.ui.components.InfoDescriptionButton
 import com.dynamicisland.ui.components.TitleWithInfo
 import com.dynamicisland.ui.components.primarySectionColor
 import com.dynamicisland.ui.components.CollapsibleCard

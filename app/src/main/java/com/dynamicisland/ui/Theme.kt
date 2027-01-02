@@ -38,6 +38,10 @@ import com.dynamicisland.ui.glass.LiquidGlassBackdrop
 import com.dynamicisland.ui.glass.LocalGlassBackdropColors
 import com.dynamicisland.ui.glass.LocalGlassDark
 import com.dynamicisland.ui.glass.LocalLiquidGlass
+import com.dynamicisland.ui.hub.LocalHubPalette
+import com.dynamicisland.ui.hub.asHub
+import com.dynamicisland.ui.hub.hubAccent
+import com.dynamicisland.ui.hub.hubPalette
 
 // The app's theme: Material 3 colour roles built from one accent colour (or the wallpaper with Material You), drawn
 // flat or as liquid glass (translucent panels over a soft colour backdrop, see ui/glass)
@@ -149,6 +153,8 @@ fun SmartIslandTheme(
     materialYou: Boolean = SmartIslandSettings.Default.materialYou,
     /** Accent colour (ARGB) the palette is built from when Material You is off. */
     accentColor: Long = SmartIslandSettings.Default.accentColor,
+    /** 1.0.21: Hub worlds — one architecture, light (One UI-like) or dark (Linear-like). */
+    hubDesign: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -157,13 +163,16 @@ fun SmartIslandTheme(
         "dark" -> true
         else -> darkTheme
     }
-    val solid = remember(materialYou, accentColor, useDark, context) {
+    val seed = Color(accentColor.toInt())
+    val base = remember(materialYou, accentColor, useDark, context) {
         if (materialYou && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (useDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         } else {
-            accentColorScheme(Color(accentColor.toInt()), useDark)
+            accentColorScheme(seed, useDark)
         }
     }
+    // The two Hub worlds override the tonal roles but keep the user's accent hue.
+    val solid = if (hubDesign) base.asHub(seed, useDark) else base
     val colorScheme = if (liquidGlass) solid.asGlass(useDark) else solid
 
     // keep the status / navigation bar icons readable when the chosen theme differs from the phone's
@@ -187,6 +196,9 @@ fun SmartIslandTheme(
             LocalLiquidGlass provides liquidGlass,
             LocalGlassDark provides useDark,
             LocalAppSemanticColors provides semanticColors,
+            LocalHubPalette provides remember(useDark, accentColor) {
+                hubPalette(useDark, hubAccent(seed, useDark))
+            },
             LocalGlassBackdropColors provides remember(solid) {
                 GlassBackdropColors(solid.background, solid.primary, solid.tertiary, solid.secondary)
             }

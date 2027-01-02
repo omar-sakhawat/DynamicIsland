@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.ui.components.InfoDescriptionButton
 import com.dynamicisland.ui.glass.Card
+import com.dynamicisland.ui.hub.LocalHubPalette
 
 @Composable
 fun SettingsCard(
@@ -36,9 +37,11 @@ fun SettingsCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(cornerRadius),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        // 1.0.19: a hairline around every card turned the page into a grid of boxes.
-        // Tonal elevation alone separates groups; the glass theme draws its own edge.
-        border = null,
+        // 1.0.21 Hub: the dark world separates panels with one hairline;
+        // the light world relies on white-on-blue tonal elevation.
+        border = if (LocalHubPalette.current.dark) {
+            androidx.compose.foundation.BorderStroke(1.dp, LocalHubPalette.current.hairline)
+        } else null,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         content = content
     )

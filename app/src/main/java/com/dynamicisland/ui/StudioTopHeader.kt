@@ -53,7 +53,8 @@ internal fun contentSidePadding(screenWidthDp: Int): Dp {
 internal fun StudioTopHeader(
     isIslandEnabled: Boolean,
     canEnable: Boolean,
-    onHealthClick: () -> Unit
+    onHealthClick: () -> Unit,
+    hubHeaderHidden: Boolean = false
 ) {
     val context = LocalContext.current
     val appIcon = rememberCachedAppIcon(context.packageName)
@@ -82,6 +83,9 @@ internal fun StudioTopHeader(
         )
     }
 
+    // 1.0.21: the dashboard carries its own hero (title + status), so the old
+    // duplicate app-name header is hidden on the Home hub.
+    if (!hubHeaderHidden) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -153,6 +157,7 @@ internal fun StudioTopHeader(
                 .clip(CircleShape)
                 .clickable(onClick = onHealthClick)
         )
+    }
     }
 }
 

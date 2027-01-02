@@ -1638,9 +1638,10 @@
     <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Value chips now sit under the label, so long setting names never get squeezed into an ellipsis</item>
-        <item>Row labels get the full width on small phones; reading order is title then value</item>
-        <item>The mini preview bar stays on tabs without a full preview card</item>
+        <item>Hub architecture: one short dashboard first — hero, two quick tiles, three priorities, everything else behind progressive disclosure</item>
+        <item>Bottom tab bar replaced by three top hubs (Home / Island / System); the same structure in both worlds</item>
+        <item>Two selectable worlds: soft light One UI-like canvas, or near-black Linear-like premium dark with hairline panels</item>
+        <item>Your accent colour still tints both worlds; System / Light / Dark in Appearance switches between them</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
@@ -1715,4 +1716,18 @@
     <string name="cd_a11y_reorder_app">Reorder %1$s</string>
     <string name="cd_a11y_title_settings">%1$s settings</string>
     <string name="cd_a11y_delete_all_from">Delete all from %1$s</string>
+    <string name="hub_segment_home">Home</string>
+    <string name="hub_segment_island">Island</string>
+    <string name="hub_segment_system">System</string>
+    <string name="hub_hero_title">Make it yours</string>
+    <string name="hub_hero_subtitle">A smarter, calmer way to stay in the flow.</string>
+    <string name="hub_quick_power">Power</string>
+    <string name="hub_quick_colors">Colors</string>
+    <string name="hub_quick_colors_caption">Pick your style</string>
+    <string name="hub_priorities">PRIORITIES</string>
+    <string name="hub_priority_notifications">Notifications</string>
+    <string name="hub_priority_appearance">Appearance</string>
+    <string name="hub_priority_behavior">Behavior</string>
+    <string name="hub_everything_else">EVERYTHING ELSE</string>
+    <string name="hub_more_settings">More settings</string>
 </resources>

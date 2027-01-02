@@ -1615,9 +1615,10 @@
     <string name="brand_steps_google">معمولاً خارج‌کردن از بهینه‌سازی باتری کافی است؛ اگر جزیره قطع شد: تنظیمات → برنامه‌ها → اسمارت آیلند → باتری → بدون محدودیت.</string>
 
     <string-array name="whats_new_items">
-        <item>چیپ مقدارها به زیر عنوان رفت تا نام تنظیمات بلند دیگر له نشود و وسط نبرد</item>
-        <item>در گوشی‌های باریک عنوان ردیف تمام عرض را می‌گیرد؛ ترتیب خواندن: عنوان، سپس مقدار</item>
-        <item>نوار پیش‌نمایش کوچک فقط در تب‌هایی است که کارت پیش‌نمایش کامل ندارند</item>
+        <item>معماری هاب: صفحهٔ اول یک دشبورد کوتاه — قهرمان، دو کاشی سریع، سه اولویت، بقیه پشت نمایش تدریجی</item>
+        <item>نوار تب پایین جایش را به سه هاب بالا داد (خانه / جزیره / سامانه)؛ یک ساختار در هر دو دنیا</item>
+        <item>دو دنیای قابل انتخاب: بوم روشن و نرم یا مشکی ممتاز با پنلهای خطنازک</item>
+        <item>رنگ تأکیدی تو هر دو دنیا را رنگآمیزی میکند؛ سیستم / روشن / تیره در ظاهر، جابهجایشان میکند</item>
     </string-array>
     <string name="theme_share_title">اشتراک این ظاهر</string>
     <string name="theme_share_desc">رنگ‌ها، شکل و حالت تم به‌صورت یک فایل کوچک — روی گوشی دیگر واردش کنید.</string>
@@ -1692,4 +1693,18 @@
     <string name="cd_a11y_reorder_app">تغییر ترتیب %1$s</string>
     <string name="cd_a11y_title_settings">تنظیمات %1$s</string>
     <string name="cd_a11y_delete_all_from">حذف همهٔ %1$s</string>
+    <string name="hub_segment_home">خانه</string>
+    <string name="hub_segment_island">جزیره</string>
+    <string name="hub_segment_system">سامانه</string>
+    <string name="hub_hero_title">مال خودت کن</string>
+    <string name="hub_hero_subtitle">راهی هوشمندتر و آرامتر برای همراه ماندن.</string>
+    <string name="hub_quick_power">پاور</string>
+    <string name="hub_quick_colors">رنگها</string>
+    <string name="hub_quick_colors_caption">سبک خود را بگزین</string>
+    <string name="hub_priorities">اولویتها</string>
+    <string name="hub_priority_notifications">اعلانها</string>
+    <string name="hub_priority_appearance">ظاهر</string>
+    <string name="hub_priority_behavior">رفتار</string>
+    <string name="hub_everything_else">بقیهٔ تنظیمات</string>
+    <string name="hub_more_settings">همهٔ تنظیمات</string>
 </resources>

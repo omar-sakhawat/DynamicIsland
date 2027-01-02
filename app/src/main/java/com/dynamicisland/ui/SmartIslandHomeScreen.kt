@@ -69,6 +69,8 @@ import com.dynamicisland.BuildConfig
 import com.dynamicisland.data.INotificationRepository
 import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.components.IslandMiniPreviewBar
+import com.dynamicisland.ui.hub.HubDashboard
+import com.dynamicisland.ui.hub.HubTopNavigation
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import com.dynamicisland.data.NoCutoutPrompt
 import com.dynamicisland.data.SmartIslandSettings
@@ -344,18 +346,8 @@ fun SmartIslandHomeScreen(
     CompositionLocalProvider(LocalSearchFocus provides searchFocus) {
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = {
-            if (activeDetailSection == null) {
-                StudioBottomNavigationBar(
-                    selectedTab = visibleSelectedTab,
-                    showDemoSection = settings.showDemoSection,
-                    onTabSelected = { tab ->
-                        transitionDirection = if (tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
-                        selectedTab = tab
-                    }
-                )
-            }
-        }
+        // 1.0.21 Hub: navigation moved to the top switcher inside StudioPage.
+        bottomBar = {}
     ) { scaffoldPadding ->
         AnimatedContent(
             targetState = activeDetailSection,
@@ -389,6 +381,10 @@ fun SmartIslandHomeScreen(
                     onSearchQueryChange = { searchQuery = it },
                     onSearchPick = onSearchPick,
                     onLayoutModeChange = { layoutMode = it },
+                    onTabSelected = { tab ->
+                        transitionDirection = if (tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
+                        selectedTab = tab
+                    },
                     onNavigateTo = navigateTo,
                     scope = scope,
                     context = context
@@ -435,6 +431,7 @@ private fun StudioPage(
     onSearchQueryChange: (String) -> Unit,
     onSearchPick: (SettingsSearchEntry) -> Unit,
     onLayoutModeChange: (LayoutMode) -> Unit,
+    onTabSelected: (StudioTab) -> Unit,
     onNavigateTo: (FeatureDetailSection) -> Unit,
     scope: CoroutineScope,
     context: Context
@@ -459,14 +456,17 @@ private fun StudioPage(
             StudioTopHeader(
                 isIslandEnabled = settings.enabled,
                 canEnable = canEnable,
+                hubHeaderHidden = selectedTab == StudioTab.Studio,
                 onHealthClick = {
                     onNavigateTo(FeatureDetailSection.PermissionsCenter)
                 }
             )
         }
 
-        // 1.0.18 audit: sticky mini preview only on tabs WITHOUT a full preview card,
-        // so no screen shows the island preview twice
+        // 1.0.21: one common navigation architecture for both worlds
+        HubTopNavigation(selectedTab = selectedTab, onTabSelected = onTabSelected)
+
+        // sticky mini preview only on hubs WITHOUT a full preview card
         if (selectedTab == StudioTab.Settings || selectedTab == StudioTab.Demo) {
             IslandMiniPreviewBar(settings = settings, enabled = settings.enabled)
         }
@@ -474,7 +474,7 @@ private fun StudioPage(
         when (selectedTab) {
             StudioTab.Studio -> StudioMainTab(
                 settings, editing, canEnable, overlayGranted, notificationGranted, batteryIgnored,
-                resolvedRepository, onLayoutModeChange, onNavigateTo, scope, context
+                resolvedRepository, onLayoutModeChange, onTabSelected, onNavigateTo, scope, context
             )
 
             StudioTab.Position -> PositionTab(
@@ -509,46 +509,23 @@ private fun StudioMainTab(
     batteryIgnored: Boolean,
     resolvedRepository: SmartIslandSettingsRepository,
     onLayoutModeChange: (LayoutMode) -> Unit,
+    onTabSelected: (StudioTab) -> Unit,
     onNavigateTo: (FeatureDetailSection) -> Unit,
     scope: CoroutineScope,
     context: Context
 ) {
     Box(Modifier.springEntrance(0)) {
-        MasterPowerCard(
-            enabled = settings.enabled,
+        HubDashboard(
+            settings = settings,
             canEnable = canEnable,
-            overlayGranted = overlayGranted,
-            notificationGranted = notificationGranted,
-            batteryIgnored = batteryIgnored,
-            onCheckedChange = { turnOn ->
-                if (turnOn) {
-                    SystemServiceRecovery.requestRecovery(context)
-                }
+            onTogglePower = { turnOn ->
+                if (turnOn) SystemServiceRecovery.requestRecovery(context)
                 scope.launch { resolvedRepository.setEnabled(turnOn) }
             },
-            onSetupPermissionsClick = {
-                onNavigateTo(FeatureDetailSection.PermissionsCenter)
-            }
+            onNavigateTo = onNavigateTo,
+            onOpenSettingsHub = { onTabSelected(StudioTab.Settings) },
+            onOpenPermissions = { onNavigateTo(FeatureDetailSection.PermissionsCenter) }
         )
-    }
-
-    Box(Modifier.springEntrance(1)) {
-        IslandLivePreviewCard(settings = editing.settings)
-    }
-
-    Box(Modifier.springEntrance(2)) {
-        EventTogglesSection(
-            settings = editing.settings,
-            repository = editing.repository,
-            landscape = editing.mode.landscape,
-            onOpenFaceIdSettings = {
-                onNavigateTo(FeatureDetailSection.FaceIdSettings)
-            }
-        )
-    }
-
-    Box(Modifier.springEntrance(3)) {
-        HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
     }
 }
 

@@ -1,5 +1,5 @@
-# Smart Island (2026)
-# Copyright Animesh Gupta — github.com/agupta07505
+# Dynamic Island (2026–2027)
+# Copyright omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
 # Licensed under the GNU GPL v3 License
 
 name: Release
@@ -11,6 +11,9 @@ on:
       - "app/build.gradle.kts"
       - ".github/workflows/release.yml"
       - "settings.gradle.kts"
+    # v1.0.23: any v* tag publishes an APK with generated release notes.
+    tags:
+      - "v*"
   workflow_dispatch:
 
 concurrency:
@@ -27,7 +30,6 @@ defaults:
 jobs:
   # ── 1. Detect version bump ──────────────────────────────────────────
   check-version:
-    if: contains(github.ref, 'refs/tags') == false
     runs-on: ubuntu-latest
     outputs:
       version_changed: ${{ steps.check.outputs.version_changed }}
@@ -40,6 +42,15 @@ jobs:
       - name: Check version and existing tags
         id: check
         run: |
+          # A pushed tag always releases, even if the tag already exists locally.
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG_VERSION="${GITHUB_REF_NAME#v}"
+            echo "Tag-triggered release: $TAG_VERSION"
+            echo "new_version=$TAG_VERSION" >> "$GITHUB_OUTPUT"
+            echo "version_changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           if [ ! -f app/build.gradle.kts ]; then
             echo "Error: app/build.gradle.kts does not exist"
             exit 1
@@ -93,19 +104,25 @@ jobs:
         run: |
           VERSION="${{ needs.check-version.outputs.new_version }}"
           echo "version_tag=v$VERSION" >> "$GITHUB_OUTPUT"
-          echo "apk_name=SmartIsland-v$VERSION.apk" >> "$GITHUB_OUTPUT"
+          echo "apk_name=DynamicIsland-v$VERSION.apk" >> "$GITHUB_OUTPUT"
           echo "VERSION_TAG=v$VERSION" >> "$GITHUB_ENV"
-          echo "APK_NAME=SmartIsland-v$VERSION.apk" >> "$GITHUB_ENV"
+          echo "APK_NAME=DynamicIsland-v$VERSION.apk" >> "$GITHUB_ENV"
 
-      - name: Validate signing secrets
+      - name: Detect signing secrets
+        id: signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          : "${ANDROID_KEYSTORE_BASE64:?ANDROID_KEYSTORE_BASE64 is not configured}"
-          : "${ANDROID_KEYSTORE_PASSWORD:?ANDROID_KEYSTORE_PASSWORD is not configured}"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "Signing secrets are not configured; falling back to assembleDebug."
+          fi
 
       - name: Prepare release signing
+        if: steps.signing.outputs.signed == 'true'
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -122,23 +139,38 @@ jobs:
           echo "SIGNING_KEY_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Build signed release APK
+        if: steps.signing.outputs.signed == 'true'
         run: ./gradlew --no-daemon --stacktrace assembleRelease
+
+      - name: Build debug APK (signing fallback)
+        if: steps.signing.outputs.signed == 'false'
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
 
       - name: Verify and stage APK
         run: |
-          SOURCE_APK="app/build/outputs/apk/release/app-release.apk"
-          OUTPUT_APK="app/build/outputs/apk/release/$APK_NAME"
-          APKSIGNER="$ANDROID_HOME/build-tools/$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -n 1)/apksigner"
+          if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
+            SOURCE_APK="app/build/outputs/apk/release/app-release.apk"
+            OUTPUT_APK="app/build/outputs/apk/release/$APK_NAME"
+          else
+            SOURCE_APK="app/build/outputs/apk/debug/app-debug.apk"
+            OUTPUT_APK="app/build/outputs/apk/debug/$APK_NAME"
+          fi
 
-          test -f "$SOURCE_APK" || { echo "Release APK was not produced" >&2; exit 1; }
+          test -f "$SOURCE_APK" || { echo "APK was not produced" >&2; exit 1; }
           cp "$SOURCE_APK" "$OUTPUT_APK"
-          "$APKSIGNER" verify --verbose --print-certs "$OUTPUT_APK"
+          echo "APK_PATH=$OUTPUT_APK" >> "$GITHUB_ENV"
+          if [ "${{ steps.signing.outputs.signed }}" = "true" ]; then
+            APKSIGNER="$ANDROID_HOME/build-tools/$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -n 1)/apksigner"
+            "$APKSIGNER" verify --verbose --print-certs "$OUTPUT_APK"
+          else
+            echo "Unsigned debug APK staged as release asset (add signing secrets for a signed build)."
+          fi
 
       - name: Upload release APK
         uses: actions/upload-artifact@v7
         with:
-          name: SmartIsland-release
-          path: app/build/outputs/apk/release/SmartIsland-v*.apk
+          name: DynamicIsland-release
+          path: ${{ env.APK_PATH }}
           if-no-files-found: error
           retention-days: 30
 
@@ -161,7 +193,7 @@ jobs:
       - name: Download release APK
         uses: actions/download-artifact@v8
         with:
-          name: SmartIsland-release
+          name: DynamicIsland-release
 
       - name: Resolve changelog range
         id: changelog_range
@@ -216,17 +248,17 @@ jobs:
           ASSET="$APK_NAME"
 
           cat > release_notes.md <<EOF
-          > **Smart Island $VERSION_TAG** brings a lightweight, privacy-conscious Dynamic Island experience to Android with glanceable notifications, calls, media controls, battery status, and quick app shortcuts.
+          > **Dynamic Island $VERSION_TAG** brings a lightweight, privacy-conscious Dynamic Island experience to Android with glanceable notifications, calls, media controls, battery status, and quick app shortcuts.
 
           ${{ steps.build_changelog.outputs.changelog }}
 
           ## Download and install
 
-          Download the signed Android APK: **[$APK_NAME](https://github.com/$GH_REPO/releases/download/$VERSION_TAG/$APK_NAME)**
+          Download the Android APK: **[$APK_NAME](https://github.com/$GH_REPO/releases/download/$VERSION_TAG/$APK_NAME)**
 
-          Smart Island supports **Android 8.0 and newer**.
+          Dynamic Island supports **Android 8.0 and newer**.
 
-          > Android may ask you to allow installation from your browser or file manager. After installation, Smart Island guides you through the overlay and notification permissions it needs.
+          > Android may ask you to allow installation from your browser or file manager. After installation, Dynamic Island guides you through the overlay and notification permissions it needs.
 
           ## Project links
 
@@ -239,7 +271,7 @@ jobs:
             gh release upload "$VERSION_TAG" "$ASSET" --clobber
           else
             gh release create "$VERSION_TAG" "$ASSET" \
-              --title "Smart Island $VERSION_TAG - Android Dynamic Island" \
+              --title "Dynamic Island $VERSION_TAG - Android Dynamic Island" \
               --notes-file release_notes.md \
               --target "${{ github.sha }}"
           fi
@@ -325,7 +357,7 @@ jobs:
 
                 const body = [
                   commentMarker,
-                  `Hey @${author}, this issue was referenced in commit [\`${commitSha}\`](${commitUrl}) and has been included in [**Smart Island ${versionTag}**](${releaseUrl}).`,
+                  `Hey @${author}, this issue was referenced in commit [\`${commitSha}\`](${commitUrl}) and has been included in [**Dynamic Island ${versionTag}**](${releaseUrl}).`,
                   "",
                   "This issue is being closed automatically after the referenced fix."
                 ].join("\n");

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -282,7 +281,7 @@ private fun AppFilterDialog(
     HistoryListDialog(
         icon = Icons.Rounded.FilterList,
         title = stringResource(R.string.filter_by_app),
-        hint = "Select an app to view its notifications, or choose All Apps to see all logs together.",
+        hint = stringResource(R.string.history_select_app_hint),
         onDismiss = onDismiss
     ) {
         item(key = "filter_dialog_all_apps") {
@@ -487,7 +486,7 @@ private fun NotificationDetailDialog(
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(24.dp)
             )
-            SettingsGroupTitle("Message Inspection Details")
+            SettingsGroupTitle(stringResource(R.string.history_message_details))
         }
 
         SettingsDivider()

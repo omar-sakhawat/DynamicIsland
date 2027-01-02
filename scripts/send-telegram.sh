@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Smart Island (2026)
-# © Animesh Gupta — github.com/agupta07505
+# Dynamic Island (2026–2027)
+# © omar-sakhawat — github.com/omar-sakhawat
 # Licensed under the GNU GPL v3 License
 #
 # Forwards build artifacts (APKs) to a Telegram group with topics.
@@ -33,7 +33,7 @@ escape_html() {
 
 FILE_NAME="$(basename "$APK_PATH")"
 FILE_SIZE="$(du -h "$APK_PATH" | cut -f1)"
-REPO="${GITHUB_REPOSITORY:-agupta07505/SmartIsland}"
+REPO="${GITHUB_REPOSITORY:-omar-sakhawat/DynamicIsland}"
 RUN_ID="${GITHUB_RUN_ID:-}"
 RUN_URL="https://github.com/${REPO}/actions/runs/${RUN_ID}"
 COMMIT_SHA="${GITHUB_SHA:-}"
@@ -70,7 +70,7 @@ fi
 
 # ── Build HTML caption ──────────────────────────────────────────
 if [[ "$BUILD_TYPE" =~ [Rr]elease ]]; then
-  CAPTION="🚀 <b>Smart Island ${VERSION} — New Release</b>
+  CAPTION="🚀 <b>Dynamic Island ${VERSION} — New Release</b>
 
 ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -94,12 +94,12 @@ ${RECENT_COMMITS}
   🌐 <a href=\"https://smartisland.vercel.app\">Website</a>
 
 ━━━━━━━━━━━━━━━━━━━━━━
-🏝️ <i>Smart Island — Dynamic Island for Android</i>
+🏝️ <i>Dynamic Island — Dynamic Island for Android</i>
 🔒 <i>No internet · No ads · No analytics · 100% on-device</i>"
 
 else
   # Debug / Dev build
-  CAPTION="🛠 <b>Smart Island Dev Build #${RUN_NUMBER}</b>
+  CAPTION="🛠 <b>Dynamic Island Dev Build #${RUN_NUMBER}</b>
 
 ━━━━━━━━━━━━━━━━━━━━━━
 
@@ -122,7 +122,7 @@ ${RECENT_COMMITS}
   📊 <a href=\"https://github.com/${REPO}/actions\">All CI Runs</a>
 
 ━━━━━━━━━━━━━━━━━━━━━━
-🏝️ <i>Smart Island — Dev Testing Build</i>
+🏝️ <i>Dynamic Island — Dev Testing Build</i>
 ⚠️ <i>For testing only — not signed for distribution</i>"
 fi
 

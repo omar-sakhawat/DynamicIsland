@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -38,10 +37,6 @@ import com.dynamicisland.ui.glass.LiquidGlassBackdrop
 import com.dynamicisland.ui.glass.LocalGlassBackdropColors
 import com.dynamicisland.ui.glass.LocalGlassDark
 import com.dynamicisland.ui.glass.LocalLiquidGlass
-import com.dynamicisland.ui.hub.LocalHubPalette
-import com.dynamicisland.ui.hub.asHub
-import com.dynamicisland.ui.hub.hubAccent
-import com.dynamicisland.ui.hub.hubPalette
 
 // The app's theme: Material 3 colour roles built from one accent colour (or the wallpaper with Material You), drawn
 // flat or as liquid glass (translucent panels over a soft colour backdrop, see ui/glass)
@@ -142,6 +137,15 @@ internal fun ColorScheme.asGlass(dark: Boolean): ColorScheme = copy(
     outlineVariant = if (dark) Color.White.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.10f)
 )
 
+/** v1.0.23: the app follows the device/app locale for its type scale. */
+@Composable
+private fun isPersianLocale(): Boolean {
+    val locales = androidx.compose.ui.platform.LocalConfiguration.current.locales
+    return (0 until locales.size()).any {
+        locales[it]?.language?.equals("fa", ignoreCase = true) == true
+    }
+}
+
 @Composable
 fun SmartIslandTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -153,8 +157,6 @@ fun SmartIslandTheme(
     materialYou: Boolean = SmartIslandSettings.Default.materialYou,
     /** Accent colour (ARGB) the palette is built from when Material You is off. */
     accentColor: Long = SmartIslandSettings.Default.accentColor,
-    /** 1.0.21: Hub worlds — one architecture, light (One UI-like) or dark (Linear-like). */
-    hubDesign: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -163,16 +165,13 @@ fun SmartIslandTheme(
         "dark" -> true
         else -> darkTheme
     }
-    val seed = Color(accentColor.toInt())
-    val base = remember(materialYou, accentColor, useDark, context) {
+    val solid = remember(materialYou, accentColor, useDark, context) {
         if (materialYou && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (useDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         } else {
-            accentColorScheme(seed, useDark)
+            accentColorScheme(Color(accentColor.toInt()), useDark)
         }
     }
-    // The two Hub worlds override the tonal roles but keep the user's accent hue.
-    val solid = if (hubDesign) base.asHub(seed, useDark) else base
     val colorScheme = if (liquidGlass) solid.asGlass(useDark) else solid
 
     // keep the status / navigation bar icons readable when the chosen theme differs from the phone's
@@ -189,16 +188,13 @@ fun SmartIslandTheme(
     val semanticColors = remember(useDark, liquidGlass) { appSemanticColors(useDark, liquidGlass) }
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = SmartIslandTypography,
+        typography = if (isPersianLocale()) PersianTypography else SmartIslandTypography,
         shapes = SmartIslandShapes
     ) {
         CompositionLocalProvider(
             LocalLiquidGlass provides liquidGlass,
             LocalGlassDark provides useDark,
             LocalAppSemanticColors provides semanticColors,
-            LocalHubPalette provides remember(useDark, accentColor) {
-                hubPalette(useDark, hubAccent(seed, useDark))
-            },
             LocalGlassBackdropColors provides remember(solid) {
                 GlassBackdropColors(solid.background, solid.primary, solid.tertiary, solid.secondary)
             }

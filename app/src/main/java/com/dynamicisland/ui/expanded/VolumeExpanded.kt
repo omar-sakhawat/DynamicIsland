@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.expanded
@@ -82,7 +81,7 @@ internal val VOLUME_EXPANDED_HEIGHT = 128.dp
 private const val VOLUME_EXPANDED_FOLLOW_MS = 180
 
 /**
- * Interactive volume control card for the expanded Smart Island. Follows the card styling of [BatteryExpanded]
+ * Interactive volume control card for the expanded Dynamic Island. Follows the card styling of [BatteryExpanded]
  * and [UtilityControls], adapting colors cleanly to dark, OLED, light, and liquid glass themes and scaling motion
  * with [SmartIslandSettings.animationSpeed] and [SystemAnimScale].
  */

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
@@ -33,7 +32,7 @@ object ReportSharer {
             val send = Intent(Intent.ACTION_SEND)
                 .setType("text/plain")
                 .putExtra(Intent.EXTRA_TEXT, trimmed)
-                .putExtra(Intent.EXTRA_SUBJECT, "Smart Island diagnostic report")
+                .putExtra(Intent.EXTRA_SUBJECT, "Dynamic Island diagnostic report")
             context.startActivity(
                 Intent.createChooser(send, context.getString(com.dynamicisland.R.string.help_share_report))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

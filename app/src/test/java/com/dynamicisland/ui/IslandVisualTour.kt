@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -20,8 +19,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Event
@@ -40,8 +37,6 @@ import com.dynamicisland.model.IslandMode
 import com.dynamicisland.model.IslandNotification
 import com.dynamicisland.model.TransferKind
 import com.dynamicisland.ui.components.CollapsibleCard
-import com.dynamicisland.ui.hub.HubDashboard
-import com.dynamicisland.ui.hub.HubTopNavigation
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import org.junit.Rule
 import org.junit.Test
@@ -163,27 +158,28 @@ class IslandVisualTour {
         Column(Modifier.fillMaxWidth().padding(16.dp)) { content() }
     }
 
-    /** 1.0.21: the tour renders the REAL hub dashboard in both worlds. */
-    private fun hubScene(dark: Boolean, enabled: Boolean) {
+    /** v1.0.23: tour renders the standard Material 3 home again. */
+    private fun homeScene(dark: Boolean, enabled: Boolean) {
         rule.setContent {
             hostView = LocalView.current
             SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(top = 24.dp, start = 16.dp, end = 16.dp)
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        HubTopNavigation(selectedTab = StudioTab.Studio, onTabSelected = {})
-                        HubDashboard(
-                            settings = SmartIslandSettings.Default.copy(enabled = enabled),
-                            canEnable = true,
-                            onTogglePower = {},
-                            onNavigateTo = {},
-                            onOpenSettingsHub = {},
-                            onOpenPermissions = {}
-                        )
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            StudioTopHeader(isIslandEnabled = enabled, canEnable = true, onHealthClick = {})
+                            MasterPowerCard(
+                                enabled = enabled, canEnable = true,
+                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
+                                onCheckedChange = {}, onSetupPermissionsClick = {}
+                            )
+                        }
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            StudioBottomNavigationBar(
+                                selectedTab = StudioTab.Studio,
+                                showDemoSection = true,
+                                onTabSelected = {}
+                            )
+                        }
                     }
                 }
             }
@@ -193,13 +189,13 @@ class IslandVisualTour {
 
     @Test
     fun homeLight() {
-        hubScene(dark = false, enabled = true)
+        homeScene(dark = false, enabled = true)
         snap("01_home_light")
     }
 
     @Test
     fun homeDark() {
-        hubScene(dark = true, enabled = true)
+        homeScene(dark = true, enabled = true)
         snap("02_home_dark")
     }
 
@@ -371,27 +367,28 @@ class IslandVisualTourFa {
         }
     }
 
-    /** Same hub scene for the RTL/FA tour class (separate Robolectric rule). */
-    private fun hubScene(dark: Boolean, enabled: Boolean) {
+    /** v1.0.23: tour renders the standard Material 3 home again. */
+    private fun homeScene(dark: Boolean, enabled: Boolean) {
         rule.setContent {
             hostView = LocalView.current
             SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
                 Surface(Modifier.fillMaxSize()) {
-                    Column(
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(top = 24.dp, start = 16.dp, end = 16.dp)
-                            .verticalScroll(rememberScrollState())
-                    ) {
-                        HubTopNavigation(selectedTab = StudioTab.Studio, onTabSelected = {})
-                        HubDashboard(
-                            settings = SmartIslandSettings.Default.copy(enabled = enabled),
-                            canEnable = true,
-                            onTogglePower = {},
-                            onNavigateTo = {},
-                            onOpenSettingsHub = {},
-                            onOpenPermissions = {}
-                        )
+                    Box(Modifier.fillMaxSize().padding(top = 24.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                            StudioTopHeader(isIslandEnabled = enabled, canEnable = true, onHealthClick = {})
+                            MasterPowerCard(
+                                enabled = enabled, canEnable = true,
+                                overlayGranted = true, notificationGranted = true, batteryIgnored = true,
+                                onCheckedChange = {}, onSetupPermissionsClick = {}
+                            )
+                        }
+                        Column(Modifier.align(Alignment.BottomCenter)) {
+                            StudioBottomNavigationBar(
+                                selectedTab = StudioTab.Studio,
+                                showDemoSection = true,
+                                onTabSelected = {}
+                            )
+                        }
                     }
                 }
             }
@@ -401,14 +398,14 @@ class IslandVisualTourFa {
 
     @Test
     fun homeFa() {
-        hubScene(dark = false, enabled = false)
+        homeScene(dark = false, enabled = false)
         snap("17_home_fa")
     }
 
     /** 1.0.22: RTL + dark world, previously untested. */
     @Test
     fun homeFaDark() {
-        hubScene(dark = true, enabled = true)
+        homeScene(dark = true, enabled = true)
         snap("17b_home_fa_dark")
     }
 

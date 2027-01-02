@@ -1,5 +1,5 @@
-# Smart Island (2026)
-# Copyright Animesh Gupta — github.com/agupta07505
+# Dynamic Island (2026–2027)
+# Copyright omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
 # Licensed under the GNU GPL v3 License
 
 name: Telegram Community Notifications
@@ -49,7 +49,7 @@ jobs:
             const action = context.payload.action;
 
             const SEP = '\n━━━━━━━━━━━━━━━━━━━━━━\n';
-            const FOOTER = SEP + '🏝️ <i>Smart Island — ' + repo + '</i>';
+            const FOOTER = SEP + '🏝️ <i>Dynamic Island — ' + repo + '</i>';
 
             function esc(s) {
               return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -194,7 +194,7 @@ jobs:
                 + bioLine + locLine
                 + '\n  👥 <code>' + followers + '</code> followers  ·  📦 <code>' + publicRepos + '</code> repos'
                 + SEP
-                + '🔗 <a href="' + repoUrl + '">Smart Island on GitHub</a>  •  <a href="' + repoUrl + '/stargazers">All Stargazers</a>'
+                + '🔗 <a href="' + repoUrl + '">Dynamic Island on GitHub</a>  •  <a href="' + repoUrl + '/stargazers">All Stargazers</a>'
                 + FOOTER;
             }
 

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -114,7 +113,7 @@ internal fun HistoryMasterCard(
                     Column {
                         SettingsGroupTitle(stringResource(R.string.history_title))
                          Text(
-                             text = if (enabled) "Saving history • Private on device" else "Disabled",
+                             text = if (enabled) stringResource(R.string.history_saving_private) else stringResource(R.string.history_disabled),
                              style = MaterialTheme.typography.bodySmall,
                              color = if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                          )
@@ -319,7 +318,7 @@ private fun RetentionRow(
                         72 -> "3 Days"
                         168 -> "7 Days"
                         720 -> "30 Days"
-                        -1 -> "Forever"
+                        -1 -> stringResource(R.string.history_forever)
                         else -> "3 Days"
                     },
                     style = MaterialTheme.typography.labelSmall,

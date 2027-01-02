@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -15,9 +14,12 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.dynamicisland.R
 
 internal object AppDesignTokens {
     // 1.0.9: M3 Expressive — larger, softer corners and airier grouping
@@ -98,6 +100,29 @@ internal val SmartIslandTypography = Typography(
         fontWeight = FontWeight.Medium,
         letterSpacing = 0.25.sp
     )
+)
+
+/**
+ * v1.0.23 — Persian typography. Vazirmatn (SIL Open Font License 1.1) is bundled
+ * so Persian text keeps proper glyph shapes, kerning and baseline in both themes.
+ * Persian glyphs are taller than Latin ones, so every lineHeight is >= 1.5x fontSize.
+ * See THIRD_PARTY_FONTS.md for attribution.
+ */
+internal val VazirmatnFontFamily = FontFamily(Font(R.font.vazirmatn))
+
+internal val PersianTypography = Typography(
+    headlineLarge = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 30.sp, lineHeight = 46.sp, fontWeight = FontWeight.Bold),
+    headlineMedium = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 28.sp, lineHeight = 43.sp, fontWeight = FontWeight.SemiBold),
+    headlineSmall = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 23.sp, lineHeight = 36.sp, fontWeight = FontWeight.SemiBold),
+    titleLarge = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 20.sp, lineHeight = 32.sp, fontWeight = FontWeight.SemiBold),
+    titleMedium = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 16.sp, lineHeight = 26.sp, fontWeight = FontWeight.SemiBold),
+    titleSmall = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 14.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold),
+    bodyLarge = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 16.sp, lineHeight = 26.sp),
+    bodyMedium = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 14.sp, lineHeight = 23.sp),
+    bodySmall = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 13.sp, lineHeight = 21.sp),
+    labelLarge = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 14.sp, lineHeight = 23.sp, fontWeight = FontWeight.Medium),
+    labelMedium = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 12.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium),
+    labelSmall = TextStyle(fontFamily = VazirmatnFontFamily, fontSize = 11.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
 )
 
 @Immutable

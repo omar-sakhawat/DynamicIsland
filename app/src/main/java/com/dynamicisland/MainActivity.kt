@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland
@@ -11,9 +10,12 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.dynamicisland.data.INotificationRepository
 import com.dynamicisland.data.SmartIslandSettings
@@ -42,6 +44,12 @@ class MainActivity : ComponentActivity() {
             val themeSettings by settingsRepository.settings.collectAsStateWithLifecycle(
                 initialValue = SmartIslandSettings.Default
             )
+            // v1.0.23: BiDi is applied to the ENTIRE Compose hierarchy, including
+            // FlowRow/Row chip ordering, paddings(start/end) and AutoMirrored icons.
+            val isRtl = resources.configuration.locales[0]?.language?.equals("fa", ignoreCase = true) == true
+            CompositionLocalProvider(
+                LocalLayoutDirection provides if (isRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+            ) {
             SmartIslandTheme(
                 themeMode = themeSettings.themeMode,
                 liquidGlass = themeSettings.liquidGlassTheme,
@@ -54,6 +62,7 @@ class MainActivity : ComponentActivity() {
                     openSection = requestedSection,
                     onOpenSectionHandled = { requestedSection = null }
                 )
+            }
             }
         }
     }

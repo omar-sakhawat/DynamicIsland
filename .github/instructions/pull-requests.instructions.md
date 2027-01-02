@@ -1,11 +1,11 @@
 ---
 applyTo: "**"
-description: "Pull request review guidelines for Smart Island"
+description: "Pull request review guidelines for Dynamic Island"
 ---
 
 # Pull Request Review Guidelines for GitHub Copilot
 
-When assisting or reviewing Pull Requests for Smart Island:
+When assisting or reviewing Pull Requests for Dynamic Island:
 
 - **Verify PR Template Completion**: Ensure the PR description details the motivation, type of change, affected app areas, and testing checklist.
 - **UI Changes**: If UI/UX was modified, check that before/after screenshots or recordings are provided and do not expose private user notification data.

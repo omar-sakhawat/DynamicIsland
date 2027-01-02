@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -57,7 +56,7 @@ fun SupportSection() {
                     subtitle = stringResource(R.string.star_on_github_desc),
                     icon = Icons.Rounded.Star,
                     onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/agupta07505/SmartIsland"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/omar-sakhawat/DynamicIsland"))
                         runCatchingLogged(TAG, "Failed to open Star on GitHub link") {
                             context.startActivity(intent)
                         } ?: context.showToast("Cannot open link")
@@ -84,7 +83,7 @@ fun SupportSection() {
                     icon = Icons.Rounded.Feedback,
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/agupta07505/SmartIsland/issues/new?template=feature_request.md"))
+                            Uri.parse("https://github.com/omar-sakhawat/DynamicIsland/issues/new?template=feature_request.md"))
                         runCatchingLogged(TAG, "Failed to open Feature Request link") {
                             context.startActivity(intent)
                         } ?: context.showToast("Cannot open link")
@@ -98,7 +97,7 @@ fun SupportSection() {
                     icon = Icons.Rounded.BugReport,
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/agupta07505/SmartIsland/issues/new?template=bug_report.md"))
+                            Uri.parse("https://github.com/omar-sakhawat/DynamicIsland/issues/new?template=bug_report.md"))
                         runCatchingLogged(TAG, "Failed to open Bug Report link") {
                             context.startActivity(intent)
                         } ?: context.showToast("Cannot open link")
@@ -112,7 +111,7 @@ fun SupportSection() {
                     icon = Icons.Rounded.Gavel,
                     onClick = {
                         val intent = Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE"))
+                            Uri.parse("https://github.com/omar-sakhawat/DynamicIsland/blob/main/LICENSE"))
                         runCatchingLogged(TAG, "Failed to open License link") {
                             context.startActivity(intent)
                         } ?: context.showToast("Cannot open link")

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -109,7 +108,7 @@ internal fun ChangelogsHeader(
         )
         Icon(
             imageVector = if (isChangelogsExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-            contentDescription = if (isChangelogsExpanded) "Collapse" else "Expand",
+            contentDescription = if (isChangelogsExpanded) stringResource(R.string.github_collapse) else stringResource(R.string.github_expand),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
@@ -260,17 +259,17 @@ internal fun TopContributorsCard(
             } else {
                 ContributorChip(
                     contributor = GitHubContributor(
-                        login = "agupta07505",
+                        login = "omar-sakhawat",
                         avatarUrl = "",
-                        htmlUrl = "https://github.com/agupta07505",
+                        htmlUrl = "https://github.com/omar-sakhawat",
                         contributions = 100
                     )
                 ) {
                     onContributorClick(
                         GitHubContributor(
-                            login = "agupta07505",
+                            login = "omar-sakhawat",
                             avatarUrl = "",
-                            htmlUrl = "https://github.com/agupta07505",
+                            htmlUrl = "https://github.com/omar-sakhawat",
                             contributions = 100
                         )
                     )

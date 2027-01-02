@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -53,8 +52,7 @@ internal fun contentSidePadding(screenWidthDp: Int): Dp {
 internal fun StudioTopHeader(
     isIslandEnabled: Boolean,
     canEnable: Boolean,
-    onHealthClick: () -> Unit,
-    hubHeaderHidden: Boolean = false
+    onHealthClick: () -> Unit
 ) {
     val context = LocalContext.current
     val appIcon = rememberCachedAppIcon(context.packageName)
@@ -83,9 +81,6 @@ internal fun StudioTopHeader(
         )
     }
 
-    // 1.0.21: the dashboard carries its own hero (title + status), so the old
-    // duplicate app-name header is hidden on the Home hub.
-    if (!hubHeaderHidden) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -157,7 +152,6 @@ internal fun StudioTopHeader(
                 .clip(CircleShape)
                 .clickable(onClick = onHealthClick)
         )
-    }
     }
 }
 

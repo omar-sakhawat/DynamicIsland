@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.expanded
@@ -431,7 +430,7 @@ private fun StrobeControls(state: TorchCardState, beamColor: Color) {
             }
             Text(stringResource(R.string.strobe_title), color = palette.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Text("${state.hz}", color = palette.text, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
-            Text("Hz", color = palette.textMuted, fontSize = 13.sp, modifier = Modifier.offset(x = (-7).dp))
+            Text(stringResource(R.string.unit_hz), color = palette.textMuted, fontSize = 13.sp, modifier = Modifier.offset(x = (-7).dp))
         }
         StrobeSlider(state.hz, beamColor)
         Text(

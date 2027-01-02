@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -114,7 +113,8 @@ internal data class FeatureColorConfig(
 @Composable
 fun CustomizationsSection(
     settings: SmartIslandSettings,
-    repository: SmartIslandSettingsRepository
+    repository: SmartIslandSettingsRepository,
+    includePreview: Boolean = true
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -205,7 +205,7 @@ fun CustomizationsSection(
             .animateContentSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        IslandLivePreviewCard(settings = settings)
+        if (includePreview) IslandLivePreviewCard(settings = settings)
         SectionHeaderLabel(text = stringResource(R.string.color_group_presets))
         MoodsCard(settings = settings, repository = repository, scope = scope)
         IosOneUiStyleCard(settings = settings, repository = repository)

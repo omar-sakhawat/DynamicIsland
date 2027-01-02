@@ -1,4 +1,4 @@
-# Smart Island Proguard Rules
+# Dynamic Island Proguard Rules
 
 # Keep Compose Runtime and library classes.
 # v7.9.0 removed this keep rule together with -dontoptimize; the resulting aggressive R8

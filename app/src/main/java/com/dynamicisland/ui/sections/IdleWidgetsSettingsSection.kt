@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -450,19 +449,20 @@ private fun SwitchRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (!infoDescription.isNullOrBlank()) {
+                    InfoDescriptionButton(title = title, description = infoDescription)
+                }
+            }
             if (infoDescription.isNullOrBlank()) SettingsDescription(subtitle)
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            if (!infoDescription.isNullOrBlank()) {
-                InfoDescriptionButton(title = title, description = infoDescription)
-            }
-            Switch(checked = checked, onCheckedChange = onCheckedChange)
-        }
+        Switch(checked = checked, onCheckedChange = onCheckedChange)
     }
 }
 

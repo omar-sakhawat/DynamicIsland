@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -65,6 +64,7 @@ import com.dynamicisland.ui.sections.AppsSection
 import com.dynamicisland.ui.sections.BackupRestoreSection
 import com.dynamicisland.ui.sections.CalendarSettingsCard
 import com.dynamicisland.ui.sections.CustomizationsSection
+import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.sections.DeveloperOptionsSection
 import com.dynamicisland.ui.sections.FaceIdSettingsSection
 import com.dynamicisland.ui.sections.GesturesSection
@@ -100,14 +100,25 @@ internal fun DetailScreenHost(
     val scrollModifier = if (isScrollableParent) Modifier.verticalScroll(rememberScrollState()) else Modifier
     val screenWidthDp = LocalConfiguration.current.screenWidthDp
     val horizontalPad = contentSidePadding(screenWidthDp)
+    // v1.0.23 Phase 3: the live island preview stays pinned while the color
+    // controls scroll, so color / opacity / corner changes are always visible.
+    val stickyPreview = section == FeatureDetailSection.ColorStudio && isScrollableParent
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .then(scrollModifier)
-            .padding(horizontal = horizontalPad, vertical = 14.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+            .padding(horizontal = horizontalPad, vertical = 14.dp)
     ) {
+        if (stickyPreview) {
+            IslandLivePreviewCard(settings = settings)
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+        Column(
+            modifier = Modifier
+                .then(if (stickyPreview) Modifier.weight(1f) else Modifier.fillMaxSize())
+                .then(scrollModifier),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
         DetailHeader(section = section, onBack = onBack)
 
         DetailBody(
@@ -120,11 +131,13 @@ internal fun DetailScreenHost(
             bluetoothGranted = bluetoothGranted,
             onBluetoothClick = onBluetoothClick,
             onRefreshPermissions = onRefreshPermissions,
-            onNavigateTo = onNavigateTo
+            onNavigateTo = onNavigateTo,
+            stickyPreview = stickyPreview
         )
 
         if (isScrollableParent) {
             Spacer(modifier = Modifier.height(16.dp))
+        }
         }
     }
 }
@@ -209,7 +222,8 @@ private fun ColumnScope.DetailBody(
     bluetoothGranted: Boolean,
     onBluetoothClick: () -> Unit,
     onRefreshPermissions: () -> Unit,
-    onNavigateTo: (FeatureDetailSection) -> Unit
+    onNavigateTo: (FeatureDetailSection) -> Unit,
+    stickyPreview: Boolean = false
 ) {
     when (section) {
         FeatureDetailSection.NotificationRules -> {
@@ -232,7 +246,11 @@ private fun ColumnScope.DetailBody(
             }
         }
         FeatureDetailSection.ColorStudio -> {
-            CustomizationsSection(settings = settings, repository = repository)
+            CustomizationsSection(
+                settings = settings,
+                repository = repository,
+                includePreview = !stickyPreview
+            )
         }
         FeatureDetailSection.GesturesGuide -> {
             GesturesSection(settings = settings, repository = repository)

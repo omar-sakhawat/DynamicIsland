@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
@@ -52,12 +51,12 @@ data class GitHubRepoStats(
 
 object GitHubApiService {
 
-    private const val REPO_OWNER = "agupta07505"
-    private const val REPO_NAME = "SmartIsland"
+    private const val REPO_OWNER = "omar-sakhawat"
+    private const val REPO_NAME = "DynamicIsland"
     private const val BASE_URL = "https://api.github.com/repos/$REPO_OWNER/$REPO_NAME"
     private const val CONNECT_TIMEOUT_MS = 6000
     private const val READ_TIMEOUT_MS = 6000
-    private const val USER_AGENT = "SmartIsland-App"
+    private const val USER_AGENT = "DynamicIsland-App"
 
     suspend fun getAllReleases(currentVersion: String = BuildConfig.VERSION_NAME): Result<List<GitHubReleaseItem>> =
             withContext(Dispatchers.IO) {

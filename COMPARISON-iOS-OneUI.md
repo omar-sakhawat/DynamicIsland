@@ -1,13 +1,13 @@
-# مقایسهٔ بخش‌به‌بخش Smart Island با Dynamic Island مخصوص iOS و Now Bar مخصوص One UI
+# مقایسهٔ بخش‌به‌بخش Dynamic Island با Dynamic Island مخصوص iOS و Now Bar مخصوص One UI
 
-_نسخهٔ مقایسه: Smart Island 1.0.11 (versionCode 12) — بهمن ۱۴۰۵ / ژانویهٔ ۲۰۲۷_
+_نسخهٔ مقایسه: Dynamic Island 1.0.11 (versionCode 12) — بهمن ۱۴۰۵ / ژانویهٔ ۲۰۲۷_
 _iOS: Dynamic Island از iPhone 14 Pro به بعد (iOS 16 تا iOS 26) — One UI 7/8: Now Bar + Live Notifications_
 
 ---
 
 ## ۰) سه پلتفرم، سه معماری متفاوت
 
-| | **iOS Dynamic Island** | **One UI Now Bar** | **Smart Island (ما)** |
+| | **iOS Dynamic Island** | **One UI Now Bar** | **Dynamic Island (ما)** |
 |---|---|---|---|
 | جا | دور ناچ، بالای صفحه | پایین قفل‌صفحه + چیپ کوچک نوار وضعیت | دور هر ناچ/دوربین، بالا — با تنظیم موقعیت و اندازه |
 | منبع اطلاعات | API رسمی Live Activities (سیستم + اپ‌های ثالث) | اعلان‌های persistent + اپ‌های سامسونگ + Now Brief (AI) | سرویس دسترسی + NotificationListener + MediaSession |
@@ -209,7 +209,7 @@ _iOS: Dynamic Island از iPhone 14 Pro به بعد (iOS 16 تا iOS 26) — One
 
 **بهترین اپ مشابه بازار: dynamicSpot (Jawomo)** — «استاندارد طلایی» در همهٔ بررسی‌ها (AndroidFit ۲۰۲۶، BGR، Yahoo Tech)؛ به‌روزرسانی ۳.x: نوامبر/دسامبر ۲۰۲۶. بقیه: NotiGuy (Energy Ring/LED)، TheNotch (محرمانه، سه سبک بازشدن)، Material Capsule (Material You + ۵۰+ انیمیشن)، Action Notch (ژست روی cutout).
 
-| قابلیت | dynamicSpot 3.x | Smart Island |
+| قابلیت | dynamicSpot 3.x | Dynamic Island |
 |---|---|---|
 | قرص اعلان + مورف | ✓ | ✓ |
 | پاسخ از جزیره | ✓ | ✓ (NotificationReply) |
@@ -224,4 +224,4 @@ _iOS: Dynamic Island از iPhone 14 Pro به بعد (iOS 16 تا iOS 26) — One
 | فارسی + ارقام فارسی + TalkBack فارسی | ✗ | ✓ |
 | آزاد/متن‌باز/بدون تبلیغ | ✗ (پرو + تبلیغ در نسخهٔ رایگان) | ✓ GPL-3.0 |
 
-**جمع‌بندی:** هستهٔ رفتاری جزیره در Smart Island هم‌تراز یا جلوتر است (چند قابلیت Pro دSpot رایگان اینجاست)؛ برتری dSpot در پختگی، توزیع و چند جزئیات سمت اپ است. الهام‌گرفته‌شده و اعمال‌شده در همین نسخه: **پیش‌نمایش زندهٔ قرص در Home** (الگوی هدر dSpot) و **Moods** (پالت‌های یک‌لمسی به سبک تم‌های رقیبان). اقلام بعدی نقشه (موج صوتی تماس، پارک پایین، پشتهٔ عمودی) در §۱۷.
+**جمع‌بندی:** هستهٔ رفتاری جزیره در Dynamic Island هم‌تراز یا جلوتر است (چند قابلیت Pro دSpot رایگان اینجاست)؛ برتری dSpot در پختگی، توزیع و چند جزئیات سمت اپ است. الهام‌گرفته‌شده و اعمال‌شده در همین نسخه: **پیش‌نمایش زندهٔ قرص در Home** (الگوی هدر dSpot) و **Moods** (پالت‌های یک‌لمسی به سبک تم‌های رقیبان). اقلام بعدی نقشه (موج صوتی تماس، پارک پایین، پشتهٔ عمودی) در §۱۷.

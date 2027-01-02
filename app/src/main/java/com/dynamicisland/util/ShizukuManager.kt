@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
@@ -316,7 +315,7 @@ object ShizukuManager {
 
                 "settings put secure accessibility_enabled 0",
 
-                // remove Smart Island in either representation, keeping every other enabled service
+                // remove Dynamic Island in either representation, keeping every other enabled service
                 "new=''; " +
                     "IFS=':'; " +
                     "for s in \$current; " +

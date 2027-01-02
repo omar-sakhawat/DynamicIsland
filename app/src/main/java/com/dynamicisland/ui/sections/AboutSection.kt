@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -129,7 +128,7 @@ private fun AboutRepoCard(
     SettingsCard {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
-                SettingsGroupTitle("Smart Island")
+                SettingsGroupTitle(stringResource(R.string.app_name))
                 SettingsDescription("Version $currentVersion")
             }
 
@@ -143,28 +142,28 @@ private fun AboutRepoCard(
                     label = "Stars",
                     value = repoStats?.stars?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.ForkRight,
                     label = "Forks",
                     value = repoStats?.forks?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/fork")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/fork")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.BugReport,
                     label = "Issues",
                     value = repoStats?.openIssues?.toString() ?: "—",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/issues")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/issues")) }
                 )
                 RepoBadge(
                     icon = Icons.Rounded.Description,
                     label = "License",
                     value = repoStats?.licenseName ?: "GPL-3.0",
                     tint = MaterialTheme.colorScheme.primary,
-                    onClick = { context.startActivity(viewIntent("https://github.com/agupta07505/SmartIsland/blob/main/LICENSE")) }
+                    onClick = { context.startActivity(viewIntent("https://github.com/omar-sakhawat/DynamicIsland/blob/main/LICENSE")) }
                 )
             }
         }
@@ -244,7 +243,7 @@ private fun AboutLinksCard(
                 label = stringResource(R.string.privacy_policy_title),
                 subtitle = stringResource(R.string.privacy_policy_desc),
                 icon = Icons.Rounded.Lock,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland/blob/main/PRIVACY.md", "Failed to open Privacy Policy") }
+                onClick = { openLink(context, "https://github.com/omar-sakhawat/DynamicIsland/blob/main/PRIVACY.md", "Failed to open Privacy Policy") }
             )
             SettingsDivider(alpha = 0.25f)
 
@@ -253,7 +252,7 @@ private fun AboutLinksCard(
                 subtitle = stringResource(R.string.license_title),
                 infoDescription = null,
                 icon = Icons.Rounded.Description,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland/blob/main/TERMS.md", "Failed to open Terms of Use") }
+                onClick = { openLink(context, "https://github.com/omar-sakhawat/DynamicIsland/blob/main/TERMS.md", "Failed to open Terms of Use") }
             )
             SettingsDivider(alpha = 0.25f)
 
@@ -262,7 +261,7 @@ private fun AboutLinksCard(
                 subtitle = stringResource(R.string.star_on_github),
                 infoDescription = null,
                 icon = Icons.Rounded.Code,
-                onClick = { openLink(context, "https://github.com/agupta07505/SmartIsland", "Failed to open Open Source link") }
+                onClick = { openLink(context, "https://github.com/omar-sakhawat/DynamicIsland", "Failed to open Open Source link") }
             )
         }
     }
@@ -301,13 +300,13 @@ private fun DeveloperContactCard(context: Context) {
                 ContactButton(
                     icon = { GithubIcon(tint = MaterialTheme.colorScheme.onSurface) },
                     label = "GitHub",
-                    onClick = { openLink(context, "https://github.com/agupta07505", "Failed to open GitHub profile") },
+                    onClick = { openLink(context, "https://github.com/omar-sakhawat", "Failed to open GitHub profile") },
                     modifier = Modifier.weight(1f)
                 )
                 ContactButton(
                     icon = { LinkedinIcon() },
                     label = "LinkedIn",
-                    onClick = { openLink(context, "https://linkedin.com/in/agupta07505", "Failed to open LinkedIn profile") },
+                    onClick = { openLink(context, "https://linkedin.com/in/omar-sakhawat", "Failed to open LinkedIn profile") },
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -319,7 +318,7 @@ private fun DeveloperContactCard(context: Context) {
                 ContactButton(
                     icon = { InstagramIcon() },
                     label = "Instagram",
-                    onClick = { openLink(context, "https://instagram.com/agupta07505", "Failed to open Instagram profile") },
+                    onClick = { openLink(context, "https://instagram.com/omar-sakhawat", "Failed to open Instagram profile") },
                     modifier = Modifier.weight(1f)
                 )
                 ContactButton(
@@ -327,8 +326,8 @@ private fun DeveloperContactCard(context: Context) {
                     label = "Email",
                     onClick = {
                         val intent = Intent(Intent.ACTION_SENDTO).apply {
-                            data = Uri.parse("mailto:agupta07505@gmail.com")
-                            putExtra(Intent.EXTRA_SUBJECT, "Smart Island App Feedback")
+                            data = Uri.parse("mailto:omar-sakhawat@gmail.com")
+                            putExtra(Intent.EXTRA_SUBJECT, "Dynamic Island App Feedback")
                         }
                         launchOrToast(context, intent, "Failed to send email", "Cannot open email app")
                     },

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -16,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -57,6 +57,7 @@ import com.dynamicisland.ui.SettingsDescription
 import com.dynamicisland.ui.SettingsGroupTitle
 import com.dynamicisland.ui.components.AppSwitchRow
 import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.AdvancedSettingsGroup
 import com.dynamicisland.ui.components.MultiSelectChipGrid
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.util.IdleWeather
@@ -175,6 +176,7 @@ internal fun WeatherSettingsCard(
             }
             SmartDisplayRules(settings, repository)
 
+            AdvancedSettingsGroup(stateKey = "weather.advanced") {
             Choices(
                 title = stringResource(R.string.weather_cfg_refresh_title),
                 infoDescription = stringResource(
@@ -208,6 +210,7 @@ internal fun WeatherSettingsCard(
             )
             if (prefs.provider == WeatherConfig.PROVIDER_CUSTOM) {
                 CustomProvider(savedUrl = prefs.customUrl, savedKey = prefs.customKey, repository = repository)
+            }
             }
         }
     }
@@ -526,7 +529,7 @@ private fun ChoiceTitle(title: String, infoDescription: String?) {
     ) {
         Text(
             text = title,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f, fill = false),
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.onSurface
@@ -534,5 +537,6 @@ private fun ChoiceTitle(title: String, infoDescription: String?) {
         if (!infoDescription.isNullOrBlank()) {
             InfoDescriptionButton(title = title, description = infoDescription)
         }
+        Spacer(Modifier.weight(1f))
     }
 }

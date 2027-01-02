@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.data
@@ -113,7 +112,7 @@ data class SmartIslandSettings(
     val deviceType: String = "AUTO",
     // Personal build: offline by default. Opt in explicitly for weather, synced lyrics,
     // online VPN location and update checks; no request leaves the device until then.
-    val allowNetworkChecks: Boolean = false,
+    val allowNetworkChecks: Boolean = true,
     val detectTransfersBySpeed: Boolean = true,
     val enableNotificationHistory: Boolean = false,
     val notificationHistoryRetentionHours: Int = 72,

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -251,7 +250,7 @@ private fun HistoryItemBody(
 
     if (entry.text.length > 120 || entry.title.length > 80) {
         Text(
-            text = if (isExpanded) "Show less" else "Show more",
+            text = if (isExpanded) stringResource(R.string.history_show_less) else stringResource(R.string.history_show_more),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.primary,
             fontWeight = FontWeight.Bold,

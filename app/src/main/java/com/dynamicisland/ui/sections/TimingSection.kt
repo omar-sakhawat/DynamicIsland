@@ -1,14 +1,14 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +35,7 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SliderSettingItem
+import com.dynamicisland.ui.components.AdvancedSettingsGroup
 import com.dynamicisland.ui.glass.Card
 import com.dynamicisland.ui.search.searchAnchor
 import kotlinx.coroutines.launch
@@ -168,7 +169,7 @@ fun TimingSection(
                         }; showSaved()
                     }
                 )
-                SettingsDivider(0.2f)
+                AdvancedSettingsGroup(stateKey = "timing.advanced") {
                 TimingSlider(
                     searchKey = "timing.pulse",
                     label = stringResource(R.string.timing_pulse_label),
@@ -214,6 +215,7 @@ fun TimingSection(
                     valueText = { formatMinutes(it, neverText, minutesFormat) },
                     onCommit = { scope.launch { repository.setTransferExpiryMinutes(it) }; showSaved() }
                 )
+                }
             }
         }
 
@@ -308,11 +310,14 @@ private fun TimingControl(
             buttonSize = 36.dp,
             infoDescription = hint
         )
+        // FlowRow follows LocalLayoutDirection: in Persian the presets flow
+        // right-to-left from the shortest (3s) to the longest (30s), then "Never".
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            presetsMs.forEach { preset ->
+            presetsMs.sorted().forEach { preset ->
                 val labelText = formatSeconds(
                     preset.toFloat(),
                     secondsFormat,
@@ -320,6 +325,7 @@ private fun TimingControl(
                     minutesSecondsFormat
                 )
                 FilterChip(
+                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
                     selected = !never && storedMs == preset,
                     onClick = { onCommitMs(preset) },
                     enabled = !never,
@@ -331,6 +337,7 @@ private fun TimingControl(
                 )
             }
             FilterChip(
+                modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
                 selected = never,
                 onClick = { onNeverChange(!never) },
                 label = { Text(neverText, fontSize = 12.sp) },

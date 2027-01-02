@@ -3,7 +3,7 @@ r"""SmartIsland Translation Generator and Validator.
 
 Translates Android XML strings using LibreTranslate with robust protection for:
 - Android format specifiers (%1$s, %2$d, %%, etc.)
-- Brand names and protected terms (Smart Island, Shizuku, Open-Meteo, etc.)
+- Brand names and protected terms (Dynamic Island, Shizuku, Open-Meteo, etc.)
 - Newlines, tabs, and special characters
 - Android XML escaping (\', \", \@, \?)
 - Locale-specific typo prevention (e.g. Spanish 'via' -> 'vía')
@@ -47,7 +47,7 @@ PLACEHOLDER = re.compile(
 )
 
 PROTECTED_TERMS = [
-    "Smart Island",
+    "Dynamic Island",
     "Shizuku",
     "Open-Meteo",
     "GitHub",

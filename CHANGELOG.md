@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Smart Island should be documented in this file.
+All notable changes to Dynamic Island should be documented in this file.
 
 The format is inspired by Keep a Changelog, and this project uses the GNU General Public License v3.0.
 
@@ -50,7 +50,7 @@ The format is inspired by Keep a Changelog, and this project uses the GNU Genera
 
 ### Major Release Highlights (v7.5.0)
 
-Smart Island **v7.5.0** adds idle widgets and a full landscape mode, and reworks large parts of the card, gesture and theme system:
+Dynamic Island **v7.5.0** adds idle widgets and a full landscape mode, and reworks large parts of the card, gesture and theme system:
 - **Idle Widgets**: the cutout now rotates through live widgets (clock, date, weather, wind, battery, next alarm, net speed, unread count, Do Not Disturb) when no event is on the island.
 - **Weather, Net Speed & Calendar**: location-aware weather with a custom provider option, a net speed widget with daily usage, and the next calendar event on the date widget.
 - **Face Unlock Animation**: a face scan and fingerprint animation drawn over the cutout when the phone is unlocked.
@@ -124,7 +124,7 @@ Smart Island **v7.5.0** adds idle widgets and a full landscape mode, and reworks
 
 ### Major Release Highlights (v7.0.0)
 
-Smart Island **v7.0.0** is a landmark major release delivering comprehensive improvements across gesture controls, layout customization, device safety, app updates, and design aesthetics:
+Dynamic Island **v7.0.0** is a landmark major release delivering comprehensive improvements across gesture controls, layout customization, device safety, app updates, and design aesthetics:
 - **In-Pill Swipe Gestures & Media Controls**: Compact collapsed pill now supports independent left/right/up/down gestures, enabling next/prev song skipping or notification cycling directly on the pill without expanding.
 - **Dedicated App Updates & Downloads Hub**: New dedicated settings section with live Total Downloads statistics (15,648+), in-app GitHub update checker, version insights, top community contributors, and recent commits feed.
 - **Selective App Alerts & Sound Manager**: Redesigned lightweight app alert manager modal that prevents UI stutter by selectively loading apps on-demand, allowing granular notification, sound, and exclusion controls.
@@ -166,7 +166,7 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
   - **Granular Per-App Controls**:
     - **Notification Toggle**: Enable or mute visual island alerts for the selected application.
     - **Alert Sound Toggle**: Selectively enable or disable custom chime audio for specific applications.
-    - **Exclude from Smart Island**: Completely exclude high-traffic or private apps from surfacing on the island.
+    - **Exclude from Dynamic Island**: Completely exclude high-traffic or private apps from surfacing on the island.
   - **Configured Apps Summary**: Displays list and count of explicitly customized applications with 1-tap removal.
 
 - **Unified Deep Burnt-Orange (`#D84315`) Design System (`Color.kt`, `Theme.kt`, `SmartIslandHomeScreen.kt`, all UI sections)**:
@@ -473,14 +473,14 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 - **Notification Shade Suppression Controls**: Added a dedicated "Hide from notification shade" setting under Notifications & Privacy (defaulting to off) allowing optional suppression of third-party notifications from Android's system shade.
 - **OEM Vendor ROM Stability Fixes**: Added background autostart and keep-alive guards to prevent aggressive OEM Accessibility Service kills on heavy vendor ROMs (MIUI/HyperOS, ColorOS/RealmeUI, FuntouchOS, OneUI).
 - **Shizuku 1-Tap Restricted Settings & Permission Grant**: Added 1-tap Shizuku execution to auto-grant Restricted Settings (`ACCESS_RESTRICTED_SETTINGS`), Usage Access (`GET_USAGE_STATS`), System Overlay, Accessibility, Notification Access, and Battery Whitelist without manual setup.
-- **Direct Notification Listener Detail Intent**: Enhanced the Notification Listener permission launcher to open directly to Smart Island's toggle page via `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS`.
-- **Customizable Island Action Buttons**: Added toggle settings allowing users to customize and remove action buttons from the Smart Island overlay.
+- **Direct Notification Listener Detail Intent**: Enhanced the Notification Listener permission launcher to open directly to Dynamic Island's toggle page via `ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS`.
+- **Customizable Island Action Buttons**: Added toggle settings allowing users to customize and remove action buttons from the Dynamic Island overlay.
 - **New Application Icon**: Introduced a refreshed, modern application launcher icon and updated visual app assets.
 - **Clear Test Notifications Option**: Added a dedicated "Clear Test Notifications" action in the Quick Testing dashboard section to immediately remove test and active island overlays.
 
 ### Changed
 
-- **Accessibility Service Lifecycle**: Refactored service toggle logic so disabling Smart Island removes the pill overlay without calling `disableSelf()`, preventing permission revocation and eliminating the need for users to re-grant permissions.
+- **Accessibility Service Lifecycle**: Refactored service toggle logic so disabling Dynamic Island removes the pill overlay without calling `disableSelf()`, preventing permission revocation and eliminating the need for users to re-grant permissions.
 - **Settings UI & Navigation Redesign**: Redesigned the settings screen layout, introduced a dedicated bottom navigation bar, and restructured settings DataStore management.
 - **DataStore & IO Exception Recovery**: Implemented atomic DataStore update operations and automatic IOException recovery in `SmartIslandSettingsRepository`.
 - **Notification Repository Bounding**: Enforced atomic `MutableStateFlow` updates, a 50-notification queue limit, and automatic stale key cleanup in `SmartIslandNotificationRepository`.
@@ -489,7 +489,7 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 
 ### Fixed
 
-- **Permission State Decoupling**: Decoupled runtime permission validation state from the main Smart Island service toggle in `SmartIslandHomeScreen`.
+- **Permission State Decoupling**: Decoupled runtime permission validation state from the main Dynamic Island service toggle in `SmartIslandHomeScreen`.
 - **Main Thread Execution**: Removed main-thread `Thread.sleep()` calls during overlay removal for smooth asynchronous cleanup.
 
 ## [3.2] - 2026-07-18
@@ -497,12 +497,12 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 ### Added
 
 - **System Notification Suppression & Listener Service (`SmartIslandNotificationListenerService`)**: Implemented system notification filtering (`NotificationFilter`) and notification listener integration to present notifications in the island while suppressing duplicate heads-up alerts and system shade entries when active.
-- **Landscape Orientation Listener (`IslandOrientationListener`)**: Added automatic orientation change detection to dynamically remove and hide the Smart Island overlay in landscape mode, ensuring uninterrupted full-screen gaming and video playback.
+- **Landscape Orientation Listener (`IslandOrientationListener`)**: Added automatic orientation change detection to dynamically remove and hide the Dynamic Island overlay in landscape mode, ensuring uninterrupted full-screen gaming and video playback.
 - **Battery Optimization Setup Section**: Expanded the Permissions configuration screen with a dedicated guidance card for setting Battery Optimization to 'No restrictions' to ensure OS background execution protection.
 - **Lock Screen Privacy & Controls**: Introduced lock screen visibility settings (`showOnLockScreen`, `hideSensitiveOnLockScreen`) to allow opt-in island display while respecting user privacy.
-- **Strict Permission Guard**: Enforced runtime permission validation before enabling the main Smart Island service toggle switch.
+- **Strict Permission Guard**: Enforced runtime permission validation before enabling the main Dynamic Island service toggle switch.
 - **Overlay System Warning Toggle**: Added a direct settings action to guide users on hiding the persistent "displaying over other apps" system notification.
-- **Community Contributions & PR Merges**: Integrated Pull Request [#11](https://github.com/agupta07505/SmartIsland/pull/11) contributed by [@likhithkrishna1103-tech](https://github.com/likhithkrishna1103-tech) (Likhith Krishna) bringing foundational improvements to lock screen privacy settings, hidden API restriction bypass for touchable regions, notification icon handling, and music player responsiveness.
+- **Community Contributions & PR Merges**: Integrated Pull Request [#11](https://github.com/omar-sakhawat/DynamicIsland/pull/11) contributed by [@likhithkrishna1103-tech](https://github.com/likhithkrishna1103-tech) (Likhith Krishna) bringing foundational improvements to lock screen privacy settings, hidden API restriction bypass for touchable regions, notification icon handling, and music player responsiveness.
 
 ### Changed
 
@@ -528,8 +528,8 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 
 ### Added
 
-- **First-Run Welcome Experience**: Added a polished welcome dialog that introduces Smart Island's privacy-first approach and gives new users a clear starting point.
-- **Community Shortcuts**: Added direct actions in the welcome dialog for starring the project on GitHub and joining the Smart Island Telegram community.
+- **First-Run Welcome Experience**: Added a polished welcome dialog that introduces Dynamic Island's privacy-first approach and gives new users a clear starting point.
+- **Community Shortcuts**: Added direct actions in the welcome dialog for starring the project on GitHub and joining the Dynamic Island Telegram community.
 - **Persistent Welcome State**: Added a local DataStore preference so the welcome dialog is shown only once after installation.
 
 ### Changed
@@ -541,7 +541,7 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 ### Planned next
 
 - Fix collapsed-pill touch reliability as the first v3.2 release blocker.
-- Add opt-in, privacy-safe Smart Island support on the lock screen after the touch fix is verified.
+- Add opt-in, privacy-safe Dynamic Island support on the lock screen after the touch fix is verified.
 
 ## [3.0.0] - 2026-07-10
 
@@ -631,14 +631,14 @@ Smart Island **v7.0.0** is a landmark major release delivering comprehensive imp
 - **App Startup Crash**: Resolved startup crash on launch due to Compose `painterResource` trying to parse the adaptive vector launcher icon xml. Fixed by dynamically extracting the launcher icon drawable and rendering it to a Canvas-backed bitmap.
 - **Overlay "Non-Touchable" Dead Zone**: Corrected height calculation of the collapsed overlay window by removing the status bar height offset and extra padding, keeping the window size tight to the visual bounds.
 - **Pill Gestures and Swipe Interceptions**: Fixed direct tap gesture failures in the collapsed pill and swipe-up/down failures by capturing reactive state delegates to prevent stale state retention.
-- **Controls State Synchronization**: Fixed state mismatch issues where loop state changes made inside external media apps (e.g., Spotify) did not reflect in the Smart Island overlay. Added custom extras query prioritization and strict toggling logic to avoid double-activation cycles.
+- **Controls State Synchronization**: Fixed state mismatch issues where loop state changes made inside external media apps (e.g., Spotify) did not reflect in the Dynamic Island overlay. Added custom extras query prioritization and strict toggling logic to avoid double-activation cycles.
 - **Live Progress Catchup**: Fixed seek bar staying at its previous position on re-expand by querying live playback state offsets immediately upon window expansion.
 
 ## [1.0.0] - 2026-07-04
 
 ### Added
 
-- Initial open-source baseline for the Smart Island Android app.
+- Initial open-source baseline for the Dynamic Island Android app.
 - Floating overlay service with animated collapsed and expanded island states.
 - Notification listener integration for notification, incoming-call, and media modes.
 - Local customization for island size, position, and corner radius.

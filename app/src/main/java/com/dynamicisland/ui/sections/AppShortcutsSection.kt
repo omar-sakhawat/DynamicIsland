@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -172,7 +171,7 @@ fun AppShortcutsSection(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = if (pinnedApps.size < 8) "Select / Add Pinned Apps" else "Manage Pinned Apps",
+                        text = if (pinnedApps.size < 8) stringResource(R.string.shortcuts_select_add) else stringResource(R.string.shortcuts_manage),
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -298,7 +297,7 @@ private fun ShortcutsToggleCard(
                             if (enabled && !usageAccess) {
                                 context.safeStartActivity(
                                     Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                    "Cannot open Usage access settings on this device."
+                                    stringResource(R.string.usage_access_error)
                                 )
                             }
                             scope.launch { repository.setShowRecentApps(enabled) }
@@ -311,7 +310,7 @@ private fun ShortcutsToggleCard(
                         onClick = {
                             context.safeStartActivity(
                                 Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
-                                "Cannot open Usage access settings on this device."
+                                stringResource(R.string.usage_access_error)
                             )
                         },
                         shape = RoundedCornerShape(10.dp),

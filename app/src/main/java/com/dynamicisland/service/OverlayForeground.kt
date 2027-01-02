@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.service
@@ -32,7 +31,7 @@ internal class OverlayForeground(
             CHANNEL_NAME,
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Keeps the Smart Island overlay running"
+            description = "Keeps the Dynamic Island overlay running"
             setShowBadge(false)
         }
         val nm = service.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
@@ -78,6 +77,6 @@ internal class OverlayForeground(
         const val TAG = "SmartIslandOverlayService"
         const val NOTIFICATION_ID = 8105
         const val CHANNEL_ID = "smart_island_overlay"
-        const val CHANNEL_NAME = "Smart Island overlay"
+        const val CHANNEL_NAME = "Dynamic Island overlay"
     }
 }

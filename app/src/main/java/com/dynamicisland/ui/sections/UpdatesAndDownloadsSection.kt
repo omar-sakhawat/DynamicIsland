@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -145,7 +144,7 @@ fun UpdatesAndDownloadsSection(
             contributors = contributors,
             onContributeClick = {
                 val intent = Intent(Intent.ACTION_VIEW,
-                    Uri.parse("https://github.com/agupta07505/SmartIsland/blob/main/CONTRIBUTING.md"))
+                    Uri.parse("https://github.com/omar-sakhawat/DynamicIsland/blob/main/CONTRIBUTING.md"))
                 runCatchingLogged(TAG, "Failed to open Contributing link") {
                     context.startActivity(intent)
                 }

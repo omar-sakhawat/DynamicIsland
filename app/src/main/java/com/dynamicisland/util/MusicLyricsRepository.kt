@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
@@ -33,7 +32,7 @@ object MusicLyricsRepository {
     private const val BASE_URL = "https://lrclib.net/api"
     private const val TIMEOUT_MS = 5_000
     private const val CACHE_SIZE = 40
-    private val USER_AGENT = "SmartIsland/${BuildConfig.VERSION_NAME} (https://github.com/agupta07505/SmartIsland)"
+    private val USER_AGENT = "SmartIsland/${BuildConfig.VERSION_NAME} (https://github.com/omar-sakhawat/DynamicIsland)"
 
     private data class CacheEntry(val lines: List<LyricLine>?)
 

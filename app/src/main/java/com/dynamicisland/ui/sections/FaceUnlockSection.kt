@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -310,7 +309,7 @@ private fun StopCaptureButton(
                     "${it.name.lowercase()}=${unlocks[it] ?: 0}"
                 }
                 captureText = buildString {
-                    appendLine("Smart Island face unlock capture")
+                    appendLine(faceContext.getString(R.string.fold_capture_header))
                     appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})")
                     appendLine("Build: ${Build.DISPLAY}")
                     appendLine(

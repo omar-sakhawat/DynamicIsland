@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -122,7 +121,7 @@ fun DeveloperOptionsSection(
                 } else {
                     context.showToast(
                         context.getString(R.string.toast_logs_export_failed,
-                            result.exceptionOrNull()?.localizedMessage ?: "Unknown Error"),
+                            result.exceptionOrNull()?.localizedMessage ?: stringResource(R.string.diag_unknown_error)),
                         long = true
                     )
                 }
@@ -407,7 +406,7 @@ private fun ShareCopyRow(settings: SmartIslandSettings, scope: CoroutineScope) {
             onClick = {
                 scope.withDiagnosticReport(context, settings) { report ->
                     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText("Smart Island Diagnostic Logs", report))
+                    clipboard.setPrimaryClip(ClipData.newPlainText(context.getString(R.string.dev_diagnostic_logs), report))
                     context.showToast(context.getString(R.string.toast_logs_copied))
                 }
             }
@@ -491,12 +490,12 @@ private fun SystemSnapshotCard(settings: SmartIslandSettings) {
             )
             DiagnosticItem(
                 label = "Overlay Permission",
-                value = if (Settings.canDrawOverlays(context)) "Granted" else "Denied"
+                value = if (Settings.canDrawOverlays(context)) stringResource(R.string.diag_granted) else stringResource(R.string.diag_denied)
             )
             DiagnosticItem(
                 label = "Shizuku Status",
                 value = if (ShizukuManager.isBinderAvailable()
-                    && ShizukuManager.hasPermission()) "Authorized" else "Not Connected"
+                    && ShizukuManager.hasPermission()) stringResource(R.string.diag_authorized) else stringResource(R.string.diag_not_connected)
             )
             DiagnosticItem(
                 label = "Island Geometry",

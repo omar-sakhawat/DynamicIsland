@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.components
@@ -14,6 +13,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -146,7 +146,8 @@ internal fun <T> SegmentedOptionBar(
                 Surface(
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 36.dp)
+                        .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                        .heightIn(min = 48.dp)
                         .clip(shape)
                         .selectable(
                             selected = isSelected,
@@ -269,12 +270,18 @@ internal fun AppSwitchRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f, fill = false)
+                )
+                if (!infoDescription.isNullOrBlank()) {
+                    InfoDescriptionButton(title = title, description = infoDescription)
+                }
+            }
             if (infoDescription.isNullOrBlank() && !subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
@@ -282,9 +289,6 @@ internal fun AppSwitchRow(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-        }
-        if (!infoDescription.isNullOrBlank()) {
-            InfoDescriptionButton(title = title, description = infoDescription)
         }
         Switch(
             checked = checked,

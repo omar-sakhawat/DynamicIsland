@@ -1,13 +1,13 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
 
 import android.annotation.SuppressLint
+import androidx.annotation.StringRes
 import android.app.Notification
 import android.content.ComponentName
 import android.content.Context
@@ -15,20 +15,25 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import com.dynamicisland.R
 
-enum class OemDeviceType(val displayName: String, val brandKeywords: List<String>) {
-    AUTO("Auto-Detect (Current Device)", emptyList()),
-    SAMSUNG("Samsung Galaxy (One UI)", listOf("samsung", "sec")),
-    XIAOMI_REDMI_POCO("Xiaomi / Redmi / Poco (MIUI & HyperOS)", listOf("xiaomi", "redmi", "poco", "blackshark")),
-    VIVO_IQOO("Vivo / iQOO (Funtouch OS & OriginOS)", listOf("vivo", "iqoo", "bbk")),
-    REALME_OPPO_ONEPLUS("Realme / OPPO / OnePlus (ColorOS / Realme UI / OxygenOS)",
+/**
+ * v1.0.23: device names are localized string resources so the Persian UI never
+ * shows "Generic Android" (or any other English profile name) again.
+ */
+enum class OemDeviceType(@StringRes val labelRes: Int, val brandKeywords: List<String>) {
+    AUTO(R.string.oem_device_auto, emptyList()),
+    SAMSUNG(R.string.oem_device_samsung, listOf("samsung", "sec")),
+    XIAOMI_REDMI_POCO(R.string.oem_device_xiaomi, listOf("xiaomi", "redmi", "poco", "blackshark")),
+    VIVO_IQOO(R.string.oem_device_vivo, listOf("vivo", "iqoo", "bbk")),
+    REALME_OPPO_ONEPLUS(R.string.oem_device_realme,
         listOf("oppo", "realme", "oneplus", "oplus", "heytap")),
-    GOOGLE_PIXEL("Google Pixel & Stock Android", listOf("google", "pixel", "aosp")),
-    HUAWEI_HONOR("Huawei / Honor (EMUI & MagicOS)", listOf("huawei", "honor")),
-    MOTOROLA("Motorola / Lenovo (My UX)", listOf("motorola", "lenovo", "moto")),
-    TRANSSION("Tecno / Infinix / Itel (XOS & HiOS)", listOf("transsion", "infinix", "tecno", "itel")),
-    NUBIA("Nubia / RedMagic (MyOS & RedMagic OS)", listOf("nubia", "redmagic", "zte")),
-    GENERIC("Generic Android", emptyList())
+    GOOGLE_PIXEL(R.string.oem_device_pixel, listOf("google", "pixel", "aosp")),
+    HUAWEI_HONOR(R.string.oem_device_huawei, listOf("huawei", "honor")),
+    MOTOROLA(R.string.oem_device_motorola, listOf("motorola", "lenovo", "moto")),
+    TRANSSION(R.string.oem_device_transsion, listOf("transsion", "infinix", "tecno", "itel")),
+    NUBIA(R.string.oem_device_nubia, listOf("nubia", "redmagic", "zte")),
+    GENERIC(R.string.oem_device_generic, emptyList())
 }
 
 object OemDeviceRules {

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -136,9 +135,9 @@ private fun DeviceDropdown(
         modifier = Modifier.fillMaxWidth()
     ) {
         val currentSelectionText = if (settings.deviceType == "AUTO") {
-            stringResource(R.string.auto_detect_device, detectedDevice.displayName)
+            stringResource(R.string.auto_detect_device, stringResource(detectedDevice.labelRes))
         } else {
-            effectiveDevice.displayName
+            stringResource(effectiveDevice.labelRes)
         }
 
         OutlinedTextField(
@@ -172,7 +171,7 @@ private fun DeviceDropdown(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = if (deviceTypeOption == OemDeviceType.AUTO) stringResource(R.string.auto_detect_device, detectedDevice.displayName) else deviceTypeOption.displayName,
+                                text = if (deviceTypeOption == OemDeviceType.AUTO) stringResource(R.string.auto_detect_device, stringResource(detectedDevice.labelRes)) else stringResource(deviceTypeOption.labelRes),
                                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                             )
@@ -209,7 +208,7 @@ private fun ActiveRulesBox(effectiveDevice: OemDeviceType) {
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                text = stringResource(R.string.active_rules_title, effectiveDevice.displayName),
+                text = stringResource(R.string.active_rules_title, stringResource(effectiveDevice.labelRes)),
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary

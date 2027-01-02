@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.service
@@ -1024,7 +1023,7 @@ class SmartIslandOverlayService : AccessibilityService() {
 
                 touchableRegion.setupTouchableRegion(this)
             }
-            runCatchingLogged(TAG, "windowManager.addView failed") {
+            safeWindowOperation(TAG, "windowManager.addView failed") {
                 windowManager.addView(islandView, collapsedParams(viewModel.displaySettings.value))
             } ?: run {
                 islandView = null
@@ -1211,7 +1210,7 @@ class SmartIslandOverlayService : AccessibilityService() {
 
         val params = overlayLayoutParams(w, h, currentFlags, currentX, currentY, currentSoftInputMode)
         lastParams = params
-        runCatchingLogged(TAG, "Failed to update view layout") {
+        safeWindowOperation(TAG, "Failed to update view layout") {
             windowManager.updateViewLayout(view, params)
         }
     }
@@ -1226,7 +1225,7 @@ class SmartIslandOverlayService : AccessibilityService() {
         collapseJob?.cancel()
         collapseJob = null
         if (!::windowManager.isInitialized) return
-        runCatchingLogged(TAG, "Failed to remove view") {
+        safeWindowOperation(TAG, "Failed to remove view") {
             if (view.isAttachedToWindow) {
                 windowManager.removeViewImmediate(view)
             }

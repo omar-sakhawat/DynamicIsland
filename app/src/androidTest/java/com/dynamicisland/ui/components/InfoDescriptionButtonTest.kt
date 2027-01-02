@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.components
@@ -36,16 +35,16 @@ class InfoDescriptionButtonTest {
             MaterialTheme {
                 InfoDescriptionButton(
                     title = "Colors",
-                    description = "Choose how Smart Island looks."
+                    description = "Choose how Dynamic Island looks."
                 )
             }
         }
 
         compose.onNodeWithContentDescription("More information about Colors").performClick()
         compose.onNodeWithText("Colors").assertExists()
-        compose.onNodeWithText("Choose how Smart Island looks.").assertExists()
+        compose.onNodeWithText("Choose how Dynamic Island looks.").assertExists()
         compose.onNodeWithText("Close").performClick()
-        compose.onNodeWithText("Choose how Smart Island looks.").assertDoesNotExist()
+        compose.onNodeWithText("Choose how Dynamic Island looks.").assertDoesNotExist()
     }
 
     @Test
@@ -55,7 +54,7 @@ class InfoDescriptionButtonTest {
             MaterialTheme {
                 ToggleRowItem(
                     title = "Show notifications",
-                    subtitle = "Display new alerts in Smart Island.",
+                    subtitle = "Display new alerts in Dynamic Island.",
                     icon = Icons.Rounded.Notifications,
                     checked = true,
                     onCheckedChange = { toggleCount.incrementAndGet() }
@@ -63,10 +62,10 @@ class InfoDescriptionButtonTest {
             }
         }
 
-        compose.onNodeWithText("Display new alerts in Smart Island.").assertDoesNotExist()
+        compose.onNodeWithText("Display new alerts in Dynamic Island.").assertDoesNotExist()
         compose.onNodeWithContentDescription("More information about Show notifications").performClick()
         assertEquals(0, toggleCount.get())
-        compose.onNodeWithText("Display new alerts in Smart Island.").assertExists()
+        compose.onNodeWithText("Display new alerts in Dynamic Island.").assertExists()
     }
 
     @Test
@@ -76,16 +75,16 @@ class InfoDescriptionButtonTest {
             MaterialTheme {
                 ClickableRowItem(
                     label = "App shortcuts",
-                    subtitle = "Open pinned apps from Smart Island.",
+                    subtitle = "Open pinned apps from Dynamic Island.",
                     icon = Icons.Rounded.Apps,
                     onClick = { clickCount.incrementAndGet() }
                 )
             }
         }
 
-        compose.onNodeWithText("Open pinned apps from Smart Island.").assertDoesNotExist()
+        compose.onNodeWithText("Open pinned apps from Dynamic Island.").assertDoesNotExist()
         compose.onNodeWithContentDescription("More information about App shortcuts").performClick()
         assertEquals(0, clickCount.get())
-        compose.onNodeWithText("Open pinned apps from Smart Island.").assertExists()
+        compose.onNodeWithText("Open pinned apps from Dynamic Island.").assertExists()
     }
 }

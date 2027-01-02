@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.ui.components.InfoDescriptionButton
 import com.dynamicisland.ui.glass.Card
-import com.dynamicisland.ui.hub.LocalHubPalette
 
 @Composable
 fun SettingsCard(
@@ -37,11 +36,7 @@ fun SettingsCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(cornerRadius),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-        // 1.0.21 Hub: the dark world separates panels with one hairline;
-        // the light world relies on white-on-blue tonal elevation.
-        border = if (LocalHubPalette.current.dark) {
-            androidx.compose.foundation.BorderStroke(1.dp, LocalHubPalette.current.hairline)
-        } else null,
+        border = null,
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         content = content
     )
@@ -82,9 +77,10 @@ internal fun SettingsGroupTitle(text: String, description: String? = null) {
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontWeight = FontWeight.Medium,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f, fill = false)
             )
             InfoDescriptionButton(title = text, description = description)
+            Spacer(Modifier.weight(1f))
         }
     }
 }

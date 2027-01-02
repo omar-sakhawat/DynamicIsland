@@ -1,11 +1,11 @@
 ---
 applyTo: "app/**, **/*.kt, **/*.kts, **/*.xml, **/*.java"
-description: "Code review guidelines for Smart Island"
+description: "Code review guidelines for Dynamic Island"
 ---
 
 # Code Review Guidelines for GitHub Copilot
 
-Apply these checks whenever reviewing code changes in Smart Island:
+Apply these checks whenever reviewing code changes in Dynamic Island:
 
 1. **Privacy Guard**:
    - Check if any new network calls or third-party SDKs are introduced.

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.util
@@ -72,7 +71,7 @@ object AppLogRecorder {
         if (enabled) {
             isRecording = true
             saveRecordingFlag(context, true)
-            record("I", TAG, "Diagnostic log recording started for Smart Island v${BuildConfig.VERSION_NAME} (pid ${Process.myPid()})")
+            record("I", TAG, "Diagnostic log recording started for Dynamic Island v${BuildConfig.VERSION_NAME} (pid ${Process.myPid()})")
             record("I", TAG, "Environment: " + runCatching { EnvironmentDiagnostics.snapshot(context) }
                 .getOrDefault("unavailable"))
         } else {

@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui.sections
@@ -215,9 +214,9 @@ private fun StatusBarHeaderBlock(stateLabel: String) {
 private fun ShizukuNeededBlock(readiness: ShizukuReadiness) {
     Text(
         text = when (readiness) {
-            ShizukuReadiness.NotInstalled -> "Shizuku is not installed. This feature needs it."
-            ShizukuReadiness.NotRunning -> "Shizuku is installed but not running. Start it to use this feature."
-            else -> "Shizuku is running but has not been given permission to Smart Island."
+            ShizukuReadiness.NotInstalled -> stringResource(R.string.shizuku_not_installed)
+            ShizukuReadiness.NotRunning -> stringResource(R.string.shizuku_not_running_tip)
+            else -> stringResource(R.string.shizuku_no_permission_tip)
         },
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.error
@@ -294,7 +293,8 @@ private fun DynamicHideBlock(
                     Text(
                         text = stringResource(R.string.status_bar_dynamic_title),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     Surface(
                         shape = RoundedCornerShape(50),
@@ -483,7 +483,7 @@ private fun StatusBarSwitchRow(
             text = label,
             style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall,
             fontWeight = if (compact) FontWeight.Normal else FontWeight.SemiBold,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f, fill = false)
         )
         if (!infoDescription.isNullOrBlank()) {
             InfoDescriptionButton(title = label, description = infoDescription)

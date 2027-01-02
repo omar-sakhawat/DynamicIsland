@@ -1,8 +1,7 @@
 /*
- * Smart Island (2026)
- * © Animesh Gupta — github.com/agupta07505
+ * Dynamic Island (2026–2027)
+ * © omar-sakhawat — github.com/omar-sakhawat/DynamicIsland
  * Licensed under the GNU GPL v3 License
- * Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
  */
 
 package com.dynamicisland.ui
@@ -69,8 +68,14 @@ import com.dynamicisland.BuildConfig
 import com.dynamicisland.data.INotificationRepository
 import com.dynamicisland.ui.components.IslandLivePreviewCard
 import com.dynamicisland.ui.components.IslandMiniPreviewBar
-import com.dynamicisland.ui.hub.HubDashboard
-import com.dynamicisland.ui.hub.HubTopNavigation
+import androidx.compose.material.icons.rounded.HealthAndSafety
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.res.stringResource
+import com.dynamicisland.R
 import com.dynamicisland.ui.whatsnew.WhatsNewDialog
 import com.dynamicisland.data.NoCutoutPrompt
 import com.dynamicisland.data.SmartIslandSettings
@@ -147,6 +152,7 @@ private val IDLE_SETTINGS_PAGES = setOf(
     FeatureDetailSection.CalendarSettings
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("BatteryLife")
 @Composable
 fun SmartIslandHomeScreen(
@@ -346,8 +352,31 @@ fun SmartIslandHomeScreen(
     CompositionLocalProvider(LocalSearchFocus provides searchFocus) {
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        // 1.0.21 Hub: navigation moved to the top switcher inside StudioPage.
-        bottomBar = {}
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name)) },
+                actions = {
+                    IconButton(onClick = { navigateTo(FeatureDetailSection.PermissionsCenter) }) {
+                        Icon(
+                            Icons.Rounded.HealthAndSafety,
+                            contentDescription = stringResource(R.string.card_permissions_setup_title)
+                        )
+                    }
+                }
+            )
+        },
+        bottomBar = {
+            if (activeDetailSection == null) {
+                StudioBottomNavigationBar(
+                    selectedTab = visibleSelectedTab,
+                    showDemoSection = settings.showDemoSection,
+                    onTabSelected = { tab ->
+                        transitionDirection = if (tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
+                        selectedTab = tab
+                    }
+                )
+            }
+        }
     ) { scaffoldPadding ->
         AnimatedContent(
             targetState = activeDetailSection,
@@ -381,10 +410,6 @@ fun SmartIslandHomeScreen(
                     onSearchQueryChange = { searchQuery = it },
                     onSearchPick = onSearchPick,
                     onLayoutModeChange = { layoutMode = it },
-                    onTabSelected = { tab ->
-                        transitionDirection = if (tab.ordinal > visibleSelectedTab.ordinal) 1 else -1
-                        selectedTab = tab
-                    },
                     onNavigateTo = navigateTo,
                     scope = scope,
                     context = context
@@ -431,7 +456,6 @@ private fun StudioPage(
     onSearchQueryChange: (String) -> Unit,
     onSearchPick: (SettingsSearchEntry) -> Unit,
     onLayoutModeChange: (LayoutMode) -> Unit,
-    onTabSelected: (StudioTab) -> Unit,
     onNavigateTo: (FeatureDetailSection) -> Unit,
     scope: CoroutineScope,
     context: Context
@@ -446,27 +470,12 @@ private fun StudioPage(
             .padding(
                 start = horizontalPad,
                 end = horizontalPad,
-                top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() + 12.dp,
+                top = 12.dp,
                 bottom = 32.dp
             ),
         verticalArrangement = Arrangement.spacedBy(AppDesignTokens.SectionSpacing)
     ) {
-        // 1.0.10: each page enters as a springy cascade — header first, then the cards
-        Box(Modifier.springEntrance(0)) {
-            StudioTopHeader(
-                isIslandEnabled = settings.enabled,
-                canEnable = canEnable,
-                hubHeaderHidden = selectedTab == StudioTab.Studio,
-                onHealthClick = {
-                    onNavigateTo(FeatureDetailSection.PermissionsCenter)
-                }
-            )
-        }
-
-        // 1.0.21: one common navigation architecture for both worlds
-        HubTopNavigation(selectedTab = selectedTab, onTabSelected = onTabSelected)
-
-        // sticky mini preview only on hubs WITHOUT a full preview card
+        // sticky mini preview only on tabs WITHOUT a full preview card
         if (selectedTab == StudioTab.Settings || selectedTab == StudioTab.Demo) {
             IslandMiniPreviewBar(settings = settings, enabled = settings.enabled)
         }
@@ -474,7 +483,7 @@ private fun StudioPage(
         when (selectedTab) {
             StudioTab.Studio -> StudioMainTab(
                 settings, editing, canEnable, overlayGranted, notificationGranted, batteryIgnored,
-                resolvedRepository, onLayoutModeChange, onTabSelected, onNavigateTo, scope, context
+                resolvedRepository, onLayoutModeChange, onNavigateTo, scope, context
             )
 
             StudioTab.Position -> PositionTab(
@@ -509,23 +518,54 @@ private fun StudioMainTab(
     batteryIgnored: Boolean,
     resolvedRepository: SmartIslandSettingsRepository,
     onLayoutModeChange: (LayoutMode) -> Unit,
-    onTabSelected: (StudioTab) -> Unit,
     onNavigateTo: (FeatureDetailSection) -> Unit,
     scope: CoroutineScope,
     context: Context
 ) {
+    if (!canEnable) {
+        Box(Modifier.springEntrance(0)) {
+            PermissionHealthBanner(onFixClick = {
+                onNavigateTo(FeatureDetailSection.PermissionsCenter)
+            })
+        }
+    }
+
     Box(Modifier.springEntrance(0)) {
-        HubDashboard(
-            settings = settings,
+        MasterPowerCard(
+            enabled = settings.enabled,
             canEnable = canEnable,
-            onTogglePower = { turnOn ->
-                if (turnOn) SystemServiceRecovery.requestRecovery(context)
+            overlayGranted = overlayGranted,
+            notificationGranted = notificationGranted,
+            batteryIgnored = batteryIgnored,
+            onCheckedChange = { turnOn ->
+                if (turnOn) {
+                    SystemServiceRecovery.requestRecovery(context)
+                }
                 scope.launch { resolvedRepository.setEnabled(turnOn) }
             },
-            onNavigateTo = onNavigateTo,
-            onOpenSettingsHub = { onTabSelected(StudioTab.Settings) },
-            onOpenPermissions = { onNavigateTo(FeatureDetailSection.PermissionsCenter) }
+            onSetupPermissionsClick = {
+                onNavigateTo(FeatureDetailSection.PermissionsCenter)
+            }
         )
+    }
+
+    Box(Modifier.springEntrance(1)) {
+        IslandLivePreviewCard(settings = editing.settings)
+    }
+
+    Box(Modifier.springEntrance(2)) {
+        EventTogglesSection(
+            settings = editing.settings,
+            repository = editing.repository,
+            landscape = editing.mode.landscape,
+            onOpenFaceIdSettings = {
+                onNavigateTo(FeatureDetailSection.FaceIdSettings)
+            }
+        )
+    }
+
+    Box(Modifier.springEntrance(3)) {
+        HelpEntryCard(onOpen = { onNavigateTo(FeatureDetailSection.Help) })
     }
 }
 

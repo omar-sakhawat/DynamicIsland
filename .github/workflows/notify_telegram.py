@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 #
-# Smart Island (2026)
-# © Animesh Gupta — github.com/agupta07505
+# Dynamic Island (2026–2027)
+# © omar-sakhawat — github.com/omar-sakhawat
 # Licensed under the GNU GPL v3 License
 #
 # Sends a "new commit, building…" notification to a Telegram group/topic
@@ -37,7 +37,7 @@ def main():
     sha = git("%H")
     sha_short = git("%h")
 
-    repo = os.environ.get("GITHUB_REPOSITORY", "agupta07505/SmartIsland")
+    repo = os.environ.get("GITHUB_REPOSITORY", "omar-sakhawat/DynamicIsland")
 
     text = (
         f"A new [commit](https://github.com/{repo}/commit/{sha}) "

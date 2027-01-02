@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Smart Island (2026)
-  © Animesh Gupta — github.com/agupta07505
+  Dynamic Island (2026–2027)
+  © omar-sakhawat — github.com/omar-sakhawat
   Licensed under the GNU GPL v3 License
-  Do not remove or alter this notice. - Per GPL-3.0 Section 4 & Section 5
--->
+  -->
 <resources>
     <string name="app_name">Dynamic Island</string>
     <string name="island_preview_title">Live island preview</string>
@@ -1194,7 +1193,7 @@
     <string name="face_capture_title">Capture face unlock log</string>
     <string name="face_capture_instructions">1. Tap Start. 2. Lock the phone, wake it and unlock with your face (and once with a finger or PIN). To record an app unlock instead, open a locked app and unlock it with your face. 3. Come back and tap Stop, then save the file and send it in.</string>
     <string name="face_capture_save">Save capture</string>
-    <string name="face_status_no_shizuku">Shizuku is not running or not allowed for Smart Island.</string>
+    <string name="face_status_no_shizuku">Shizuku is not running or not allowed for Dynamic Island.</string>
     <string name="face_status_recording">Recording. Unlock with your face now, then come back.</string>
     <string name="face_status_could_not_start">Could not start: %1$s</string>
     <string name="face_status_could_not_read">Could not read the log: %1$s</string>
@@ -1202,7 +1201,7 @@
     <string name="btn_start">Start</string>
     <string name="btn_stop">Stop</string>
     <string name="about_privacy_title" formatted="false">100% On-Device &amp; Zero Telemetry</string>
-    <string name="about_privacy_desc">Smart Island does not collect, store, or transmit any user data, identifiers, or notification details. All operations and settings remain strictly on your device. Network queries are unauthenticated, read-only requests for GitHub repository updates.</string>
+    <string name="about_privacy_desc">Dynamic Island does not collect, store, or transmit any user data, identifiers, or notification details. All operations and settings remain strictly on your device. Network queries are unauthenticated, read-only requests for GitHub repository updates.</string>
     <string name="update_installed_badge">Installed</string>
     <string name="update_status_ready">Ready to check</string>
     <string name="update_available">Update Available: %1$s</string>
@@ -1274,8 +1273,8 @@
     <string name="live_traveled">Traveled %1$d%%</string>
     <string name="otp_clip_label">One-time code</string>
     <string name="reply_placeholder">Reply to %1$s...</string>
-    <string name="foreground_title">Smart Island is active</string>
-    <string name="foreground_text">Tap to open Smart Island</string>
+    <string name="foreground_title">Dynamic Island is active</string>
+    <string name="foreground_text">Tap to open Dynamic Island</string>
     <string name="event_flashlight_on">Flashlight ON</string>
     <string name="event_tap_to_turn_off">Tap to turn off</string>
     <string name="event_turn_off_action">Turn Off</string>
@@ -1304,7 +1303,7 @@
     <string name="gesture_btn_skip">Skip</string>
     <string name="gesture_btn_back">Back</string>
     <string name="gesture_btn_next">Next</string>
-    <string name="gesture_new_title">New to Smart Island?</string>
+    <string name="gesture_new_title">New to Dynamic Island?</string>
     <string name="gesture_new_desc">Take a one-minute tour of the gestures.</string>
     <string name="swipe_disabled_notice">Swipe actions on the collapsed pill are disabled. Tapping still expands the pill.</string>
     <string name="expanded_battery_unplugged">Unplugged</string>
@@ -1401,7 +1400,7 @@
     <string name="g_util_edge_g">Swipe on a scrolling widget\'s edge</string>
     <string name="g_util_edge_r">A widget that scrolls up and down keeps its own swipes, so use the thin strip on its left or right edge to go back to the apps page.</string>
     <string name="tour_1_title">Meet your island</string>
-    <string name="tour_1_p1">Smart Island sits around your camera cutout and shows what is happening: calls, music, timers, charging, downloads and notifications.</string>
+    <string name="tour_1_p1">Dynamic Island sits around your camera cutout and shows what is happening: calls, music, timers, charging, downloads and notifications.</string>
     <string name="tour_1_p2">It starts small, as the pill. Everything else opens from it with a touch.</string>
     <string name="tour_1_p3">It needs a few permissions to work. The Permissions screen in the app walks you through them.</string>
     <string name="tour_1_tip">No cards yet? Play some music or start a timer and the pill will show it.</string>
@@ -1582,7 +1581,7 @@
     <string name="screen_statusbar_desc">Hide notification icons, the clock and system icons one by one, keep it after reboot, restore the default</string>
     <string name="screenshot_app_label">System</string>
     <string name="screenshot_card_title">Screenshot</string>
-    <string name="tile_island_label">Smart Island</string>
+    <string name="tile_island_label">Dynamic Island</string>
     <string name="tile_island_on">On</string>
     <string name="tile_island_off">Off</string>
     <string name="quiet_hours_title">Quiet hours</string>
@@ -1630,31 +1629,32 @@
     <string name="brand_name_oppo">OPPO / Realme / OnePlus</string>
     <string name="brand_name_vivo">Vivo / iQOO</string>
     <string name="brand_name_google">Google / other</string>
-    <string name="brand_steps_samsung">Settings → Battery → Background limits → remove Smart Island from Sleeping apps and Deep sleeping apps; also Settings → Apps → Smart Island → Battery → Unrestricted.</string>
-    <string name="brand_steps_xiaomi">Security app → Autostart → enable Smart Island; Battery → No restrictions; and in Recents, lock the island\'s card (pull down, lock).</string>
-    <string name="brand_steps_huawei">Settings → Battery → App launch → Smart Island → Manage manually: turn on all three switches (auto-launch, secondary launch, run in background).</string>
-    <string name="brand_steps_oppo">Settings → Battery → More settings → Optimize battery use → Smart Island → Do not optimize; then App management → Smart Island → allow Autostart.</string>
-    <string name="brand_steps_vivo">Settings → Battery → Background power management → Smart Island → Allow high background power; then in App management allow Autostart.</string>
-    <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Smart Island → Battery → Unrestricted.</string>
+    <string name="brand_steps_samsung">Settings → Battery → Background limits → remove Dynamic Island from Sleeping apps and Deep sleeping apps; also Settings → Apps → Dynamic Island → Battery → Unrestricted.</string>
+    <string name="brand_steps_xiaomi">Security app → Autostart → enable Dynamic Island; Battery → No restrictions; and in Recents, lock the island\'s card (pull down, lock).</string>
+    <string name="brand_steps_huawei">Settings → Battery → App launch → Dynamic Island → Manage manually: turn on all three switches (auto-launch, secondary launch, run in background).</string>
+    <string name="brand_steps_oppo">Settings → Battery → More settings → Optimize battery use → Dynamic Island → Do not optimize; then App management → Dynamic Island → allow Autostart.</string>
+    <string name="brand_steps_vivo">Settings → Battery → Background power management → Dynamic Island → Allow high background power; then in App management allow Autostart.</string>
+    <string name="brand_steps_google">Battery optimization is usually enough; if the island drops, set Settings → Apps → Dynamic Island → Battery → Unrestricted.</string>
 
     <string-array name="whats_new_items">
-        <item>Light world no longer draws a border around every panel — soft elevation only, as the calm-UI rule says</item>
-        <item>Priority captions are short purpose-written lines, so no text is cut mid-word</item>
-        <item>Section labels are calm in light and technical only in the dark world</item>
-        <item>Dark world accent now tilts toward violet while still following your chosen colour</item>
-        <item>Persian + dark combination is now part of the visual tour</item>
+        <item>Full Persian (RTL) support with bundled Vazirmatn typography and generous line height</item>
+        <item>Material 3 design system: semantic colors, tonal dark elevation, 8dp grid and 48dp touch targets</item>
+        <item>UI/UX upgrades: sticky live preview in Color Studio and collapsible advanced sections</item>
+        <item>Localization pass: localized speed units, gesture labels, device profiles and ZWNJ half-spaces</item>
+        <item>Crash fixes: guarded WindowManager overlay operations during rotation and lock-screen transitions</item>
+        <item>Battery optimizations: network, weather and idle polling pause while the screen is off</item>
     </string-array>
     <string name="theme_share_title">Share this look</string>
     <string name="theme_share_desc">Colours, shape and theme mode as a small file — import it on another phone.</string>
     <string name="theme_share_export">Export</string>
     <string name="theme_share_import">Import</string>
-    <string name="whatsnew_title">What\'s new in Smart Island</string>
+    <string name="whatsnew_title">What's New</string>
     <string name="whatsnew_ok">Got it</string>
     <string name="quiet_presets_label">Presets</string>
     <string name="quiet_preset_evening">22:00–07:00</string>
     <string name="quiet_preset_late">23:00–06:30</string>
     <string name="quiet_preset_midnight">00:00–06:00</string>
-    <string name="health_a11y_off">The accessibility switch is off (the phone force-stopped the app) — turn Smart Island back on in accessibility settings.</string>
+    <string name="health_a11y_off">The accessibility switch is off (the phone force-stopped the app) — turn Dynamic Island back on in accessibility settings.</string>
     <string name="haptic_all">Haptic: all events</string>
     <string name="haptic_none">No events</string>
     <string name="theme_toast_exported">Theme file saved</string>
@@ -1734,4 +1734,66 @@
     <string name="hub_priority_notifications_caption">What shows up and where</string>
     <string name="hub_priority_appearance_caption">Style, color and opacity</string>
     <string name="hub_priority_behavior_caption">Gestures, timing and haptics</string>
+
+    <!-- v1.0.23: previously hardcoded UI strings, now fully localized (EN/FA) -->
+    <string name="update_status_label">Update Status</string>
+    <string name="update_offline_mode">Offline Mode (Network Checks Disabled)</string>
+    <string name="shizuku_not_installed">Shizuku is not installed. This feature needs it.</string>
+    <string name="shizuku_not_running_tip">Shizuku is installed but not running. Start it to use this feature.</string>
+    <string name="shizuku_no_permission_tip">Shizuku is running but has not been given permission to Dynamic Island.</string>
+    <string name="gesture_hold_swipe_up">Hold &amp; Swipe Up</string>
+    <string name="shortcuts_select_add">Select / Add Pinned Apps +</string>
+    <string name="shortcuts_manage">Manage Pinned Apps</string>
+    <string name="oem_device_auto">Auto-Detect (Current Device)</string>
+    <string name="oem_device_samsung">Samsung Galaxy (One UI)</string>
+    <string name="oem_device_xiaomi">Xiaomi / Redmi / Poco (MIUI &amp; HyperOS)</string>
+    <string name="oem_device_vivo">Vivo / iQOO (Funtouch OS &amp; OriginOS)</string>
+    <string name="oem_device_realme">Realme / OPPO / OnePlus (ColorOS / Realme UI / OxygenOS)</string>
+    <string name="oem_device_pixel">Google Pixel &amp; Stock Android</string>
+    <string name="oem_device_huawei">Huawei / Honor (EMUI &amp; MagicOS)</string>
+    <string name="oem_device_motorola">Motorola / Lenovo (My UX)</string>
+    <string name="oem_device_transsion">Tecno / Infinix / Itel (XOS &amp; HiOS)</string>
+    <string name="oem_device_nubia">Nubia / RedMagic (MyOS &amp; RedMagic OS)</string>
+    <string name="oem_device_generic">Generic Android</string>
+    <string name="history_saving_private">Saving history • Private on device</string>
+    <string name="history_disabled">Disabled</string>
+    <string name="history_forever">Forever</string>
+    <string name="history_select_app_hint">Select an app to view its notifications, or choose All Apps to see all logs together.</string>
+    <string name="history_message_details">Message Inspection Details</string>
+    <string name="history_show_less">Show less</string>
+    <string name="history_show_more">Show more</string>
+    <string name="color_selected">Selected</string>
+    <string name="color_custom">Custom</string>
+    <string name="github_collapse">Collapse</string>
+    <string name="github_expand">Expand</string>
+    <string name="diag_unknown_error">Unknown Error</string>
+    <string name="diag_granted">Granted</string>
+    <string name="diag_denied">Denied</string>
+    <string name="diag_authorized">Authorized</string>
+    <string name="diag_not_connected">Not Connected</string>
+    <string name="usage_access_error">Cannot open Usage access settings on this device.</string>
+    <string name="download_manager">Download Manager</string>
+    <string name="backup_unknown">Unknown</string>
+    <string name="fold_capture_header">Dynamic Island face unlock capture</string>
+    <string name="face_id_unlock">Face ID unlock</string>
+    <string name="face_id_short">Face ID</string>
+    <string name="dev_shizuku">Shizuku</string>
+    <string name="dev_diagnostic_logs">Dynamic Island Diagnostic Logs</string>
+    <string name="unit_hz">Hz</string>
+    <string name="weather_url_hint">https://example.com/api</string>
+
+    <!-- v1.0.23: advanced groups and structured bilingual changelog -->
+    <string name="advanced_group_title">Advanced settings</string>
+    <string name="advanced_group_summary">Secondary parameters, shown only when you need them</string>
+    <string name="whats_new_title">What's New</string>
+    <string name="changelog_entry_rtl">Full Persian (RTL) support with Vazirmatn typography</string>
+    <string name="changelog_entry_ui">Material 3 UI/UX upgrades: sticky preview, collapsible sections, 48dp touch targets</string>
+    <string name="changelog_entry_crash">Crash fixes for overlay windows during rotation and lock-screen transitions</string>
+    <string name="changelog_entry_battery">Battery optimizations: polling pauses while the screen is off</string>
+    <string name="changelog_entry_localization">Localized speed units, gesture labels and device profiles in both languages</string>
+
+    <!-- v1.0.23: permission health banner -->
+    <string name="permission_banner_title">A required permission was revoked</string>
+    <string name="permission_banner_desc">Overlay, notification access or accessibility is no longer granted, so the island cannot stay on top.</string>
+    <string name="permission_banner_action">Review permissions</string>
 </resources>

@@ -12,6 +12,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
@@ -32,7 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import com.dynamicisland.ui.pickers.rememberAppIcon
-import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.TitleWithInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
@@ -49,20 +50,12 @@ internal fun SettingsDivider(alpha: Float = 0.3f, modifier: Modifier = Modifier)
 
 @Composable
 internal fun CardTitleBlock(title: String, description: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.Top
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-        }
-        InfoDescriptionButton(title = title, description = description)
-    }
+    TitleWithInfo(
+        title = title,
+        infoDescription = description,
+        modifier = modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.titleMedium
+    )
 }
 
 @Composable

@@ -71,6 +71,8 @@ import com.dynamicisland.util.DetectedCutoutInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 internal fun RedetectCutoutDialog(
@@ -131,20 +133,23 @@ internal fun RedetectCutoutRow(
     val description = stringResource(
         if (isPortraitNow) R.string.redetect_cutout_desc else R.string.redetect_cutout_rotate
     )
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        TitleWithInfo(
+            title = title,
+            infoDescription = description,
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleSmall,
+            color = primarySectionColor()
+        )
         FilledTonalButton(
             onClick = onRedetect,
             enabled = isPortraitNow,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.fillMaxWidth()
         ) {
             Icon(imageVector = Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(text = title)
         }
-        InfoDescriptionButton(title = title, description = description)
     }
 }
 

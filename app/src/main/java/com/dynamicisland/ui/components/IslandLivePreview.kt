@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -26,6 +27,8 @@ import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -90,6 +93,9 @@ fun IslandLivePreviewCard(
                     modifier = Modifier.padding(start = 8.dp)
                 )
             }
+            // 1.0.24 micro-polish: four compact quick-test chips so every sample
+            // island state can be previewed directly from Home.
+            QuickTestChips(state = state, onStateChange = { state = it })
             Crossfade(
                 targetState = state,
                 animationSpec = tween(durationMillis = 260),
@@ -127,6 +133,53 @@ fun IslandLivePreviewCard(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 10.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun QuickTestChips(state: Int, onStateChange: (Int) -> Unit) {
+    val chips = listOf(
+        Triple(0, R.string.quick_test_music, Icons.Rounded.MusicNote),
+        Triple(3, R.string.quick_test_call, Icons.Rounded.Call),
+        Triple(2, R.string.quick_test_timer, Icons.Rounded.Schedule),
+        Triple(1, R.string.quick_test_battery, Icons.Rounded.BatteryChargingFull)
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        chips.forEach { (target, labelRes, icon) ->
+            FilterChip(
+                selected = state == target,
+                onClick = { onStateChange(target) },
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 44.dp),
+                shape = RoundedCornerShape(12.dp),
+                colors = FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                    selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                ),
+                leadingIcon = {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        modifier = Modifier.size(14.dp)
+                    )
+                },
+                label = {
+                    Text(
+                        text = stringResource(labelRes),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             )
         }
     }

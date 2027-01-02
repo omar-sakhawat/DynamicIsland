@@ -51,6 +51,8 @@ import com.dynamicisland.util.NotificationCooldownManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 internal fun CooldownCard(
@@ -189,19 +191,13 @@ private fun CooldownSystemEventsBlock(
     // System events (battery, Wi-Fi, VPN, Bluetooth, flashlight)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val title = stringResource(R.string.cooldown_system_events_title)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            InfoDescriptionButton(
-                title = title,
-                description = stringResource(R.string.cooldown_system_events_desc)
-            )
-        }
+        TitleWithInfo(
+            title = title,
+            infoDescription = stringResource(R.string.cooldown_system_events_desc),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelLarge,
+            color = primarySectionColor()
+        )
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -294,19 +290,13 @@ private fun CooldownExcludedAppsBlock(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val title = stringResource(R.string.cooldown_excluded_apps_title)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            InfoDescriptionButton(
-                title = title,
-                description = stringResource(R.string.cooldown_excluded_apps_desc)
-            )
-        }
+        TitleWithInfo(
+            title = title,
+            infoDescription = stringResource(R.string.cooldown_excluded_apps_desc),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelLarge,
+            color = primarySectionColor()
+        )
 
         AppSearchField(
             query = cooldownAppQuery,

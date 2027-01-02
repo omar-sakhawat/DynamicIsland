@@ -62,6 +62,8 @@ import com.dynamicisland.ui.glass.Switch
 import com.dynamicisland.ui.search.searchAnchor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 private fun CoroutineScope.saveToggle(save: suspend (Boolean) -> Unit): (Boolean) -> Unit =
     { checked -> launch { save(checked) } }
@@ -175,19 +177,13 @@ private fun LockScreenPresetBlock(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         val title = stringResource(R.string.lock_screen_preset_title)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            InfoDescriptionButton(
-                title = title,
-                description = stringResource(R.string.lock_screen_preset_desc)
-            )
-        }
+        TitleWithInfo(
+            title = title,
+            infoDescription = stringResource(R.string.lock_screen_preset_desc),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelLarge,
+            color = primarySectionColor()
+        )
         val currentPreset: LockScreenPreset? = LockScreenPreset.from(settings)
         val presetOptions: List<Pair<LockScreenPreset?, String>> = listOf(
             LockScreenPreset.ShowAll to stringResource(R.string.lock_screen_preset_show_all),

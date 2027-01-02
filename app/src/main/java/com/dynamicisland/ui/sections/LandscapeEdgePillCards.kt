@@ -41,6 +41,8 @@ import com.dynamicisland.util.EdgePillFitReader
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 internal fun EdgePillCard(
@@ -247,19 +249,13 @@ private fun EdgePillPositionAndBubbleGroup(
         GroupDivider()
 
         val bubblePositionTitle = stringResource(R.string.land_edge_bubble_pos_title)
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = bubblePositionTitle,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            InfoDescriptionButton(
-                title = bubblePositionTitle,
-                description = stringResource(R.string.land_edge_bubble_pos_desc)
-            )
-        }
+        TitleWithInfo(
+            title = bubblePositionTitle,
+            infoDescription = stringResource(R.string.land_edge_bubble_pos_desc),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelLarge,
+            color = primarySectionColor()
+        )
         SegmentedOptionBar(
             options = listOf(
                 t.BUBBLE_AUTO to stringResource(R.string.cutout_style_auto),

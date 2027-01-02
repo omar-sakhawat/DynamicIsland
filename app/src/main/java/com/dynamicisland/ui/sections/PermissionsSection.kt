@@ -59,6 +59,8 @@ import com.dynamicisland.util.ShizukuMethodCheck
 import com.dynamicisland.util.safeStartActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 fun PermissionsSection(
@@ -401,15 +403,13 @@ internal fun SetupOption(
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            InfoDescriptionButton(title = title, description = description)
-        }
+        TitleWithInfo(
+            title = title,
+            infoDescription = description,
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleSmall,
+            color = primarySectionColor()
+        )
         if (filled) {
             Button(
                 onClick = onClick,

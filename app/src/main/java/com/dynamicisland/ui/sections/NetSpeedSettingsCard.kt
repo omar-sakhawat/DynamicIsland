@@ -9,6 +9,7 @@ package com.dynamicisland.ui.sections
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -25,7 +26,8 @@ import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.model.NetSpeedRules
 import com.dynamicisland.ui.SettingsCard
 import com.dynamicisland.ui.SettingsGroupTitle
-import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import kotlinx.coroutines.launch
 
@@ -62,16 +64,13 @@ internal fun NetSpeedSettingsCard(
                 val thresholdNote = stringResource(
                     if (selected == NetSpeedRules.OFF) R.string.net_cfg_note_off else R.string.net_cfg_note_on
                 )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = thresholdTitle,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
-                    InfoDescriptionButton(title = thresholdTitle, description = thresholdNote)
-                }
+                TitleWithInfo(
+                    title = thresholdTitle,
+                    infoDescription = thresholdNote,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = primarySectionColor()
+                )
                 SegmentedOptionBar(
                     options = options,
                     selected = selected,
@@ -83,19 +82,13 @@ internal fun NetSpeedSettingsCard(
             // Any, Wi-Fi only or mobile data only (data-saver view)
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val connectionTitle = stringResource(R.string.net_cfg_conn_title)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = connectionTitle,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Medium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.weight(1f)
-                    )
-                    InfoDescriptionButton(
-                        title = connectionTitle,
-                        description = stringResource(R.string.net_cfg_conn_note)
-                    )
-                }
+                TitleWithInfo(
+                    title = connectionTitle,
+                    infoDescription = stringResource(R.string.net_cfg_conn_note),
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = primarySectionColor()
+                )
                 SegmentedOptionBar(
                     options = connectionOptions,
                     selected = connection,

@@ -30,6 +30,9 @@ object BiDiText {
     /** Locale-aware: only Persian copy gets Persian digits. */
     fun isPersianLocale(): Boolean = java.util.Locale.getDefault().language == "fa"
 
+    /** LTR guard on both sides of a percentage so U+066A never flips the digits. */
+    fun percent(text: String): String = LRM + text + LRM
+
     /** Apply isolates to known Latin parentheticals in a Persian sentence. */
     fun parentheticals(text: String): String {
         var out = text

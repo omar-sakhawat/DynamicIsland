@@ -108,11 +108,10 @@ fun CollapsibleCard(
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface
+                    TitleWithInfo(
+                        title = title,
+                        infoDescription = infoDescription,
+                        style = MaterialTheme.typography.titleMedium
                     )
                     if (!summary.isNullOrBlank()) {
                         Text(
@@ -126,9 +125,6 @@ fun CollapsibleCard(
                 }
                 if (trailing != null) {
                     trailing()
-                }
-                if (!infoDescription.isNullOrBlank()) {
-                    InfoDescriptionButton(title = title, description = infoDescription)
                 }
                 Box(
                     modifier = Modifier

@@ -36,7 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.dynamicisland.R
-import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.TitleWithInfo
 import kotlin.math.roundToInt
 
 /**
@@ -77,16 +77,12 @@ fun SliderSettingItem(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
+            TitleWithInfo(
+                title = label,
+                infoDescription = infoDescription,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.bodyMedium
             )
-            if (!infoDescription.isNullOrBlank()) {
-                InfoDescriptionButton(title = label, description = infoDescription)
-            }
             Surface(
                 shape = RoundedCornerShape(8.dp),
                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.75f),

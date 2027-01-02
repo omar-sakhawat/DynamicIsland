@@ -124,10 +124,10 @@
     <string name="toast_applied_right_preset">چیدمان گوشه راست اعمال شد (+%1$d dp)</string>
     <string name="opacity_card_title">شفافیت</string>
     <string name="opacity_card_desc">میزان شفافیت پس‌زمینه جزیره را تنظیم کنید</string>
-    <string name="opacity_solid">جامد · ۱۰۰٪</string>
-    <string name="opacity_dark">تیره · ۸۵٪</string>
-    <string name="opacity_glass">شیشه‌ای · ۷۰٪</string>
-    <string name="opacity_clear">شفاف · ۵۰٪</string>
+    <string name="opacity_solid">جامد · \u200E۱۰۰٪\u200E</string>
+    <string name="opacity_dark">تیره · \u200E۸۵٪\u200E</string>
+    <string name="opacity_glass">شیشه‌ای · \u200E۷۰٪\u200E</string>
+    <string name="opacity_clear">شفاف · \u200E۵۰٪\u200E</string>
     <string name="slider_precision_opacity">شفافیت دقیق</string>
     <string name="color_battery_charging">شارژ باتری</string>
     <string name="color_notification_dot">نقطه هشدار اعلان</string>
@@ -979,7 +979,7 @@
     <string name="cutout_prompt_body">روی این گوشی بریدگی دوربین تشخیص داده نشد. جای دوربین را انتخاب کنید تا جزیره به‌درستی تنظیم شود. بعداً می‌توانید آن را در چیدمان > بریدگی دوربین تغییر دهید.</string>
     <string name="cutout_prompt_action">تنظیم موقعیت دوربین</string>
     <string name="cutout_prompt_dismiss">فعلاً نه</string>
-    <string name="app_short_monogram">SI</string>
+    <string name="app_short_monogram">DI</string>
     <string name="cd_back">بازگشت</string>
     <string name="cd_app_logo">نشان داینامیک آیلند</string>
     <string name="cd_search_clear">پاک کردن جستجو</string>
@@ -1792,4 +1792,9 @@
     <string name="repo_badge_issues">مسئله‌ها</string>
     <string name="repo_badge_license">پروانه</string>
     <string name="diagnostic_log_screen">گزارش تشخیصی</string>
+    <string name="quick_test_music">موزیک</string>
+    <string name="quick_test_call">تماس</string>
+    <string name="quick_test_timer">تایمر</string>
+    <string name="quick_test_battery">باتری</string>
+    <string name="quick_test_label">پیشنمایش سریع حالتهای جزیره</string>
 </resources>

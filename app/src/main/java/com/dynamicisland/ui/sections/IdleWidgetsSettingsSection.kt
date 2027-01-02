@@ -64,6 +64,8 @@ import com.dynamicisland.util.DndModeReader
 import com.dynamicisland.util.runCatchingLogged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 @Composable
 fun IdleWidgetsSettingsSection(
@@ -484,14 +486,13 @@ private fun TimerSlider(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = title,
+            TitleWithInfo(
+                title = title,
+                infoDescription = hint,
+                modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
+                color = primarySectionColor()
             )
-            InfoDescriptionButton(title = title, description = hint)
             Text(
                 text = label(value),
                 style = MaterialTheme.typography.labelLarge,

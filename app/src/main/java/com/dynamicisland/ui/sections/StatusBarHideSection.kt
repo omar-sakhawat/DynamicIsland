@@ -37,7 +37,8 @@ import com.dynamicisland.R
 import com.dynamicisland.data.SmartIslandSettings
 import com.dynamicisland.data.SmartIslandSettingsRepository
 import com.dynamicisland.ui.SettingsGroupTitle
-import com.dynamicisland.ui.components.InfoDescriptionButton
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 import com.dynamicisland.ui.components.CollapsibleCard
 import com.dynamicisland.ui.components.StatusBadgePill
 import com.dynamicisland.ui.glass.Card
@@ -403,15 +404,11 @@ private fun KeepAfterRebootBlock(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f)
-        )
-        InfoDescriptionButton(
+        TitleWithInfo(
             title = title,
-            description = stringResource(R.string.status_bar_keep_after_reboot_desc)
+            infoDescription = stringResource(R.string.status_bar_keep_after_reboot_desc),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleSmall
         )
         Switch(
             checked = settings.statusBarHidePersistent,
@@ -431,7 +428,14 @@ private fun RestoreBlock(
     var restoring by restoringState
     val restoreTitle = stringResource(R.string.status_bar_restore_title)
     val title = if (restoring) stringResource(R.string.status_bar_restore_progress) else restoreTitle
-    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        TitleWithInfo(
+            title = restoreTitle,
+            infoDescription = stringResource(R.string.status_bar_restore_desc),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleSmall,
+            color = primarySectionColor()
+        )
         OutlinedButton(
             onClick = {
                 if (needsShizuku) {
@@ -455,14 +459,10 @@ private fun RestoreBlock(
                 }
             },
             enabled = !restoring,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(title)
         }
-        InfoDescriptionButton(
-            title = restoreTitle,
-            description = stringResource(R.string.status_bar_restore_desc)
-        )
     }
 }
 
@@ -479,15 +479,12 @@ private fun StatusBarSwitchRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = label,
-            style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall,
-            fontWeight = if (compact) FontWeight.Normal else FontWeight.SemiBold,
-            modifier = Modifier.weight(1f, fill = false)
+        TitleWithInfo(
+            title = label,
+            infoDescription = infoDescription,
+            modifier = Modifier.weight(1f),
+            style = if (compact) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleSmall
         )
-        if (!infoDescription.isNullOrBlank()) {
-            InfoDescriptionButton(title = label, description = infoDescription)
-        }
         Switch(checked = checked, onCheckedChange = onChange)
     }
 }

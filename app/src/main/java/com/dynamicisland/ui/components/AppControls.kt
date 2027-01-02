@@ -270,18 +270,11 @@ internal fun AppSwitchRow(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f, fill = false)
-                )
-                if (!infoDescription.isNullOrBlank()) {
-                    InfoDescriptionButton(title = title, description = infoDescription)
-                }
-            }
+            TitleWithInfo(
+                title = title,
+                infoDescription = infoDescription,
+                style = MaterialTheme.typography.bodyLarge
+            )
             if (infoDescription.isNullOrBlank() && !subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,

@@ -30,6 +30,8 @@ import com.dynamicisland.ui.components.AppSwitchRow
 import com.dynamicisland.ui.components.SegmentedOptionBar
 import com.dynamicisland.ui.search.searchAnchor
 import kotlinx.coroutines.launch
+import com.dynamicisland.ui.components.TitleWithInfo
+import com.dynamicisland.ui.components.primarySectionColor
 
 /**
  * Switch for the white pull handle (off removes the pill, its swipe animation and the Floating window swipe action),
@@ -69,16 +71,13 @@ fun FloatingWindowRow(
                     R.string.floating_window_mode_system_desc
                 }
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = modeTitle,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.weight(1f)
-                )
-                InfoDescriptionButton(title = modeTitle, description = modeDescription)
-            }
+            TitleWithInfo(
+                title = modeTitle,
+                infoDescription = modeDescription,
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.labelLarge,
+                color = primarySectionColor()
+            )
             SegmentedOptionBar(
                 options = options,
                 selected = selected,

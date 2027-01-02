@@ -983,7 +983,7 @@
     <string name="cutout_prompt_dismiss">Not now</string>
 
     <!-- Navigation & Accessibility -->
-    <string name="app_short_monogram">SI</string>
+    <string name="app_short_monogram">DI</string>
     <string name="cd_back">Back</string>
     <string name="cd_app_logo">Dynamic Island logo</string>
     <string name="cd_search_clear">Clear search</string>
@@ -1815,4 +1815,9 @@
     <string name="repo_badge_issues">Issues</string>
     <string name="repo_badge_license">License</string>
     <string name="diagnostic_log_screen">Diagnostic log</string>
+    <string name="quick_test_music">Music</string>
+    <string name="quick_test_call">Call</string>
+    <string name="quick_test_timer">Timer</string>
+    <string name="quick_test_battery">Battery</string>
+    <string name="quick_test_label">Quick island state preview</string>
 </resources>

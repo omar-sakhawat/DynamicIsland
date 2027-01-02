@@ -124,7 +124,8 @@ class IslandVisualTour {
     )
 
     /** The pill: a dark rounded shell at the real collapsed size, the island content inside. */
-    private fun pillShell(content: @Composable () -> Unit): @Composable () -> Unit = {
+    @Composable
+    private fun PillShell(content: @Composable () -> Unit) {
         Box(
             modifier = Modifier
                 .width(236.dp)
@@ -140,7 +141,7 @@ class IslandVisualTour {
             SmartIslandTheme(darkTheme = dark, themeMode = if (dark) "dark" else "light") {
                 Surface(Modifier.fillMaxSize()) {
                     Column(Modifier.padding(top = 40.dp, start = 12.dp, end = 12.dp)) {
-                        pillShell() {
+                        PillShell {
                             IslandCollapsedContent(
                                 mode = mode,
                                 notification = notif,

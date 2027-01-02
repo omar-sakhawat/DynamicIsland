@@ -15,7 +15,7 @@ import androidx.compose.material.icons.rounded.BugReport
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Face
-import androidx.compose.material.icons.rounded.FlashOn
+import androidx.compose.material.icons.rounded.Science
 import androidx.compose.material.icons.rounded.Gesture
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.HelpCenter
@@ -66,7 +66,7 @@ private class SearchIndexBuilder(val str: (Int) -> String) {
     val historyScreen = str(R.string.card_notification_history_title)
     val backupScreen = str(R.string.card_backup_restore_title)
     val permScreen = str(R.string.card_permissions_setup_title)
-    val diagScreen = "Diagnostic log"
+    val diagScreen = str(R.string.diagnostic_log_screen)
     val aboutScreen = str(R.string.card_about_title)
     val out = ArrayList<SettingsSearchEntry>(96)
 
@@ -216,7 +216,7 @@ private fun SearchIndexBuilder.addLayoutEntries() {
 private fun SearchIndexBuilder.addDemoEntry() {
     add(
         "demo", str(R.string.tab_demo), detail(FeatureDetailSection.Demo), str(R.string.tab_demo),
-        Icons.Rounded.FlashOn, "", listOf("sample", "test", "preview", "show card", "try")
+        Icons.Rounded.Science, "", listOf("sample", "test", "preview", "show card", "try")
     )
 }
 

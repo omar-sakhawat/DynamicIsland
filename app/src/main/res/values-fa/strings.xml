@@ -1791,4 +1791,5 @@
     <string name="repo_badge_forks">انشعاب‌ها</string>
     <string name="repo_badge_issues">مسئله‌ها</string>
     <string name="repo_badge_license">پروانه</string>
+    <string name="diagnostic_log_screen">گزارش تشخیصی</string>
 </resources>

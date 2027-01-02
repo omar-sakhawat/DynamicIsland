@@ -17,7 +17,7 @@ import org.junit.Test
 class SettingsSearchIndexTest {
     // the real app resolves string resources; here every id becomes "s<id>" so the structure
     // (ids, row keys, targets) can be checked on the JVM
-    private val index = buildSettingsSearchIndex { id -> "s$id" }
+    private val index = buildSettingsSearchIndex(showDemoSection = true) { id -> "s$id" }
 
     @Test
     fun idsAreUniqueAndTitlesAreNotBlank() {

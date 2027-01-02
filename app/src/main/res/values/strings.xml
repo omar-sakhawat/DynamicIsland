@@ -1814,4 +1814,5 @@
     <string name="repo_badge_forks">Forks</string>
     <string name="repo_badge_issues">Issues</string>
     <string name="repo_badge_license">License</string>
+    <string name="diagnostic_log_screen">Diagnostic log</string>
 </resources>
